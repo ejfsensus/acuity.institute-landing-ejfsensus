@@ -43,8 +43,8 @@ const steps = [
   {
     label: 'Companions',
     title: 'Audio & visual overviews',
-    description: 'Look for the Visual overview available badge to inspect companion PDF slide decks, or click Audio version available on cards to listen in an embedded YouTube player.',
-    tip: 'Full audiobooks are preferred whenever available (including chaptered playlists). Where no audiobook exists, an Explainer video available badge links a curated commentary video.',
+    description: 'Select the speaker in the Library or timeline to hear a short synopsis. On an open card, choose “Listen to article synopsis”.',
+    tip: 'Open a visual overview to view or present the slides. Separate badges link to full audiobooks and explainer videos where available.',
   },
   {
     label: 'Explore',

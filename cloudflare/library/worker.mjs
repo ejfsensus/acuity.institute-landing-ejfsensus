@@ -46,7 +46,7 @@ export async function serve(request, env) {
   // The published policy is written last, after every object has passed read-back verification.
   const policyObject = await env.LIBRARY.get('library/control/published-policy.json');
   const policy = policyObject ? await policyObject.json() : {publicKeys:[]};
-  const publicObject = policy.publicKeys.includes(key) || VIDEO.test(key) || TTS_AUDIO.test(key);
+  const publicObject = policy.publicKeys.includes(key) || VIDEO.test(key);
   if (!publicObject && !trusted) {headers.set('Cache-Control','private, no-store');return reply('Authentication required',401);}
   const object = await env.LIBRARY.head(key);
   if (!object) return reply('Not found',404);

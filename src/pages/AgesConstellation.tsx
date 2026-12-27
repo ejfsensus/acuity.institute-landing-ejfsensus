@@ -1,3 +1,4 @@
+import SynopsisButton from '../components/SynopsisButton';
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ArrowUpRight, Headphones, PlayCircle, X } from 'lucide-react';
 import { audioActionLabel, audioBadgeLabel, isExplainerVideo } from '../data/library';
@@ -142,6 +143,7 @@ export default function AgesConstellation({ entries, onOpen, onPlayAudio, eraInd
             <span className="ages-star-core" aria-hidden="true" />
             {clustered && <span className="ages-star-count" aria-hidden="true">+{star.entries.length - 1}</span>}
           </button>
+          <SynopsisButton book={featured.book} />
           <button type="button" className="ages-star-tag" onClick={() => open(featured)} aria-label={`Open ${featured.book.title}`}
             aria-describedby={active === star ? uid + '-preview' : undefined}>
             <strong dir="auto">{featured.book.title}</strong>
@@ -175,6 +177,7 @@ export default function AgesConstellation({ entries, onOpen, onPlayAudio, eraInd
               <span><strong dir="auto">{entry.book.title}</strong><small>{entry.date!.label} · {entry.collection}</small></span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </button>
+            <SynopsisButton book={entry.book} />
             {audio && <button
               type="button"
               className={explainer ? 'ages-star-audio-btn ages-star-audio-btn-explainer' : 'ages-star-audio-btn'}

@@ -46,10 +46,11 @@ const ttsManifestPath = path.join(root, 'content/library-tts.json');
 if (fs.existsSync(ttsManifestPath)) {
   const ttsItems = read(ttsManifestPath, { items: {} }).items || {};
   for (const book of result.books) {
-    const ttsUrl = ttsItems[book.id]?.url;
-    if (typeof ttsUrl === 'string' && ttsUrl.startsWith('https://assets.acuity.institute/library/tts/')) {
-      book.ttsUrl = ttsUrl;
-    }
+    const item = ttsItems[book.id];
+    if (!item) continue;
+    if (!/^[a-f0-9]{64}$/.test(item.sha256) || item.key !== `library/tts/${item.sha256}.mp3` ||
+        item.url !== `https://assets.acuity.institute/${item.key}`) throw new Error(`Invalid synopsis for ${book.id}`);
+    book.ttsUrl = item.url;
   }
 }
 // Intake links (e.g. Dropbox shared links with access keys) stay in the authenticated R2

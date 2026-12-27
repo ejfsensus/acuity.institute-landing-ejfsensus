@@ -1,3 +1,4 @@
+import SynopsisButton from '../components/SynopsisButton';
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ArrowLeft, ArrowRight, Headphones, PlayCircle } from 'lucide-react';
 import { audioActionLabel, audioBadgeLabel, isExplainerVideo } from '../data/library';
@@ -97,6 +98,7 @@ export default function AgesBookshelf({ entries, onOpen, onPlayAudio }: Bookshel
             <span className="ages-shelf-meta">{entry.date?.label ?? 'Undated'}</span>
             <span className="ages-shelf-title" dir="auto">{entry.book.title}</span>
           </button>
+          <SynopsisButton book={entry.book} canPlay={() => performance.now() >= preventTapUntil.current} />
           {audio && <button
             type="button"
             className={explainer ? 'ages-audio-badge ages-audio-badge-explainer' : 'ages-audio-badge'}

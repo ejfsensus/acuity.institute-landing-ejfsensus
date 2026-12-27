@@ -1,5 +1,7 @@
+import { stopSynopsis } from './synopsisPlayer';
+import SynopsisButton from './SynopsisButton';
 import { lazy, memo, startTransition, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Bookmark, BookOpen, CalendarRange, Compass, ExternalLink, Headphones, HelpCircle, Hexagon, LayoutGrid, List, MessageSquare, PlayCircle, Route, Search, Smartphone, Volume2, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Bookmark, BookOpen, CalendarRange, Compass, ExternalLink, Headphones, HelpCircle, Hexagon, LayoutGrid, List, MessageSquare, PlayCircle, Route, Search, Smartphone, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   audioActionLabel,
@@ -119,6 +121,7 @@ const LibraryGridCard = memo(function LibraryGridCard({ book, index, saved, onCh
         <div className="library-card-label">
           <span className="library-eyebrow">{book.categoryLabel}</span>
           <div className="library-entry-actions">
+            <SynopsisButton book={book} />
             <ShareArticleButton book={book} />
             <BookmarkButton book={book} saved={saved} onToggle={() => onToggleBookmark(book.id)} />
           </div>
@@ -161,6 +164,7 @@ const LibraryListRow = memo(function LibraryListRow({ book, saved, onChoose, onA
         <p className="library-byline">{book.translator ? `Translated by ${book.translator}` : book.author}</p>
       </div>
       <div className="library-entry-actions">
+        <SynopsisButton book={book} />
         <LibraryFormatActions book={book} onOpen={mode => onChoose(book, mode)} onOverview={() => onChoose(book)} onAudio={() => onAudio(book)} />
         <ShareArticleButton book={book} />
         <BookmarkButton book={book} saved={saved} onToggle={() => onToggleBookmark(book.id)} />
@@ -301,6 +305,7 @@ export default function LibraryPage() {
   const readSource = () => { clearOverviewUrl(); setReading({ mode: selected && canReadEbook(selected) ? 'ebook' : 'pdf' }); };
   const activeOverview = selected?.overviews?.find(item => item.id === reading?.overviewId);
   const readerOpen = reading && (!reading.overviewId || activeOverview);
+  useEffect(() => { if (readerOpen || audioBook) stopSynopsis(); }, [readerOpen, audioBook]);
   const pdfDocument = activeOverview ? {
     title: activeOverview.title, pdf: activeOverview.pdf, author: 'Acuity Institute · Visual overview', sourceUrl: '',
   } : selected;
@@ -560,28 +565,13 @@ export default function LibraryPage() {
 
 function BookDetails({ book, bookmark, onClose, onRead, onOverview, onAudio, onAskLibrarian }: { book: LibraryBook; bookmark: React.ReactNode; onClose: () => void; onRead: (mode: ReaderMode) => void; onOverview: (overview: LibraryOverview, present: boolean) => void; onAudio: () => void; onAskLibrarian?: () => void }) {
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null);
-  const [ttsPlaying, setTtsPlaying] = useState(false);
-  const ttsRef = useRef<HTMLAudioElement | null>(null);
-  useEffect(() => { dialog?.showModal(); return () => { dialog?.close(); ttsRef.current?.pause(); }; }, [dialog]);
-  const toggleSynopsisTts = () => {
-    if (!book.ttsUrl) return;
-    if (!ttsRef.current) {
-      ttsRef.current = new Audio(book.ttsUrl);
-      ttsRef.current.addEventListener('ended', () => setTtsPlaying(false));
-    }
-    if (ttsPlaying) {
-      ttsRef.current.pause();
-      setTtsPlaying(false);
-    } else {
-      void ttsRef.current.play().then(() => setTtsPlaying(true)).catch(() => setTtsPlaying(false));
-    }
-  };
+  useEffect(() => { dialog?.showModal(); return () => dialog?.close(); }, [dialog]);
   const audio = book.audio;
   const explainer = isExplainerVideo(audio);
   return <dialog ref={setDialog} className="library-details" onCancel={event => { event.preventDefault(); onClose(); }} aria-labelledby="book-title">
     <button className="library-close" onClick={onClose} aria-label="Close book details" autoFocus><X /></button>
     <div className="library-eyebrow">{book.categoryLabel}{book.period && ` / ${book.period}`}</div><h2 id="book-title">{book.title}</h2><p className="library-byline">{book.author}{book.translator && ` · Translation by ${book.translator}`}</p><p>{book.description}</p>
-    <div className="library-detail-actions">{bookmark}<ShareArticleButton book={book} showLabel />{book.ttsUrl && <button type="button" className="librarian-ask-btn" onClick={toggleSynopsisTts}><Volume2 size={15} aria-hidden="true" /> {ttsPlaying ? 'Pause synopsis' : 'Listen to synopsis'}</button>}{onAskLibrarian && <button type="button" className="librarian-ask-btn" aria-haspopup="dialog" onClick={onAskLibrarian}><MessageSquare size={15} aria-hidden="true" /> Ask me about this record</button>}</div>
+    <div className="library-detail-actions">{bookmark}<ShareArticleButton book={book} showLabel /><SynopsisButton book={book} showLabel />{onAskLibrarian && <button type="button" className="librarian-ask-btn" aria-haspopup="dialog" onClick={onAskLibrarian}><MessageSquare size={15} aria-hidden="true" /> Ask me about this record</button>}</div>
     <BookActions book={book} onRead={onRead} onAudio={onAudio} />
     {audio && <section className="library-audio-section" aria-labelledby="audio-heading">
       <h3 id="audio-heading">{explainer ? <PlayCircle size={18} aria-hidden="true" /> : <Headphones size={18} aria-hidden="true" />} {explainer ? 'Explainer video' : 'Audio version'}</h3>

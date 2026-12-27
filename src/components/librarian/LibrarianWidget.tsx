@@ -14,7 +14,6 @@ import {
   Phone,
   PhoneOff,
   Send,
-  Volume2,
   X,
 } from 'lucide-react';
 import { describeLibrarianContext, starterPromptsFor, useLibrarian } from './LibrarianContext';
@@ -23,6 +22,8 @@ import { useVoiceLibrarian } from './useVoiceLibrarian';
 import { AssistantReply } from './AssistantReply';
 import { useTurnstile } from '../../lib/turnstile';
 import type { LibrarianRecordSummary } from './types';
+import SynopsisButton from '../SynopsisButton';
+import { stopSynopsis } from '../synopsisPlayer';
 import './librarian.css';
 
 function formatTimer(seconds: number) {
@@ -38,25 +39,7 @@ function RecordCard({
   record: LibrarianRecordSummary;
   onSelect?: (id: string) => void;
 }) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState(false);
-
   const edition = '/library/' + encodeURIComponent(record.id) + '/';
-  const toggleTts = () => {
-    if (!record.ttsUrl) return;
-    if (!audioRef.current) {
-      audioRef.current = new Audio(record.ttsUrl);
-      audioRef.current.addEventListener('ended', () => setPlaying(false));
-    }
-    if (playing) {
-      audioRef.current.pause();
-      setPlaying(false);
-    } else {
-      void audioRef.current.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-    }
-  };
-
-  useEffect(() => () => { audioRef.current?.pause(); }, []);
 
   return (
     <article className="librarian-card">
@@ -75,11 +58,7 @@ function RecordCard({
             Open here
           </button>
         )}
-        {record.ttsUrl && (
-          <button type="button" className="librarian-card-btn" onClick={toggleTts}>
-            <Volume2 size={12} aria-hidden="true" /> {playing ? 'Pause summary' : 'Listen'}
-          </button>
-        )}
+        <SynopsisButton book={record} />
         {record.hasAudio && (
           <a className="librarian-card-link" href={`/library/?book=${encodeURIComponent(record.id)}&audio=1`}>
             <Headphones size={12} aria-hidden="true" /> Audio
@@ -122,6 +101,7 @@ export default function LibrarianWidget() {
   const voiceFeedRef = useRef<HTMLDivElement>(null);
   const followVoice = useRef(true);
   const voiceActive = ['connecting', 'listening', 'thinking', 'speaking'].includes(voice.state);
+  useEffect(() => { if (voiceActive) stopSynopsis(); }, [voiceActive]);
   const checking = open && mode === 'voice' && !voiceActive && verifyCall;
   const check = useTurnstile('librarian_voice', checking);
   const showWelcome = !chat.messages.length || Boolean(pinnedRecord && askedRecord !== pinnedRecord);

@@ -221,6 +221,8 @@ test('LibraryPage cards expose Audio version available, Explainer video availabl
 
   const quantumCard = cardByTitle('A Quantum Coherence Corpus');
   assert.equal(quantumCard.querySelector('.library-audio-badge'), null);
+  assert.ok(quantumCard.querySelector('button.synopsis-icon'));
+  assert.ok(taoCard.querySelector('button.synopsis-icon'));
 });
 
 test('Timeline index, Atlas of Ages, Journey through time and Cover timeline carry audio badges', async () => {
@@ -242,6 +244,10 @@ test('Timeline index, Atlas of Ages, Journey through time and Cover timeline car
   assert.equal(journeyDoc.querySelector('.journey-books .journey-audio-badge').textContent.trim(), 'Audio version available');
 
   const coverDoc = open({ layout: 'covers', view: 'content', period: 'antiquity', q: 'Tao Te Ching' });
+  for (const doc of [indexDoc, atlasDoc, journeyDoc, coverDoc]) {
+    assert.match(doc.querySelector('button.synopsis-icon').getAttribute('aria-label'), /Listen to article synopsis for Tao Te Ching/);
+    assert.equal(doc.querySelector('button button.synopsis-icon'), null);
+  }
   assert.ok(coverDoc.querySelector('.cover-pin .cover-pin-audio'));
   assert.match(coverDoc.querySelector('.cover-pin').getAttribute('aria-label'), /Audio version available/);
 });
@@ -251,6 +257,8 @@ test('Generated static SEO record page includes embedded audio player and YouTub
   assert.ok(html.includes('/library/?book=tao-te-ching-legge&amp;audio=1'));
   assert.ok(html.includes('https://www.youtube.com/watch?v=JTr4YK4hLO8'));
   assert.match(html, /Listen to audio version/);
+  assert.ok(html.includes(`data-synopsis="${books.find(b => b.id === 'tao-te-ching-legge').ttsUrl}"`));
+  assert.match(html, /Listen to article synopsis/);
 });
 
 test('All curated books have timeline research records and synced manifest columns', async () => {
@@ -374,4 +382,54 @@ test('First-time LibraryWalkthrough covers Browse, Read, Save, Companions and Ex
   } finally {
     fs.rmSync(out, { force: true });
   }
+});
+
+test('Synopsis controls are absent without a trusted recording and independent of YouTube', async () => {
+  const Button = await loadComponent('src/components/SynopsisButton.tsx', 'synopsis');
+  const render = ttsUrl => renderToStaticMarkup(createElement(Button, { book: { title: 'Sample', ttsUrl }, showLabel: true }));
+  for (const url of [undefined, 'https://example.org/story.mp3', 'https://assets.acuity.institute/library/tts/bad.mp3']) {
+    assert.equal(render(url), '');
+  }
+  assert.match(render(books[0].ttsUrl), /Listen to article synopsis/);
+});
+
+test('Synopsis controls share playback, ignore stale events, recover from errors and release audio', async t => {
+  const player = await importTsModule('src/components/synopsisPlayer.ts');
+  const tracks = [];
+  const original = globalThis.Audio;
+  globalThis.Audio = class {
+    constructor(src) { this.src = src; tracks.push(this); }
+    async play() { this.paused = false; }
+    pause() { this.paused = true; this.onpause?.(); }
+    removeAttribute() { delete this.src; }
+    load() {}
+  };
+  t.after(() => {
+    player.stopSynopsis();
+    if (original) globalThis.Audio = original;
+    else delete globalThis.Audio;
+  });
+  const [a, b] = books.slice(0, 2).map(book => book.ttsUrl);
+  const statuses = [];
+  const off = player.subscribeSynopsis(a, () => statuses.push(player.synopsisStatus(a)));
+  const offB = player.subscribeSynopsis(b, () => {});
+  assert.equal(tracks.length, 0);
+  player.toggleSynopsis(a);
+  player.toggleSynopsis(a);
+  player.toggleSynopsis(a);
+  assert.equal(tracks.length, 1);
+  player.toggleSynopsis(b);
+  assert.deepEqual(statuses, ['playing', 'paused', 'playing', 'idle']);
+  assert.ok(tracks[0].paused);
+  tracks[0].onended();
+  assert.equal(player.synopsisStatus(b), 'playing');
+  tracks[1].onerror();
+  assert.equal(player.synopsisStatus(b), 'error');
+  player.toggleSynopsis(b);
+  tracks[2].onended();
+  assert.equal(player.synopsisStatus(b), 'idle');
+  player.toggleSynopsis(b);
+  offB();
+  assert.ok(tracks[3].paused);
+  off();
 });

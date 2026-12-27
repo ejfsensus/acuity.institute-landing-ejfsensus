@@ -1,6 +1,6 @@
 import {canReadEbook, type LibraryBook, type LibraryCategory} from './library';
 import libraryRelease from './libraryRelease.json';
-import {validateAudioMetadata} from './libraryAudio';
+import {isSynopsisUrl, validateAudioMetadata} from './libraryAudio';
 const origin='https://assets.acuity.institute';
 
 export const bundledCatalogueUrl: string = typeof libraryRelease?.catalogueUrl === 'string' ? libraryRelease.catalogueUrl : '';
@@ -36,6 +36,9 @@ export function validatePublicLibrary(catalogue:unknown):{books:LibraryBook[];ca
   const ids=new Set<string>(),categories=new Map<string,LibraryCategory>();
   const books=input.books.map(b=>{
     if(!/^[a-z0-9-]+$/.test(b.id)||ids.has(b.id)||typeof b.title!=='string'||!Array.isArray(b.tags)||!Array.isArray(b.assets)||!Array.isArray(b.categoryPath)||typeof b.categoryKey!=='string')throw new Error('Invalid public book');
+    if (b.ttsUrl !== undefined && !isSynopsisUrl(b.ttsUrl)) {
+      throw new Error('Invalid synopsis URL');
+    }
     ids.add(b.id);
     const assets=b.assets.map(a=>{
       const ext=a.format==='text'?'txt':a.format==='markdown'?'md':a.format;

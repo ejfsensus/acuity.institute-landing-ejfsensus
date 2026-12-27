@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Publish a complete, validated release; update the latest pointer last."""
-import argparse,hashlib,json,pathlib,urllib.request,datetime,subprocess
+import argparse,re,hashlib,json,pathlib,urllib.request,datetime,subprocess
 p=argparse.ArgumentParser();p.add_argument('--release',required=True);p.add_argument('--inventory',default='../migration-private/library-r2-inventory.json');p.add_argument('--ledger',default='../migration-private/verification.jsonl');p.add_argument('--prepare-only',action='store_true');args=p.parse_args()
 root=pathlib.Path('.');inventory=json.loads(pathlib.Path(args.inventory).read_text());verified={}
 for line in pathlib.Path(args.ledger).read_text().splitlines():
@@ -31,6 +31,11 @@ public_body=json.loads(public_data)
 public_pointer={'version':1,'release':args.release,'catalogueUrl':inventory['baseUrl']+'/'+public_key,'sha256':hashlib.sha256(public_data).hexdigest(),'bytes':len(public_data),'assetCount':len(public_body['assets']),'recordCount':len(public_body['books'])}
 public_pointer_data=(json.dumps(public_pointer,indent=2)+'\n').encode()
 policy={'version':1,'release':args.release,'publicKeys':[a['key'] for a in registry['assets'] if a['visibility']=='public']+[public_key,'library/catalogues/public-latest.json']}
+for book in public_body['books']:
+ if 'ttsUrl' not in book:continue
+ match=re.fullmatch(r'https://assets\.acuity\.institute/(library/tts/[0-9a-f]{64}\.mp3)',book['ttsUrl'])
+ if not match:raise SystemExit('Invalid synopsis URL')
+ policy['publicKeys'].append(match.group(1))
 policy_data=(json.dumps(policy,separators=(',',':'))+'\n').encode()
 pointer={'version':1,'release':args.release,'catalogueUrl':inventory['baseUrl']+'/'+key,'sha256':digest,'bytes':len(data),'assetCount':len(known),'recordCount':len(books)}
 pointer_data=(json.dumps(pointer,indent=2)+'\n').encode()

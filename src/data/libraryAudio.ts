@@ -138,6 +138,8 @@ type MergeableBook = {
   categoryPath: string[];
   audio?: LibraryAudio;
   overviews?: unknown[];
+  ttsUrl?: string;
+  description?: string;
 };
 
 type DerivedCategory = {
@@ -163,10 +165,12 @@ export function mergeCatalogueWithBundled<T extends MergeableBook>(
     seenIds.add(remote.id);
     const bundled = bundledById.get(remote.id);
     if (!bundled) return remote;
+    const ttsUrl = remote.ttsUrl ?? (remote.description === bundled.description ? bundled.ttsUrl : undefined);
     const audio = remote.audio ?? bundled.audio;
     const overviews = remote.overviews?.length ? remote.overviews : bundled.overviews;
     return {
       ...remote,
+      ...(ttsUrl ? { ttsUrl } : {}),
       ...(audio ? { audio } : {}),
       ...(overviews ? { overviews } : {}),
     };
@@ -198,4 +202,8 @@ export function mergeCatalogueWithBundled<T extends MergeableBook>(
     books: merged,
     categories: [...categoryMap.values()].sort((a, b) => a.key.localeCompare(b.key)),
   };
+}
+
+export function isSynopsisUrl(value: unknown): value is string {
+  return typeof value === 'string' && /^https:\/\/assets\.acuity\.institute\/library\/tts\/[a-f0-9]{64}\.mp3$/.test(value);
 }

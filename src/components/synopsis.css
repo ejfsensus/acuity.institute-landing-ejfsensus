@@ -1,0 +1,32 @@
+button.synopsis-icon, button.synopsis-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  vertical-align: middle;
+  color: #ebd39d;
+  border: 1px solid #b9954c55;
+  background: #d4a8430d;
+  cursor: pointer;
+}
+button.synopsis-icon { width: 32px; height: 32px; padding: 0; border-radius: 50%; }
+button.synopsis-action { min-height: 42px; padding: 8px 12px; gap: 8px; border-radius: 6px; font-size: 13px; }
+button:is(.synopsis-icon,.synopsis-action):is(:hover,:focus-visible,[data-status=playing]) {
+  color: #17150f; background: #efd594; border-color: #efd594;
+}
+button:is(.synopsis-icon,.synopsis-action):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.library-list-row .library-entry-actions { flex-wrap: wrap; }
+.library-card-label .library-eyebrow { overflow-wrap: anywhere; }
+.timeline-entry-text .synopsis-icon { margin: .45rem .5rem 0 0; }
+.journey-books li, .ages-shelf-track li { position: relative; }
+.journey-books li:has(.synopsis-icon) .journey-book-open { padding-right: 36px; }
+.journey-books .synopsis-icon { position: absolute; right: 0; top: 0; }
+.ages-shelf-track .synopsis-icon, .cover-pins .synopsis-icon, .ages-star .synopsis-icon {
+  position: absolute; background: #152321; box-shadow: 0 1px 5px #0007;
+}
+.ages-shelf-track .synopsis-icon { right: 0; top: 4px; }
+.cover-pins .synopsis-icon { bottom: -4px; left: -4px; width: 25px; height: 25px; }
+.ages-star .synopsis-icon { top: -14px; right: 15px; width: 26px; height: 26px; }
+.ages-star-leading .synopsis-icon { right: auto; left: 15px; }
+.ages-star-leading .ages-star-count { left: -11px; }
+.cover-pins .synopsis-icon svg, .ages-star .synopsis-icon svg { width: 14px; }

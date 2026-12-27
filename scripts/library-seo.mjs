@@ -7,7 +7,7 @@ export const WEBSITE_ID = ORIGIN + '/#website';
 export const LIBRARY_ID = ORIGIN + '/library/#collection';
 export const DEFAULT_OG_IMAGE = ORIGIN + '/og.png';
 // Bump when the generated page templates change so sitemap lastmod stays truthful.
-export const TEMPLATE_DATE = '2026-12-23';
+export const TEMPLATE_DATE = '2026-12-27';
 // Paths already used under /library/ by assets, data files and hubs.
 export const RESERVED_SLUGS = new Set(['books', 'overviews', 'collections', 'assets', 'catalogues', 'timeline', 'mcp', 'pdfjs', 'pwa', 'manifest.webmanifest', 'sw.js', 'index.html', 'provenance.json', 'redirects.json', 'categories.json', 'release.json']);
 
@@ -249,6 +249,9 @@ export function renderBookPage(book, {books, texts, byKey, lastmod}) {
   const hub = [...trail].reverse().find(c => c.path.startsWith('/library/collections/'));
   const audio = book.audio;
   const isAudiobook = audio && audio.mediaType !== 'explainer_overview';
+  const synopsisAction = book.ttsUrl
+    ? `<button type="button" class="article-share-trigger" data-synopsis="${escapeHtml(book.ttsUrl)}" hidden>Listen to article synopsis</button>`
+    : '';
   const audioAction = audio ? `<a href="/library/?book=${escapeHtml(book.id)}&amp;audio=1">${isAudiobook ? 'Listen to audio version' : 'Watch explainer video'}</a>` : '';
   const audioSection = audio ? `<h3>${isAudiobook ? 'Audio version' : 'Explainer video'}</h3><p>${escapeHtml(audio.title)}${audio.channel ? ` · ${escapeHtml(audio.channel)}` : ''}${audio.duration ? ` · ${escapeHtml(audio.duration)}` : ''}${audio.playlistCount ? ` (${audio.playlistCount} videos)` : ''}</p><ul><li><a href="/library/?book=${escapeHtml(book.id)}&amp;audio=1">Open embedded player</a></li><li><a href="${escapeHtml(audio.youtubeUrl)}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></li></ul>` : '';
   const body = `${crumbHtml(trail)}
@@ -257,7 +260,7 @@ export function renderBookPage(book, {books, texts, byKey, lastmod}) {
 <h1>${escapeHtml(book.title)}</h1>
 ${book.subtitle ? `<p class="subtitle">${escapeHtml(book.subtitle)}</p>` : ''}
 <dl class="facts">${facts.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>
-<div class="actions"><a class="primary" href="/library/?book=${escapeHtml(book.id)}">Open in the Acuity reader</a>${audioAction}<button type="button" class="article-share-trigger" data-article-share aria-haspopup="dialog" hidden>Share</button><button type="button" class="article-share-trigger" data-librarian-ask hidden>Ask me about this record</button>${formats.filter(x => x.format !== 'markdown').map(x => `<a href="${escapeHtml(x.url)}"${x.format === 'pdf' || x.format === 'text' ? '' : ' download'}>${x.format === 'pdf' ? 'Read or download PDF' : `Download ${FORMAT_LABEL[x.format]}`}</a>`).join('')}</div>
+<div class="actions"><a class="primary" href="/library/?book=${escapeHtml(book.id)}">Open in the Acuity reader</a>${synopsisAction}${audioAction}<button type="button" class="article-share-trigger" data-article-share aria-haspopup="dialog" hidden>Share</button><button type="button" class="article-share-trigger" data-librarian-ask hidden>Ask me about this record</button>${formats.filter(x => x.format !== 'markdown').map(x => `<a href="${escapeHtml(x.url)}"${x.format === 'pdf' || x.format === 'text' ? '' : ' download'}>${x.format === 'pdf' ? 'Read or download PDF' : `Download ${FORMAT_LABEL[x.format]}`}</a>`).join('')}</div>
 <h2>About this ${isPresentation ? 'presentation' : 'text'}</h2>
 ${String(book.description || '').split(/\n{2,}/).map(p => `<p>${escapeHtml(p)}</p>`).join('\n')}
 ${book.editionNote ? `<h2>About this edition</h2><p>${escapeHtml(book.editionNote)}</p>` : ''}

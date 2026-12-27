@@ -1,3 +1,4 @@
+import SynopsisButton from '../components/SynopsisButton';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Compass, Headphones, PlayCircle, Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -77,6 +78,7 @@ function JourneyBooks({ entries, title, open, onClose, onOpen, onPlayAudio }: {
             <span className="journey-drawer-date">{entry.date?.label ?? 'Undated'}</span>
             <ArrowUpRight size={17} aria-hidden="true" />
           </button>
+          <SynopsisButton book={entry.book} />
           {audio && <button
             type="button"
             className={explainer ? 'journey-drawer-audio journey-drawer-audio-explainer' : 'journey-drawer-audio'}
@@ -206,6 +208,7 @@ export default function LibraryJourney({ entries, collections, collection, mode,
                         <strong dir="auto">{entry.book.title}</strong>
                       </span>
                     </button>
+                    <SynopsisButton book={entry.book} />
                     {audio && <button
                       type="button"
                       className={explainer ? 'journey-audio-badge journey-audio-badge-explainer' : 'journey-audio-badge'}

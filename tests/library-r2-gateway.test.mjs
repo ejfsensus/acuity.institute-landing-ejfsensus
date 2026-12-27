@@ -30,3 +30,13 @@ test('CORS allows declared reader origins and never acts as authentication',asyn
  const options=await serve(request({Origin:'https://acuity.institute'},'OPTIONS'),env(false));assert.equal(options.status,204);
  assert.equal((await serve(new Request('https://assets.acuity.institute/library/control/ingest-inventory.json',{headers:{Authorization:'Bearer private-test-key'}}),env())).status,404);
 });
+test('Synopsis streaming requires publication and supports byte ranges', async () => {
+  const path = 'library/tts/' + 'c'.repeat(64) + '.mp3';
+  const req = new Request('https://assets.acuity.institute/' + path, {headers:{Range:'bytes=0-15'}});
+  assert.equal((await serve(req, env(false))).status, 401);
+  publicKeys.push(path);
+  const response = await serve(req, env());
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get('Content-Range'), 'bytes 0-15/100');
+  assert.match(response.headers.get('Cache-Control'), /immutable/);
+});

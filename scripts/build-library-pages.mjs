@@ -68,7 +68,7 @@ writeLibraryPage(timelinePage, `<main id="main" class="home-fallback" tabindex="
   url: ORIGIN + timelinePage.path, name: timelinePage.name, description: timelinePage.description,
   isPartOf: {'@id': structured['@id']},
 });
-await build({ entryPoints: ['src/components/libraryShare.ts'], bundle: true, format: 'esm', minify: true, outfile: 'dist/library/share.js' });
+await build({ entryPoints: ['src/components/libraryArticle.ts'], bundle: true, format: 'esm', minify: true, outfile: 'dist/library/share.js' });
 fs.copyFileSync('src/components/libraryShare.css', 'dist/library/share.css');
 await build({ entryPoints: ['src/components/librarian/librarianLauncher.ts'], bundle: true, format: 'esm', minify: true, outfile: 'dist/library/librarian-launcher.js' });
 

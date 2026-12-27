@@ -1,3 +1,4 @@
+import SynopsisButton from '../components/SynopsisButton';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, Compass, Headphones, Library, PlayCircle, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -288,6 +289,7 @@ export default function LibraryCoverTimeline({ entries, collections, collection,
                       {explainer ? <PlayCircle size={10} /> : <Headphones size={10} />}
                     </span>}
                   </button>
+                  <SynopsisButton book={entry.book} />
                 </li>;
               })}
             </ol>

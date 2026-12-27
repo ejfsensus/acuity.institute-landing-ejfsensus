@@ -1,3 +1,5 @@
+import { stopSynopsis } from '../components/synopsisPlayer';
+import SynopsisButton from '../components/SynopsisButton';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, CalendarDays, ChevronDown, Clock, Compass, Headphones, Hexagon, List, MessageSquare, PlayCircle, Route, Search, X } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -81,6 +83,7 @@ function Feature({ entry, onOpen, onPlayAudio }: { entry: TimelineEntry; onOpen:
       <span className="timeline-feature-title" dir="auto">{entry.book.title}</span>
       {entry.book.author && entry.book.author !== 'Unknown' && <span className="timeline-feature-author">{entry.book.author}</span>}
     </button>
+    <SynopsisButton book={entry.book} />
     {audio && <button
       type="button"
       className={explainer ? 'timeline-audio-badge timeline-audio-badge-explainer' : 'timeline-audio-badge'}
@@ -106,6 +109,7 @@ function EntryRow({ entry, onOpen, onPlayAudio }: { entry: TimelineEntry; onOpen
       <h4><button type="button" onClick={() => onOpen(book.id)} dir="auto">{book.title}</button></h4>
       <p>{[book.author && book.author !== 'Unknown' ? book.author : '', collection].filter(Boolean).join(' · ')}</p>
       {research?.status === 'File mismatch' && <p className="timeline-entry-flag">Catalogue discrepancy</p>}
+      <SynopsisButton book={book} />
       {audio && <button
         type="button"
         className={explainer ? 'timeline-audio-badge timeline-audio-badge-explainer' : 'timeline-audio-badge'}
@@ -164,6 +168,7 @@ function ResearchDialog({ entry, onClose, onPlayAudio, showDescription, onAskLib
         </a></li>)}</ol>
       </div>}
       <div className="timeline-dialog-actions">
+        <SynopsisButton book={entry.book} showLabel />
         <Link className="timeline-primary" to={`/library/?book=${encodeURIComponent(entry.book.id)}`}><BookOpen size={17} aria-hidden="true" /> Open in the Library</Link>
         {onAskLibrarian && <button
           type="button"
@@ -232,6 +237,7 @@ export default function LibraryTimelinePage() {
   const opened = entries.find(entry => entry.book.id === openedId);
   const audioBook = entries.find(entry => entry.book.id === audioBookId && !!entry.book.audio)?.book;
   const playAudio = (id: string) => {
+    stopSynopsis();
     setOpenedId(undefined);
     setAudioBookId(id);
   };
