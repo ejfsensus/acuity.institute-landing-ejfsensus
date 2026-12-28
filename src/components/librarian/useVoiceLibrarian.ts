@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { buildVoiceAgentSettings, type VoiceModels } from './voiceConfig';
+import { buildVoiceAgentSettings, readAloud, type VoiceModels } from './voiceConfig';
 import type { LibrarianContext, LibrarianRecordSummary, VoiceCallState } from './types';
 
 type VoiceTurn = {
@@ -42,6 +42,20 @@ function downsampleTo16k(buffer: Float32Array, inputRate: number): Float32Array 
   return result;
 }
 
+function voiceRecord(record: LibrarianRecordSummary) {
+  return {
+    readAloud: readAloud(record),
+    title: record.title,
+    author: record.author,
+    translator: record.translator,
+    id: record.id,
+    period: record.period,
+    collection: record.collection,
+    formats: record.formats,
+    hasAudio: record.hasAudio,
+  };
+}
+
 async function runVoiceTool(
   name: string,
   args: Record<string, unknown>,
@@ -49,31 +63,32 @@ async function runVoiceTool(
   signal: AbortSignal,
 ): Promise<string> {
   try {
-    if (name === 'search_library') {
+    if (name === 'search_library' || name === 'browse_era') {
+      const era = name === 'browse_era';
       const qs = new URLSearchParams();
-      if (typeof args.query === 'string') qs.set('q', args.query);
       if (typeof args.collection === 'string') qs.set('collection', args.collection);
       if (typeof args.period === 'string') qs.set('period', args.period);
-      if (typeof args.format === 'string') qs.set('format', args.format);
-      if (args.has_audio === true) qs.set('has_audio', 'true');
+      if (era) {
+        if (typeof args.mode === 'string') qs.set('mode', args.mode);
+      } else {
+        if (typeof args.query === 'string') qs.set('q', args.query);
+        if (typeof args.format === 'string') qs.set('format', args.format);
+        if (args.has_audio === true) qs.set('has_audio', 'true');
+      }
       qs.set('limit', String(Math.min(6, Math.max(1, Number(args.limit) || 4))));
-      const res = await fetch(`/api/librarian/search?${qs.toString()}`, { signal });
+      const res = await fetch(`/api/librarian/${era ? 'era' : 'search'}?${qs}`, { signal });
       if (!res.ok) throw new Error('Search unavailable');
       const data = await res.json();
       const records: LibrarianRecordSummary[] = Array.isArray(data.records) ? data.records : [];
-      if (records.length) onCards(records);
+      const titled = records.filter(r => r.title?.trim());
+      if (titled.length) onCards(titled);
       return JSON.stringify({
-        returned: records.length,
-        records: records.map(r => ({
-          id: r.id,
-          title: r.title,
-          author: r.author,
-          translator: r.translator,
-          period: r.period,
-          summary: r.shortDescription,
-          hasAudio: r.hasAudio,
-          formats: r.formats,
-        })),
+        period: data.period,
+        returned: titled.length,
+        // Preserve the era endpoint's dating and attribution fields.
+        records: titled.map(r => era
+          ? { ...r, readAloud: readAloud(r) }
+          : { ...voiceRecord(r), summary: r.shortDescription }),
       });
     }
 
@@ -82,33 +97,13 @@ async function runVoiceTool(
       const res = await fetch(`/api/librarian/record/${encodeURIComponent(id)}`, { signal });
       if (!res.ok) throw new Error('Record not found');
       const record = await res.json();
+      if (!record.title?.trim()) throw new Error('Missing record title');
       onCards([record]);
       return JSON.stringify({
-        id: record.id,
-        title: record.title,
-        author: record.author,
-        translator: record.translator,
-        period: record.period,
-        collection: record.collection,
+        ...voiceRecord(record),
         description: record.description,
-        formats: record.formats,
-        hasAudio: record.hasAudio,
         audioDuration: record.audioDuration,
       });
-    }
-
-    if (name === 'browse_era') {
-      const qs = new URLSearchParams();
-      if (typeof args.period === 'string') qs.set('period', args.period);
-      if (typeof args.mode === 'string') qs.set('mode', args.mode);
-      if (typeof args.collection === 'string') qs.set('collection', args.collection);
-      qs.set('limit', String(Math.min(6, Math.max(1, Number(args.limit) || 4))));
-      const res = await fetch(`/api/librarian/era?${qs.toString()}`, { signal });
-      if (!res.ok) throw new Error('Era browse unavailable');
-      const data = await res.json();
-      const records: LibrarianRecordSummary[] = Array.isArray(data.records) ? data.records : [];
-      if (records.length) onCards(records);
-      return JSON.stringify({ period: data.period, returned: records.length, records });
     }
 
     if (name === 'search_passages') {
@@ -118,7 +113,12 @@ async function runVoiceTool(
       qs.set('limit', '2');
       const res = await fetch(`/api/librarian/passages?${qs.toString()}`, { signal });
       if (!res.ok) throw new Error('Passage search unavailable');
-      return JSON.stringify(await res.json());
+      const data = await res.json();
+      const passages: { title: string; author?: string }[] = data.passages ?? [];
+      return JSON.stringify({
+        ...data,
+        passages: passages.filter(p => p.title?.trim()).map(p => ({ ...p, readAloud: readAloud(p) })),
+      });
     }
 
     if (name === 'get_library_stats') {

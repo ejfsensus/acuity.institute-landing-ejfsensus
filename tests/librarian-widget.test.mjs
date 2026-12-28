@@ -214,7 +214,8 @@ test('voice survives state transitions and only spends a fresh challenge on deli
   assert.deepEqual(agent.speak.provider, { type: 'deepgram', version: 'v2', model: 'flux-dennis-en', speed: 1.2, expressivity: 1 });
   assert.deepEqual(agent.think.provider, { type: 'google', model: 'gemini-3.8-flash' });
   assert.equal(agent.greeting, firstGreeting);
-  assert.match(ws.sent[0].agent.think.prompt, /Tao Te Ching/);
+  assert.match(agent.think.prompt, /say each title aloud first/);
+  assert.match(agent.think.prompt, /readAloud: Tao Te Ching by Laozi/);
   await ws.receive({ type: 'Welcome' });
   assert.match(find('.librarian-voice-status').textContent, /Connecting/);
   await ws.receive({ type: 'SettingsApplied' });
@@ -247,6 +248,56 @@ test('voice survives state transitions and only spends a fresh challenge on deli
   await act(async () => sockets[1].onclose({ code: 1006 }));
   assert.ok(tracks[1].stopped);
   assert.match(find('.librarian-msg.is-system').textContent, /1006/);
+});
+
+test('voice tools give each choice a spoken title and keep the original title on cards', async t => {
+  const { sockets } = voiceMocks(t);
+  await mount(t);
+  await click('.librarian-mode-btn');
+  await click('.librarian-voice-start');
+  const [ws] = sockets;
+  ws.onopen();
+  await ws.receive({ type: 'SettingsApplied' });
+
+  const original = { id: 'original', title: '道德經', author: 'Traditional · Taoist' };
+  const edition = { id: 'edition', title: 'The "art" of rhetoric', author: 'Aristotle' };
+  const passage = { title: 'The Diamond Sutra', author: null, text: 'Exact excerpt.' };
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.startsWith('/api/librarian/search?')) return Response.json({
+      records: [record, original, { id: 'broken', title: ' ', author: 'Unknown' }, edition],
+    });
+    if (url.startsWith('/api/librarian/era?')) return Response.json({
+      period: 'classical', records: [{ id: 'analects', title: '論語', author: 'Traditional · Confucian' }],
+    });
+    if (url.startsWith('/api/librarian/record/')) return Response.json({
+      id: 'poem', title: 'The Song Celestial', author: 'Edwin Arnold (trans)',
+    });
+    if (url.startsWith('/api/librarian/passages?')) return Response.json({ passages: [passage] });
+    assert.fail(url);
+  });
+
+  async function tool(name, args) {
+    await ws.receive({ type: 'FunctionCallRequest', functions: [
+      { id: name, name, arguments: JSON.stringify(args), client_side: true },
+    ] });
+    const response = ws.sent.at(-1);
+    assert.equal(response.id, name);
+    return JSON.parse(response.content);
+  }
+  const search = await tool('search_library', { query: 'philosophy' });
+  assert.equal(search.returned, 3);
+  assert.deepEqual(search.records.map(r => r.readAloud), [
+    'Tao Te Ching by Laozi', 'Tao Te Ching', 'The art of rhetoric by Aristotle',
+  ]);
+  await ws.receive({ type: 'ConversationText', role: 'assistant', content: search.records[0].readAloud });
+  assert.deepEqual(Array.from(document.querySelectorAll('.librarian-card-title'), el => el.textContent),
+    [record.title, original.title, edition.title]);
+  const era = await tool('browse_era', { period: 'classical' });
+  assert.equal(era.records[0].readAloud, 'The Analects');
+  const details = await tool('get_record_details', { record_id: 'poem' });
+  assert.equal(details.readAloud, 'The Song Celestial, translated by Edwin Arnold');
+  const results = await tool('search_passages', { query: 'excerpt' });
+  assert.deepEqual(results.passages[0], { ...passage, readAloud: passage.title });
 });
 
 test('voice follows new turns, preserves reading position through fragments and keeps cards with their reply', async t => {

@@ -1,4 +1,20 @@
-import type { LibrarianContext } from './types';
+import type { LibrarianContext, LibrarianRecordSummary } from './types';
+
+// Preserve the exact catalogue title on cards. Give the English voice a plain
+// phrase it can speak without interpreting emphasis, links or edition IDs.
+export function readAloud(record: Pick<LibrarianRecordSummary, 'title' | 'author'>): string {
+  const title = record.title.trim();
+  if (!title) return '';
+  // These two original-language editions have no Latin text in their titles.
+  const spoken = title === '論語' ? 'The Analects' : title === '道德經' ? 'Tao Te Ching' : title;
+  // Legacy editions sometimes put the translation credit in the author field.
+  const credit = record.author?.trim() ?? '';
+  const translatorOnly = /\(trans\.?\)$/i.test(credit);
+  const name = credit.replace(/\s*\([^()]*\btrans\.?\)$/i, '').trim();
+  const named = name && !/^(unknown|anonymous|traditional|various)\b/i.test(name);
+  const phrase = named ? spoken + (translatorOnly ? ', translated by ' : ' by ') + name : spoken;
+  return phrase.replace(/["“”*_]/g, '').replace(/&/g, ' and ').replace(/\s+/g, ' ').trim();
+}
 
 function formatContextNote(ctx: LibrarianContext): string {
   const lines = [`Current page: ${ctx.route}`];
@@ -11,11 +27,12 @@ function formatContextNote(ctx: LibrarianContext): string {
   if (ctx.record) {
     const r = ctx.record;
     lines.push(
-      `Open record: "${r.title}" (id: ${r.id})` +
-        (r.author ? ` by ${r.author}` : '') +
+      `Open record: ${r.title} (id: ${r.id})` +
+        (r.author ? `, credited to ${r.author}` : '') +
         (r.translator ? `, translated by ${r.translator}` : '') +
         (r.period ? ` [${r.period}]` : '') +
         (r.shortDescription ? ` — ${r.shortDescription}` : ''),
+      `readAloud: ${readAloud(r)}`,
     );
   }
   return lines.join('\n');
@@ -37,7 +54,9 @@ export function buildVoiceAgentSettings(ctx: LibrarianContext, returning = false
     'If they ask for examples or accept the offer, give two short questions they could ask. Tailor them to the open work or era when possible. For example, “Where should I start with Stoicism?” and “Can you find me a short audiobook?”',
     'For “this book” or “this edition”, use the open record below. Explore ideas across philosophy, sacred texts and history, distinguishing interpretation from catalogue facts.',
     'Use the Library tools to verify recommendations, authors, editions, audio, eras, statistics and passages. Only quote text returned by passage search. Never invent quotes or titles.',
-    'Explain why a recommendation fits. Leave links and formatting on screen. Suggest Chat for detailed comparisons or full citations.',
+    'When offering works, say each title aloud first, even when a card is visible. Use the full readAloud phrase for each choice in plain speech. Never give just an author or a card number.',
+    'Use plain text only. No Markdown, asterisks, quotation marks around titles, links or IDs. Offer two choices at a time unless asked for more. Explain briefly why each fits.',
+    'Suggest Chat for detailed comparisons or full citations.',
     '',
     'Visitor context right now:',
     formatContextNote(ctx),
