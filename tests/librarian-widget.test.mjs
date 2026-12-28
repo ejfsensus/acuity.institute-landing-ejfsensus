@@ -211,8 +211,8 @@ test('voice survives state transitions and only spends a fresh challenge on deli
   ws.onopen();
   const { agent } = ws.sent[0];
   assert.deepEqual(agent.listen.provider, { type: 'deepgram', model: 'nova-3' });
-  assert.deepEqual(agent.speak.provider, { type: 'deepgram', version: 'v2', model: 'flux-dennis-en' });
-  assert.deepEqual(agent.think.provider, { type: 'google', model: 'gemini-3.8-flash' });
+  assert.deepEqual(agent.speak.provider, { type: 'deepgram', version: 'v2', model: 'flux-dennis-en', speed: 1.2, expressivity: 1 });
+  assert.deepEqual(agent.think.provider, { type: 'open_ai', model: 'gpt-6.1-terra', temperature: 0.6 });
   assert.equal(agent.greeting, firstGreeting);
   assert.match(ws.sent[0].agent.think.prompt, /Tao Te Ching/);
   await ws.receive({ type: 'Welcome' });
@@ -249,6 +249,57 @@ test('voice survives state transitions and only spends a fresh challenge on deli
   assert.match(find('.librarian-msg.is-system').textContent, /1006/);
 });
 
+test('voice follows new turns, preserves reading position through fragments and keeps cards with their reply', async t => {
+  const { sockets } = voiceMocks(t);
+  await mount(t);
+  await click('.librarian-mode-btn');
+  await click('.librarian-voice-start');
+  const [ws] = sockets;
+  ws.onopen();
+  await ws.receive({ type: 'SettingsApplied' });
+  const feed = find('.librarian-voice-transcript');
+  const say = (role, content) => ws.receive({ type: 'ConversationText', role, content });
+  // Supply layout metrics for the scroll code in jsdom.
+  t.mock.getter(window.HTMLElement.prototype, 'offsetTop', function () {
+    if (this.parentElement === feed) return Array.from(feed.children).indexOf(this) * 300;
+    const longQuestion = this.previousElementSibling?.textContent.length > 100;
+    return this.parentElement?.offsetTop + (longQuestion ? 400 : 60);
+  });
+  Object.defineProperty(feed, 'clientHeight', { value: 250 });
+  await say('assistant', 'Welcome!');
+  await ws.receive({ type: 'AgentAudioDone' });
+  await ws.receive({ type: 'UserStartedSpeaking' });
+  await say('user', 'Which edition?');
+  assert.equal(feed.scrollTop, 300);
+  await ws.receive({ type: 'FunctionCallRequest', functions: [
+    { id: 'fn1', name: 'search_library', arguments: '{"query":"Tao"}', client_side: true },
+  ] });
+  await say('assistant', 'Try this translation.');
+  const answer = feed.lastElementChild.querySelector('.is-assistant');
+  assert.equal(feed.scrollTop, 300);
+  feed.scrollTop = 370;
+  await say('assistant', 'It has notes.');
+  await ws.receive({ type: 'AgentAudioDone' });
+  assert.equal(answer.textContent, 'Try this translation. It has notes.');
+  assert.equal(feed.scrollTop, 370);
+  assert.equal(answer.nextElementSibling.querySelector('.librarian-card-title').textContent, record.title);
+
+  feed.scrollTop = 80;
+  await act(async () => feed.dispatchEvent(new window.Event('scroll')));
+  await ws.receive({ type: 'UserStartedSpeaking' });
+  await say('user', 'Who translated it?');
+  await say('assistant', 'James Legge.');
+  assert.equal(feed.scrollTop, 80);
+  assert.equal(feed.lastElementChild.querySelector('.librarian-card'), null);
+  await click('[aria-label="Back to live transcript"]');
+  assert.equal(feed.scrollTop, 600);
+  await ws.receive({ type: 'UserStartedSpeaking' });
+  await say('user', 'Tell me more. '.repeat(30));
+  assert.equal(feed.scrollTop, 900);
+  await say('assistant', 'Of course.');
+  assert.equal(feed.scrollTop, 1300);
+});
+
 test('cancelling a pending microphone prompt stops a late stream without requesting a token', async t => {
   const { grants, sockets, tracks } = voiceMocks(t);
   const media = navigator.mediaDevices;
@@ -273,7 +324,7 @@ test('the welcome survives failed setup and a new widget remembers a connected c
   sockets[0].onopen();
   const { agent } = sockets[0].sent[0];
   assert.equal(agent.greeting, firstGreeting);
-  assert.deepEqual(agent.speak.provider, { type: 'deepgram', version: 'v1', model: 'aura-2-thalia-en' });
+  assert.deepEqual(agent.speak.provider, { type: 'deepgram', version: 'v1', model: 'aura-2-thalia-en', speed: 1.2 });
   assert.deepEqual(agent.think.provider, { type: 'open_ai', model: 'gpt-4.1-mini' });
   assert.equal(agent.listen.provider.model, 'nova-3');
   await sockets[0].receive({ type: 'Welcome' });

@@ -68,6 +68,18 @@ function RecordCard({
   );
 }
 
+// Keep a short question in view, but give a long reply room to start on screen.
+function scrollToTurn(feed: HTMLElement) {
+  const latest = feed.lastElementChild as HTMLElement | null;
+  if (!latest) return;
+  const top = latest.offsetTop - parseFloat(window.getComputedStyle(feed).paddingTop || '0');
+  const reply = latest.querySelector<HTMLElement>('.is-assistant');
+  const offset = reply && reply.offsetTop - top > feed.clientHeight / 2 ? reply.offsetTop - top : 0;
+  // Reserve room beneath the first sentence even when the question fills the viewport.
+  latest.style.setProperty('--reply-offset', offset + 'px');
+  feed.scrollTop = top + offset;
+}
+
 export default function LibrarianWidget() {
   const {
     open,
@@ -96,7 +108,9 @@ export default function LibrarianWidget() {
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const feedRef = useRef<HTMLDivElement>(null);
   const voiceFeedRef = useRef<HTMLDivElement>(null);
-  const followVoice = useRef(true);
+  const [voicePaused, setVoicePaused] = useState(false);
+  const lastVoiceTurn = voice.transcript[voice.transcript.length - 1];
+  const hasVoiceReply = Boolean(lastVoiceTurn?.answer);
   const voiceActive = ['connecting', 'listening', 'thinking', 'speaking'].includes(voice.state);
   useEffect(() => { if (voiceActive) stopSynopsis(); }, [voiceActive]);
   const checking = open && mode === 'voice' && !voiceActive && verifyCall;
@@ -128,12 +142,7 @@ export default function LibrarianWidget() {
     const feed = feedRef.current;
     if (!feed) return;
     const latest = feed.lastElementChild as HTMLElement | null;
-    if (latest) {
-      const top = latest.offsetTop - parseFloat(window.getComputedStyle(feed).paddingTop || '0');
-      const reply = latest.querySelector<HTMLElement>('.is-assistant');
-      // Leave the question visible unless it would push the answer below the fold.
-      feed.scrollTop = reply && reply.offsetTop - top > feed.clientHeight / 2 ? reply.offsetTop : top;
-    }
+    scrollToTurn(feed);
     const update = () => setMoreBelow(feed.scrollHeight - feed.clientHeight - feed.scrollTop > 48);
     const observer = new ResizeObserver(update);
     observer.observe(feed);
@@ -146,10 +155,11 @@ export default function LibrarianWidget() {
     };
   }, [open, mode, lastMessageId, showWelcome, pinnedRecord]);
 
-  useEffect(() => {
+  // Follow the start of each question and answer, never individual sentences.
+  useLayoutEffect(() => {
     const feed = voiceFeedRef.current;
-    if (feed && followVoice.current) feed.scrollTop = feed.scrollHeight;
-  }, [voice.transcript, voice.pinnedCards]);
+    if (feed && !voicePaused && lastVoiceTurn?.id) scrollToTurn(feed);
+  }, [open, mode, lastVoiceTurn?.id, hasVoiceReply, voicePaused]);
 
   useEffect(() => {
     if (!open || mode !== 'chat' || !pendingPrompt || chat.busy) return;
@@ -170,7 +180,7 @@ export default function LibrarianWidget() {
     if (!check.token || voiceActive) return;
     // Unmount the spent challenge. Only an explicit retry should request a fresh one.
     setVerifyCall(false);
-    followVoice.current = true;
+    setVoicePaused(false);
     void voice.startCall(context, check.token);
   };
 
@@ -407,26 +417,41 @@ export default function LibrarianWidget() {
             )}
           </div>
 
-          <div className="librarian-voice-transcript" ref={voiceFeedRef} role="log" aria-label="Call transcript"
-            onScroll={({ currentTarget: feed }) => { followVoice.current = feed.scrollHeight - feed.clientHeight - feed.scrollTop < 48; }}>
-            {voice.error && <div className="librarian-msg is-system">{voice.error}</div>}
-            {!voiceActive && !voice.transcript.length && !voice.error && (
-              <p className="librarian-voice-note">
-                Speak naturally to search the Library, explore eras, or ask about this work. Calls last up to 5 minutes.
-                For deep multi-source passages and formatted citations, switch to Chat.
-              </p>
-            )}
-            {voice.transcript.map(entry => (
-              <div key={entry.id} className={`librarian-msg is-${entry.role}`}>
-                {entry.text}
-              </div>
-            ))}
-            {voice.pinnedCards.length > 0 && (
-              <div className="librarian-cards">
-                {voice.pinnedCards.map(card => (
-                  <RecordCard key={card.id} record={card} onSelect={openRecord} />
-                ))}
-              </div>
+          {voice.error && <div role="alert" className="librarian-msg is-system">{voice.error}</div>}
+          <div className="librarian-thread">
+            <div className="librarian-voice-transcript" ref={voiceFeedRef} role="log" aria-label="Call transcript"
+              tabIndex={0}
+              onScroll={({ currentTarget: feed }) => {
+                const latest = feed.lastElementChild as HTMLElement | null;
+                // Scrolling through the current answer keeps live following enabled.
+                setVoicePaused(Boolean(latest && feed.scrollTop < latest.offsetTop - 16));
+              }}>
+              {!voiceActive && !voice.transcript.length && !voice.error && (
+                <p className="librarian-voice-note">
+                  Speak naturally to search the Library, explore eras, or ask about this work. Calls last up to 5 minutes.
+                  For deep multi-source passages and formatted citations, switch to Chat.
+                </p>
+              )}
+              {voice.transcript.map(turn => (
+                <section key={turn.id} className="librarian-turn">
+                  {turn.question && <div className="librarian-msg is-user">{turn.question}</div>}
+                  {turn.answer && <div className="librarian-msg is-assistant">{turn.answer}</div>}
+                  {Boolean(turn.cards?.length) && (
+                    <div className="librarian-cards">
+                      {turn.cards?.map(card => (
+                        <RecordCard key={card.id} record={card} onSelect={openRecord} />
+                      ))}
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+            {voicePaused && (
+              <button type="button" className="librarian-jump"
+                aria-label={voiceActive ? 'Back to live transcript' : 'Jump to latest'}
+                onClick={() => setVoicePaused(false)}>
+                <ArrowDown size={16} />
+              </button>
             )}
           </div>
 

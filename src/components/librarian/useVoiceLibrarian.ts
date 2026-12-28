@@ -2,10 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { buildVoiceAgentSettings, type VoiceModels } from './voiceConfig';
 import type { LibrarianContext, LibrarianRecordSummary, VoiceCallState } from './types';
 
-export type VoiceTranscriptEntry = {
-  id: string;
-  role: 'user' | 'assistant';
-  text: string;
+type VoiceTurn = {
+  id: number;
+  question?: string;
+  answer?: string;
+  cards?: LibrarianRecordSummary[];
 };
 
 const DEFAULT_MAX_CALL_SECONDS = 300; // 5-minute max call
@@ -142,8 +143,7 @@ export function useVoiceLibrarian() {
   const [muted, setMuted] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [maxCallSeconds, setMaxCallSeconds] = useState(DEFAULT_MAX_CALL_SECONDS);
-  const [transcript, setTranscript] = useState<VoiceTranscriptEntry[]>([]);
-  const [pinnedCards, setPinnedCards] = useState<LibrarianRecordSummary[]>([]);
+  const [transcript, setTranscript] = useState<VoiceTurn[]>([]);
 
   const connectedHere = useRef(false);
   const wsRef = useRef<WebSocket | null>(null);
@@ -248,19 +248,11 @@ export function useVoiceLibrarian() {
     };
   }, []);
 
-  const mergeCards = useCallback((incoming: LibrarianRecordSummary[]) => {
-    setPinnedCards(prev => {
-      const seen = new Set(prev.map(c => c.id));
-      return [...incoming.filter(c => !seen.has(c.id)), ...prev].slice(0, 6);
-    });
-  }, []);
-
   const startCall = useCallback(
     async (context: LibrarianContext, turnstileToken: string) => {
       if (callRef.current || !turnstileToken) return;
       setError(null);
       setTranscript([]);
-      setPinnedCards([]);
       setElapsedSeconds(0);
       mutedRef.current = false;
       setMuted(false);
@@ -346,12 +338,28 @@ export function useVoiceLibrarian() {
       ws.binaryType = 'arraybuffer';
       wsRef.current = ws;
       let ready = false;
-      // Keep tool results off screen until the spoken explanation is available.
-      const pendingCards = new Map<string, LibrarianRecordSummary>();
-      const publishCards = () => {
-        if (!pendingCards.size) return;
-        mergeCards(Array.from(pendingCards.values()));
-        pendingCards.clear();
+      // Deepgram can send several ConversationText events for one spoken reply.
+      // Keep a stable turn so later sentences and cards don't move the reader.
+      let sequence = 0;
+      let turn: VoiceTurn | undefined;
+      let pendingCards = new Map<string, LibrarianRecordSummary>();
+      const endTurn = () => {
+        turn = undefined;
+        pendingCards = new Map();
+      };
+      const appendText = (field: 'question' | 'answer', text: string) => {
+        if (field === 'question' && turn?.answer) endTurn();
+        turn ??= { id: ++sequence };
+        const previous = turn[field];
+        const next = {
+          ...turn,
+          [field]: previous ? previous + ' ' + text : text,
+          cards: field === 'answer' ? Array.from(pendingCards.values()).slice(0, 6) : undefined,
+        };
+        turn = next;
+        setTranscript(prev => prev[prev.length - 1]?.id === next.id
+          ? [...prev.slice(0, -1), next]
+          : [...prev, next]);
       };
       ws.onopen = () => {
         if (signal.aborted) return;
@@ -425,7 +433,7 @@ export function useVoiceLibrarian() {
         } else if (type === 'UserStartedSpeaking') {
           lastActivityRef.current = Date.now();
           clearPlayback();
-          pendingCards.clear();
+          endTurn();
           setState('listening');
         } else if (type === 'AgentThinking') {
           lastActivityRef.current = Date.now();
@@ -434,21 +442,16 @@ export function useVoiceLibrarian() {
           lastActivityRef.current = Date.now();
           setState('speaking');
         } else if (type === 'AgentAudioDone') {
-          publishCards();
+          endTurn();
           setState('listening');
         } else if (type === 'ConversationText') {
           lastActivityRef.current = Date.now();
-          const role = msg.role === 'user' ? 'user' : 'assistant';
           const text = typeof msg.content === 'string' ? msg.content.trim() : '';
-          if (text) {
-            if (role === 'assistant') publishCards();
-            setTranscript(prev => [
-              ...prev.slice(-24),
-              { id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, role, text },
-            ]);
-          }
+          if (text) appendText(msg.role === 'user' ? 'question' : 'answer', text);
         } else if (type === 'FunctionCallRequest') {
           lastActivityRef.current = Date.now();
+          // An interruption replaces the map while a search can still be in flight.
+          const requestCards = pendingCards;
           const fns = Array.isArray(msg.functions) ? msg.functions : [];
           for (const rawFn of fns) {
             const fn = rawFn as Record<string, unknown>;
@@ -468,7 +471,7 @@ export function useVoiceLibrarian() {
               continue;
             }
             const content = await runVoiceTool(fnName, parsedArgs, cards => {
-              if (!signal.aborted) for (const card of cards) pendingCards.set(card.id, card);
+              if (!signal.aborted) for (const card of cards) requestCards.set(card.id, card);
             }, signal);
             if (!signal.aborted && ws.readyState === WebSocket.OPEN) {
               ws.send(JSON.stringify({ type: 'FunctionCallResponse', id: fnId, name: fnName, content }));
@@ -487,7 +490,7 @@ export function useVoiceLibrarian() {
         }
       };
     },
-    [clearPlayback, mergeCards, playPcm24k, teardown],
+    [clearPlayback, playPcm24k, teardown],
   );
 
   return {
@@ -497,7 +500,6 @@ export function useVoiceLibrarian() {
     elapsedSeconds,
     maxCallSeconds,
     transcript,
-    pinnedCards,
     startCall,
     stopCall,
     toggleMute,

@@ -39,8 +39,8 @@ Deepgram handles the live voice conversation separately from Eve text chat. The 
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `VOICE_TTS_MODEL` | `flux-dennis-en` | Deepgram Flux Dennis (US English). Flux voices use v2 and Aura voices use v1. |
-| `VOICE_LLM_MODEL` | `gemini-3.8-flash` | Google Gemini 3.8 Flash for voice replies and tool calls. Gemini IDs select Google and GPT IDs select OpenAI. |
+| `VOICE_TTS_MODEL` | `flux-dennis-en` | Deepgram Flux Dennis (US English). Speech runs at 1.2× speed. Flux voices use v2 with expressivity 1. Aura voices use v1 without expressivity. |
+| `VOICE_LLM_MODEL` | `gpt-6.1-terra` | OpenAI GPT-6.1 Terra (temperature 0.6) for voice replies and tool calls. Gemini IDs select Google and GPT IDs select OpenAI. |
 
 Check the Deepgram project’s supported models before rollout. If it rejects a model, select a supported ID explicitly. Calls do not silently switch providers. Apply changes to the landing service and start a new call. Recognition uses Nova-3. A successful voice connection sets a single flag in local storage for the shorter greeting on later visits to the same origin.
 

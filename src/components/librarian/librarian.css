@@ -555,8 +555,10 @@
 }
 
 .librarian-voice-transcript {
-  flex: 1;
-  min-height: 0;
+  position: relative;
+  height: 100%;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -741,7 +743,8 @@ body:has(.librarian-panel:modal) { overflow: hidden; }
   gap: 14px;
   overflow-wrap: anywhere;
 }
-.librarian-body > :last-child { min-height: 100%; }
+.librarian-body > :last-child,
+.librarian-voice-transcript > .librarian-turn:last-child { min-height: calc(100% + var(--reply-offset, 0px)); }
 .librarian-msg { flex-shrink: 0; overflow-wrap: anywhere; }
 .librarian-msg.is-user small {
   display: block;
@@ -804,7 +807,7 @@ body:has(.librarian-panel:modal) { overflow: hidden; }
 .librarian-card-title { font-size: 19px; }
 .librarian-card-actions > * { min-height: 32px; }
 .librarian-voice { overflow-y: auto; }
-.librarian-voice-transcript { min-height: 74px; }
+.librarian-voice .librarian-thread { min-height: 74px; }
 .librarian-turnstile-slot { flex: none; }
 .is-expanded .librarian-welcome h3 { font-size: clamp(26px, 4vw, 35px); line-height: 1.15; }
 .is-expanded :is(.librarian-welcome p, .librarian-starter, .librarian-msg, .librarian-composer textarea) { font-size: 15px; }
