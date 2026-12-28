@@ -319,7 +319,18 @@ export default function LibrarianWidget() {
                     </div>
                     {reply && <div className={`librarian-msg is-${reply.role}`}>
                       {reply.role === 'assistant' ? <AssistantReply text={reply.text} /> : reply.text}
-                      {reply.status && <div role="status" className="librarian-msg-status">{reply.status}</div>}
+                      {chat.busy && reply.id === lastMessageId && (
+                        <div role="status" className="librarian-thinking">
+                          <span aria-hidden="true"><i /><i /><i /></span>
+                          {reply.status || 'Thinking…'}
+                        </div>
+                      )}
+                      {reply.error && <div className="librarian-retry">
+                        <span role="alert">{reply.error}</span>
+                        {reply.id === lastMessageId && chat.retry && (
+                          <button type="button" onClick={chat.retry}>Try again</button>
+                        )}
+                      </div>}
                       {Boolean(reply.cards?.length) && (
                         <div className="librarian-cards">
                           <h4 className="librarian-section-label">From the catalogue</h4>
@@ -390,9 +401,7 @@ export default function LibrarianWidget() {
                 <Send size={15} aria-hidden="true" />
               </button>
             </div>
-            <p className="librarian-footnote" role="status">
-              {chat.busy ? 'The Librarian is responding…' : 'Check quotations and references against the original edition.'}
-            </p>
+            <p className="librarian-footnote">Check quotations and references against the original edition.</p>
           </form>
         </>
       ) : (

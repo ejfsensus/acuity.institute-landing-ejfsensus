@@ -59,7 +59,7 @@ test('eve 1.27 stream: reply text, cards and turn settlement are read from the r
 test('reasoning deltas and narration are not shown as the reply', () => {
   const { state } = run(sample.slice(0, 10));
   assert.equal(mod.assistantText(state), '');
-  assert.match(state.status ?? '', /Consulting search enriched catalogue/);
+  assert.match(state.status ?? '', /Thinking/);
 });
 
 test('streamed deltas render before content.completed arrives', () => {
@@ -100,4 +100,17 @@ test('captured production stream parses into the reply and catalogue cards', {},
   assert.ok(state.cards.some(c => c.id === 'tao-te-ching-legge'));
   const stored = lines.filter(l => { const e = JSON.parse(l); return Array.isArray(e.facts) || (e.progress && typeof e.progress === 'object'); }).length;
   assert.equal(state.nextIndex, stored);
+});
+
+test('preliminary narration clears when Eve identifies it, even before the next tool returns', () => {
+  const state = mod.createChatTurnState();
+  const narration = { kind: 'text', partId: 'intro', delta: 'Let me load the reading-path playbooks.' };
+  mod.applyStreamLine(state, JSON.stringify({ progress: { type: 'content.delta', data: narration } }));
+  mod.applyStreamLine(state, JSON.stringify({ facts: [
+    { type: 'content.completed', data: { ...narration, phase: 'narration' } },
+    { type: 'call.requested', data: { capability: { name: 'search_enriched_catalogue' } } },
+  ] }));
+  assert.equal(mod.assistantText(state), '');
+  assert.equal(state.status, 'Searching the Library…');
+  assert.equal(state.settled, false);
 });

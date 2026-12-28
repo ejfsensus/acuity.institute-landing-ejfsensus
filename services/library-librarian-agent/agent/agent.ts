@@ -12,6 +12,8 @@ const provider = createOpenAICompatible({
 });
 
 export default defineAgent({
+  // Public catalogue questions need only the authored tools, skills and MCP.
+  defaultTools: false,
   // LIBRARIAN_MODEL overrides the model; MODEL_ID matches Apollo's override name.
   model: provider(process.env.LIBRARIAN_MODEL || process.env.MODEL_ID || 'deepseek-flash'),
   // A custom OpenAI-compatible model is not in the AI Gateway catalog, so set its context window.

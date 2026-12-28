@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { Readable } from 'node:stream';
+import { Readable, PassThrough } from 'node:stream';
 import { beforeEach, test } from 'node:test';
 
 process.env.NODE_ENV = 'production';
@@ -136,6 +136,34 @@ test('turnstile missing token is rejected and logged without secrets', async () 
   assert.match(warnings.join('\n'), /no Turnstile token/);
 });
 
+test('chat supplies server-side catalogue context on initial and focused follow-up turns', async t => {
+  process.env.LIBRARIAN_AGENT_URL = 'http://librarian.internal:8080';
+  const record = { id: 'a-book', title: 'Verified title', description: 'Catalogue summary', pageUrl: '/library/a-book/' };
+  const sent = [];
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    sent.push({ url, ...JSON.parse(init.body) });
+    return Response.json({ sessionId: 'test_1' });
+  });
+  for (const followUp of [false, true]) {
+    const url = '/api/librarian/chat/session' + (followUp ? '/test_1' : '');
+    const context = { catalogue: [{ title: 'Unverified result' }] };
+    if (followUp) context.record = { id: record.id };
+    const req = mockReq({ url, body: { message: 'Find a book', context } });
+    const res = mockRes();
+    await handleChatProxy(req, res, url, (message, id) => {
+      assert.equal(message, 'Find a book');
+      assert.equal(id, followUp ? record.id : undefined);
+      return [record];
+    });
+    assert.equal(res.statusCode, 200);
+    const { catalogueCards } = JSON.parse(res.body);
+    assert.deepEqual(catalogueCards, [{ id: record.id, title: record.title }]);
+    assert.equal(sent.at(-1).clientContext.libraryContext.catalogue[0].title, record.title);
+  }
+  assert.equal(sent.length, 2);
+  assert.match(sent[1].url, /session\/test_1$/);
+});
+
 test('chat proxy forwards a numeric startIndex cursor to the eve agent and drops invalid values', async () => {
   process.env.LIBRARIAN_AGENT_URL = 'http://librarian.internal:8080';
   const seen = [];
@@ -146,7 +174,9 @@ test('chat proxy forwards a numeric startIndex cursor to the eve agent and drops
   };
   try {
     for (const q of ['?startIndex=17', '?startIndex=abc', '?startIndex=-3', '']) {
-      const res = mockRes();
+      const res = new PassThrough();
+      res.writeHead = () => {};
+      res.setHeader = () => {};
       const req = mockReq({ method: 'GET', url: '/api/librarian/chat/session/wrun_abc/stream' + q });
       req.on = () => req;
       await handleChatProxy(req, res, '/api/librarian/chat/session/wrun_abc/stream');

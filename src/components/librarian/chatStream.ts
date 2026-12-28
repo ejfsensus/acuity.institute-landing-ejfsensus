@@ -127,10 +127,10 @@ function addCards(state: ChatTurnState, incoming: LibrarianRecordSummary[]) {
   state.cards = merged.slice(0, 6);
 }
 
-function toolLabel(name: string | undefined) {
-  const clean = (name ?? '').replace(/^acuity-library__/, '').replace(/^eve__/, '');
-  if (!clean || clean === 'search' || clean === 'tool') return 'the catalogue';
-  return clean.replace(/_/g, ' ');
+function toolStatus(name: string | undefined) {
+  if (/passage|document|citation|slide/.test(name ?? '')) return 'Checking the source…';
+  if (/catalogue|library|record|era|edition/.test(name ?? '')) return 'Searching the Library…';
+  return 'Thinking…';
 }
 
 function handleProgress(state: ChatTurnState, progress: Record<string, unknown>) {
@@ -149,7 +149,7 @@ function handleProgress(state: ChatTurnState, progress: Record<string, unknown>)
     state.deltaText += delta;
     state.status = null;
   } else if (type === 'call.input') {
-    if (!assistantText(state)) state.status = 'Consulting ' + toolLabel(str(data.name)) + '…';
+    state.status = toolStatus(str(data.name));
   }
 }
 
@@ -178,7 +178,14 @@ function handleFact(state: ChatTurnState, fact: Record<string, unknown>) {
     }
     case 'content.completed': {
       const kind = str(data.kind) ?? 'text';
-      if (kind !== 'text' || data.phase !== 'reply') return;
+      if (kind !== 'text') return;
+      // Eve only labels a streamed part as narration once that part ends.
+      if (data.phase === 'narration' && (!data.partId || data.partId === state.deltaPartId)) {
+        state.deltaText = '';
+        state.deltaPartId = null;
+        state.status = 'Thinking…';
+      }
+      if (data.phase !== 'reply') return;
       const value = str(data.value);
       if (value && value.trim()) {
         state.finalText = value;
@@ -188,12 +195,11 @@ function handleFact(state: ChatTurnState, fact: Record<string, unknown>) {
     }
     case 'call.requested': {
       const capability = isObject(data.capability) ? data.capability : {};
-      if (!assistantText(state)) {
-        state.status = 'Consulting ' + toolLabel(str(capability.name) ?? str(data.name) ?? str(fact.name)) + '…';
-      }
+      state.status = toolStatus(str(capability.name) ?? str(data.name) ?? str(fact.name));
       return;
     }
     case 'call.settled': {
+      state.status = 'Thinking…';
       if (data.outcome && data.outcome !== 'completed') return;
       addCards(state, extractCardsFromToolOutput(data.output ?? fact.output ?? fact.result));
       return;
@@ -207,6 +213,9 @@ function handleFact(state: ChatTurnState, fact: Record<string, unknown>) {
       state.status = null;
       return;
     }
+    // The anonymous widget cannot resolve Eve approval or sign-in prompts.
+    case 'turn.paused':
+    case 'session.ended':
     case 'turn.failed':
     case 'session.failed': {
       state.settled = true;
@@ -234,7 +243,10 @@ export function applyStreamLine(state: ChatTurnState, rawLine: string): boolean 
     if (event.$eve === 'position' && typeof event.next === 'number' && Number.isSafeInteger(event.next)) {
       state.nextIndex = Math.max(state.nextIndex, event.next);
     }
-    if (event.$eve === 'stream.ended') state.settled = true;
+    if (event.$eve === 'stream.ended') {
+      state.settled = true;
+      if (!state.finalText) state.outcome = 'interrupted';
+    }
     return state.settled;
   }
 

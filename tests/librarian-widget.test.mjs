@@ -63,6 +63,7 @@ test('record prompt expands, streams safe Markdown without moving the reader, th
   assert.equal(requests.length, 0);
   await click('.librarian-starter');
   assert.equal(requests[0].body.context.record.id, record.id);
+  assert.match(find('.librarian-body .librarian-thinking').textContent, /Thinking/);
   await line({ facts: [{ type: 'call.settled', data: { output: record } }] });
   assert.equal(find('.librarian-card'), null);
   const feed = find('.librarian-body');
@@ -70,6 +71,7 @@ test('record prompt expands, streams safe Markdown without moving the reader, th
   const delta = '## Editions\n\n**The Tao**\n\n- [Read](/library/)\n- [Bad](javascript:alert)\n\n<img src=x> ![remote](https://example.com/a)';
   await line({ progress: { type: 'content.delta', data: { kind: 'text', delta } } });
   assert.equal(find('.librarian-markdown strong').textContent, 'The Tao');
+  assert.match(find('.librarian-thinking').textContent, /Writing/);
   assert.equal(find('.librarian-markdown li a').getAttribute('href'), '/library/');
   assert.equal(find('.librarian-markdown img, a[href^="javascript:"]'), null);
   assert.equal(find('.librarian-card'), null);
@@ -78,11 +80,47 @@ test('record prompt expands, streams safe Markdown without moving the reader, th
   assert.match(requests[2].url, /startIndex=2$/);
   await line({ facts: [{ type: 'turn.settled', data: { outcome: 'completed' } }] });
   assert.equal(feed.scrollTop, 52);
+  assert.equal(find('.librarian-thinking'), null);
   assert.equal(find('.librarian-card-title').textContent, record.title);
   assert.equal(find('.librarian-cards').previousElementSibling, find('.librarian-markdown'));
   await click('[aria-label="Return to compact chat"]');
   assert.equal(find('dialog').modal, false);
   assert.equal(find('.librarian-body'), feed);
+});
+
+test('a heartbeat-only stream times out and the original record question can be retried', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const posts = [];
+  let stream;
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (init.method === 'POST') {
+      posts.push(JSON.parse(init.body));
+      return Response.json({ sessionId: 'session_' + posts.length, catalogueCards: [record] });
+    }
+    return new Response(new ReadableStream({ start(controller) {
+      stream = controller;
+      init.signal.addEventListener('abort', () => controller.error(init.signal.reason));
+    } }));
+  });
+  await mount(t);
+  await click('.librarian-starter');
+  await act(async () => {
+    t.mock.timers.tick(25_000);
+    stream.enqueue(new TextEncoder().encode('{"$eve":"heartbeat"}\n'));
+  });
+  await act(async () => t.mock.timers.tick(5_001));
+  assert.equal(find('.librarian-thinking'), null);
+  assert.match(find('.librarian-retry').textContent, /timed out/);
+  await click('.librarian-retry button');
+  assert.deepEqual(posts[1], posts[0]);
+  assert.equal(document.querySelectorAll('.librarian-turn').length, 1);
+  assert.equal(find('.librarian-card'), null);
+  await act(async () => stream.enqueue(new TextEncoder().encode(JSON.stringify({ facts: [
+    { type: 'content.completed', data: { kind: 'text', phase: 'reply', value: '[Tao](/library/tao-te-ching-legge/)' } },
+    { type: 'turn.settled', data: { outcome: 'completed' } },
+  ] }) + '\n')));
+  assert.equal(find('.librarian-card-title').textContent, record.title);
+  assert.equal(find('.librarian-retry'), null);
 });
 
 const firstGreeting = 'Welcome to the Library! Do you have a question, or shall I give you examples of what you can ask?';

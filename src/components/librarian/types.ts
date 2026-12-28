@@ -34,6 +34,7 @@ export type LibrarianMessage = {
   recordTitle?: string;
   cards?: LibrarianRecordSummary[];
   status?: string;
+  error?: string;
   createdAt: number;
 };
 

@@ -44,6 +44,14 @@ test('SQLite FTS5 mirror compiles all Library records and serves search, record,
 
     const handler = createLibrarianApi(sqlitePath);
 
+    const matches = handler.lookupForChat('How do different traditions think about stillness?');
+    assert.ok(matches.length >= 2 && matches.length <= 4);
+    assert.equal(new Set(matches.map(record => record.collection)).size, matches.length);
+    assert.ok(matches.some(record => record.title.includes('Yoga Sutras')));
+    assert.match(matches.find(record => record.title.includes('Philokalia')).description, /stillness/i);
+    assert.equal(handler.lookupForChat('What is this about?', 'tao-te-ching-legge')[0].title, 'Tao Te Ching');
+    assert.deepEqual(handler.lookupForChat('What is this about?'), []);
+
     const stats = await invoke(handler, '/api/librarian/stats');
     assert.equal(stats.status, 200);
     assert.equal(stats.data.totals.total, catalogue.length);

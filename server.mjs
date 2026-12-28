@@ -256,7 +256,7 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/feedback') { void handleFeedback(req, res); return; }
   if (pathname === '/api/enquiry') { void handleEnquiry(req, res); return; }
   if (pathname === '/api/librarian/voice-token') { void handleVoiceToken(req, res); return; }
-  if (pathname.startsWith('/api/librarian/chat/')) { void handleChatProxy(req, res, pathname); return; }
+  if (pathname.startsWith('/api/librarian/chat/')) { void handleChatProxy(req, res, pathname, handleLibrarianApi.lookupForChat); return; }
   if (pathname.startsWith('/api/librarian/')) {
     const parsedUrl = new URL(req.url || '/', 'http://localhost');
     void handleLibrarianApi(req, res, pathname, parsedUrl);

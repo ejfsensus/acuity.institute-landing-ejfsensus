@@ -51,7 +51,7 @@ function buildFtsQuery(raw) {
   const tokens = String(raw || '')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
-    .match(/[a-zA-Z0-9]+/g) || [];
+    .match(/[\p{L}\p{N}]+/gu) || [];
   if (!tokens.length) return '';
   return tokens.slice(0, 14).map(t => `"${t}"*`).join(' AND ');
 }
@@ -146,6 +146,12 @@ export function requestClientKey(req) {
   return req.socket?.remoteAddress || 'unknown';
 }
 
+// The catalogue requires every keyword to match. Drop question scaffolding
+// only for automatic suggestions, preserving literal tool and public searches.
+const CHAT_STOP_WORDS = new Set(
+  'a an the for of to in on and or about with by is are was were do does did can could would i me you my this that it these those how what which where who why please find show recommend explain tell different traditions think compare contrast across'.split(' '),
+);
+
 export function createLibrarianApi(sqlitePath) {
   let db = null;
   let dbMtimeMs = -1;
@@ -165,7 +171,7 @@ export function createLibrarianApi(sqlitePath) {
     return db;
   }
 
-  function querySearch(url) {
+  function querySearch(url, includeSnippet = false) {
     const database = getDb();
     if (!database) return { error: 'Catalogue index unavailable', status: 503 };
 
@@ -226,7 +232,8 @@ export function createLibrarianApi(sqlitePath) {
     if (fts) {
       const clause = where.length ? `AND ${where.join(' AND ')}` : '';
       const sql = `
-        SELECT r.*, bm25(records_fts, 0, 10, 6, 8, 8, 7, 6, 6, 6, 5, 4, 4) AS score
+        SELECT r.*, ${includeSnippet ? "snippet(records_fts, 11, '', '', '…', 54) AS excerpt," : ''}
+          bm25(records_fts, 0, 10, 6, 8, 8, 7, 6, 6, 6, 5, 4, 4) AS score
         FROM records_fts
         JOIN records r ON r.id = records_fts.id
         WHERE records_fts MATCH ? ${clause}
@@ -251,7 +258,9 @@ export function createLibrarianApi(sqlitePath) {
       data: {
         query: q,
         returned: rows.length,
-        records: rows.map(row => formatRecord(row)),
+        records: rows.map(row => includeSnippet
+          ? { ...formatRecord(row), description: row.excerpt }
+          : formatRecord(row)),
       },
     };
   }
@@ -373,7 +382,32 @@ export function createLibrarianApi(sqlitePath) {
     }
   }
 
-  return async function handleLibrarianApi(req, res, pathname, url) {
+  // Use the same read-only SQLite connection as the public endpoints. These are
+  // optional leads for Eve's first model call, never evidence for a quotation.
+  function lookupForChat(message, recordId) {
+    if (recordId) {
+      const record = queryRecord(recordId).data;
+      return record ? [record] : [];
+    }
+    if (message.length > 240) return [];
+    const terms = message.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    const keywords = terms.filter(term => !CHAT_STOP_WORDS.has(term));
+    if (!keywords.length || keywords.length > 6) return [];
+    const searchParams = new URLSearchParams({ q: keywords.join(' '), limit: '6' });
+    const records = querySearch({ searchParams }, true).data?.records ?? [];
+    // For a comparative question, give the model distinct collections to work with.
+    if (!/\b(compare|traditions|across|contrast)\b/i.test(message)) return records.slice(0, 4);
+    // Prefer books to companion presentations for comparisons of traditions.
+    records.sort((a, b) => Number(a.kind === 'presentation') - Number(b.kind === 'presentation'));
+    const collections = new Set();
+    return records.filter(record => {
+      if (collections.has(record.collection)) return false;
+      collections.add(record.collection);
+      return true;
+    }).slice(0, 4);
+  }
+
+  async function handleLibrarianApi(req, res, pathname, url) {
     setCorsHeaders(req, res);
     if (req.method === 'OPTIONS') {
       res.writeHead(204, {
@@ -423,5 +457,7 @@ export function createLibrarianApi(sqlitePath) {
     }
 
     sendJson(res, result.status, result.error ? { error: result.error } : result.data);
-  };
+  }
+
+  return Object.assign(handleLibrarianApi, { lookupForChat });
 }

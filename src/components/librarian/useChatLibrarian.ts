@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { applyStreamLine, assistantText, createChatTurnState } from './chatStream';
-import type { LibrarianContext, LibrarianMessage } from './types';
+import { applyStreamLine, assistantText, createChatTurnState, extractCardsFromToolOutput } from './chatStream';
+import type { LibrarianContext, LibrarianMessage, LibrarianRecordSummary } from './types';
 
 function makeId(prefix: string) {
   return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
 }
 
-const FALLBACK_REPLY = 'I reached the catalogue but did not receive a formatted reply. Please try rephrasing your question.';
+const IDLE_TIMEOUT = 30_000;
+const TURN_TIMEOUT = 90_000;
+const INTERRUPTED = 'The Librarian could not finish this reply.';
 
 export function useChatLibrarian() {
   const [messages, setMessages] = useState<LibrarianMessage[]>([]);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState<{ text: string; context: LibrarianContext } | null>(null);
   const sessionIdRef = useRef<string | null>(null);
   const streamAbortRef = useRef<AbortController | null>(null);
   // Cursor into the eve session stream: the next stored line to read. Follow-up turns resume
@@ -20,7 +22,10 @@ export function useChatLibrarian() {
 
   useEffect(() => () => streamAbortRef.current?.abort(), []);
 
-  const readNdjsonStream = useCallback(async (sessionId: string, assistantMsgId: string, signal: AbortSignal) => {
+  const readNdjsonStream = useCallback(async (
+    sessionId: string, assistantMsgId: string, signal: AbortSignal,
+    onProgress: () => void, candidates: LibrarianRecordSummary[],
+  ) => {
     const openStream = async (cursor: number) => {
       const query = cursor > 0 ? '?startIndex=' + cursor : '';
       const response = await fetch(
@@ -42,57 +47,79 @@ export function useChatLibrarian() {
     let renderedStatus = '';
     const renderProgress = () => {
       const text = assistantText(turn);
-      const status = turn.status ?? '';
+      const status = turn.status ?? (text ? 'Writing the reply…' : 'Thinking…');
       if (text === renderedText && status === renderedStatus) return;
       renderedText = text;
       renderedStatus = status;
-      patchAssistant({ text, status: status || undefined });
+      patchAssistant({ text, status });
     };
 
     // An Eve lease can expire mid-answer. Resume the same turn at its stored
     // line cursor rather than treating a partial reply as a completed message.
-    for (let attempt = 0; !turn.settled; attempt++) {
+    let stalledReads = 0;
+    while (!turn.settled) {
       const before = turn.nextIndex;
-      const reader = await openStream(turn.nextIndex);
+      let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
       const decoder = new TextDecoder();
       let buffer = '';
       try {
+        reader = await openStream(turn.nextIndex);
         while (!turn.settled) {
           const { value, done } = await reader.read();
           buffer += decoder.decode(value, { stream: !done });
           const lines = buffer.split('\n');
           buffer = done ? '' : lines.pop() ?? '';
+          const cursor = turn.nextIndex;
           for (const line of lines) {
             if (applyStreamLine(turn, line)) break;
           }
+          // Heartbeats keep the transport alive but say nothing about the answer.
+          if (turn.nextIndex > cursor) onProgress();
           if (!turn.settled) renderProgress();
           if (done) break;
         }
+      } catch (error) {
+        // A dropped connection can be resumed safely without posting the question twice.
+        if (signal.aborted || !(error instanceof TypeError)) throw error;
       } finally {
-        try { await reader.cancel(); } catch { /* already closed */ }
+        void reader?.cancel().catch(() => {});
       }
-      if (!turn.settled && (attempt >= 3 || turn.nextIndex === before)) {
-        throw new Error('The response was interrupted. Please try again.');
-      }
+      if (turn.settled) break;
+      stalledReads = turn.nextIndex === before ? stalledReads + 1 : 0;
+      if (stalledReads > 1) throw new Error(INTERRUPTED);
+      renderedStatus = 'Reconnecting…';
+      patchAssistant({ status: renderedStatus });
     }
 
     streamIndexRef.current = turn.nextIndex;
     const text = assistantText(turn);
-    const failed = turn.error || (turn.outcome && turn.outcome !== 'completed');
-    patchAssistant({
-      text: failed ? turn.error || 'The Librarian could not finish this reply. Please try again.' : text || FALLBACK_REPLY,
-      status: undefined,
-      cards: !failed && text ? turn.cards : undefined,
-    });
+    if (!text || turn.error || (turn.outcome && turn.outcome !== 'completed')) {
+      throw new Error(INTERRUPTED);
+    }
+    // A local catalogue match can be cited directly, without a second tool call.
+    const available = new Map([...candidates, ...turn.cards].map(card => [card.id, card]));
+    const cited = new Set<LibrarianRecordSummary>();
+    for (const match of text.matchAll(/\/library\/([a-z0-9-]+)\//g)) {
+      const card = available.get(match[1]);
+      if (card) cited.add(card);
+    }
+    patchAssistant({ text, status: undefined, cards: cited.size ? [...cited].slice(0, 6) : turn.cards });
   }, []);
 
   const sendMessage = useCallback(
-    async (rawText: string, context: LibrarianContext) => {
+    async (rawText: string, context: LibrarianContext, retrying = false) => {
       const text = rawText.trim();
       if (!text || streamAbortRef.current) return;
       const controller = new AbortController();
       streamAbortRef.current = controller;
-      setError(null);
+      setRetry(null);
+      const timeout = () => controller.abort(new DOMException('The reply timed out.', 'TimeoutError'));
+      const deadline = setTimeout(timeout, TURN_TIMEOUT);
+      let idle = setTimeout(timeout, IDLE_TIMEOUT);
+      const markProgress = () => {
+        clearTimeout(idle);
+        idle = setTimeout(timeout, IDLE_TIMEOUT);
+      };
       setBusy(true);
 
       const userMsg: LibrarianMessage = { id: makeId('u'), role: 'user', text, recordTitle: context.record?.title, createdAt: Date.now() };
@@ -104,7 +131,7 @@ export function useChatLibrarian() {
         status: 'Thinking…',
         createdAt: Date.now(),
       };
-      setMessages(prev => [...prev, userMsg, placeholder]);
+      setMessages(prev => [...(retrying ? prev.slice(0, -2) : prev), userMsg, placeholder]);
 
       try {
         const isNew = !sessionIdRef.current;
@@ -133,23 +160,22 @@ export function useChatLibrarian() {
         if (sid !== sessionIdRef.current) streamIndexRef.current = 0;
         sessionIdRef.current = sid;
 
-        await readNdjsonStream(sid, assistantMsgId, controller.signal);
+        markProgress();
+        await readNdjsonStream(sid, assistantMsgId, controller.signal, markProgress, extractCardsFromToolOutput(payload.catalogueCards));
       } catch (err) {
-        if (err instanceof DOMException && err.name === 'AbortError') return;
-        const msg = err instanceof Error ? err.message : 'Something went wrong.';
+        if (controller.signal.reason?.name === 'AbortError') return;
+        const msg = controller.signal.reason?.name === 'TimeoutError'
+          ? 'The reply timed out.'
+          : err instanceof Error && !(err instanceof TypeError) ? err.message : INTERRUPTED;
         sessionIdRef.current = null;
         streamIndexRef.current = 0;
-        setError(msg);
-        setMessages(prev =>
-          prev.map(m =>
-            m.id === assistantMsgId && !m.text
-              ? { ...m, role: 'system', text: msg, status: undefined }
-              : m.id === assistantMsgId
-                ? { ...m, status: msg }
-                : m,
-          ),
-        );
+        setRetry({ text, context });
+        setMessages(prev => prev.map(m => m.id === assistantMsgId
+          ? { ...m, status: undefined, error: msg }
+          : m));
       } finally {
+        clearTimeout(idle);
+        clearTimeout(deadline);
         streamAbortRef.current = null;
         setBusy(false);
       }
@@ -157,5 +183,5 @@ export function useChatLibrarian() {
     [readNdjsonStream],
   );
 
-  return { messages, busy, error, sendMessage };
+  return { messages, busy, sendMessage, retry: retry && (() => sendMessage(retry.text, retry.context, true)) };
 }

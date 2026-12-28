@@ -65,7 +65,7 @@ function agentHeaders(extra = {}) {
   return headers;
 }
 
-export async function handleChatProxy(req, res, pathname) {
+export async function handleChatProxy(req, res, pathname, lookupForChat) {
   setCorsHeaders(req, res);
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
@@ -88,10 +88,16 @@ export async function handleChatProxy(req, res, pathname) {
 
   const client = requestClientKey(req);
 
-  // POST /api/librarian/chat/session — create new eve session
-  if (pathname === '/api/librarian/chat/session' && req.method === 'POST') {
-    if (!checkSessionRate(client)) {
-      sendJson(res, 429, { error: 'Too many chat sessions started. Please wait a moment.' }, { cacheControl: 'no-store' });
+  const post = /^\/api\/librarian\/chat\/session(?:\/([^/]+))?$/.exec(pathname);
+  if (post && req.method === 'POST') {
+    const sessionId = post[1];
+    if (sessionId && !AGENT_ID_RE.test(sessionId)) {
+      sendJson(res, 400, { error: 'Invalid session ID.' }, { cacheControl: 'no-store' });
+      return;
+    }
+    if (!(sessionId ? checkMessageRate(client) : checkSessionRate(client))) {
+      const error = sessionId ? 'Too many messages. Please slow down slightly.' : 'Too many chat sessions started. Please wait a moment.';
+      sendJson(res, 429, { error }, { cacheControl: 'no-store' });
       return;
     }
     let body;
@@ -101,7 +107,7 @@ export async function handleChatProxy(req, res, pathname) {
       return;
     }
     const skipTurnstileDev = process.env.NODE_ENV !== 'production' && process.env.LIBRARIAN_ALLOW_LOCAL_DEV === '1';
-    if (!skipTurnstileDev && body?.turnstile !== undefined) {
+    if (!sessionId && !skipTurnstileDev && body?.turnstile !== undefined) {
       const ok = await verifyTurnstile(body.turnstile, 'librarian_chat', clientIp(req));
       if (!ok) {
         sendJson(res, 403, { error: HUMAN_CHECK_FAILED }, { cacheControl: 'no-store' });
@@ -113,73 +119,39 @@ export async function handleChatProxy(req, res, pathname) {
       sendJson(res, 400, { error: 'Message is required.' }, { cacheControl: 'no-store' });
       return;
     }
-    const context = sanitizeContext(body?.context);
+    const context = sanitizeContext(body?.context) ?? {};
+    // Never accept catalogue evidence from the browser. The proxy has the index
+    // locally, so an open record needs no round trip back from the agent.
+    let records = [];
+    if (lookupForChat && (context.record?.id || !sessionId)) {
+      try {
+        records = lookupForChat(message, context.record?.id);
+      } catch {
+        console.warn('[librarian] Local catalogue lookup unavailable');
+      }
+    }
+    if (records.length) {
+      context.catalogue = records.map(record => ({
+        id: record.id, title: record.title, author: record.author, translator: record.translator,
+        collection: record.collection, period: record.period, kind: record.kind, formats: record.formats,
+        audio: record.audioMediaType, synopsis: Boolean(record.ttsUrl), overviews: record.overviewIds?.length,
+        pageUrl: record.pageUrl, description: (record.description || record.shortDescription || '').slice(0, 600),
+      }));
+    }
+    const endpoint = sessionId ? '/eve/v1/session/' + encodeURIComponent(sessionId) : '/eve/v1/session';
     try {
-      const upstream = await fetch(`${base}/eve/v1/session`, {
+      const upstream = await fetch(base + endpoint, {
         method: 'POST',
         headers: agentHeaders(),
-        body: JSON.stringify({
-          message,
-          // eve forwards clientContext to every model call in the turn; metadata is not an eve field.
-          ...(context ? { clientContext: { libraryContext: context } } : {}),
-        }),
+        body: JSON.stringify({ message, clientContext: { libraryContext: context } }),
         signal: AbortSignal.timeout(15_000),
       });
-      const text = await upstream.text();
-      res.writeHead(upstream.status, {
-        'Content-Type': upstream.headers.get('content-type') || 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff',
-      });
-      res.end(text);
-    } catch {
-      sendJson(res, 502, { error: 'Unable to reach the Librarian service.' }, { cacheControl: 'no-store' });
-    }
-    return;
-  }
-
-  // POST /api/librarian/chat/session/:id — send follow-up turn
-  const followMatch = /^\/api\/librarian\/chat\/session\/([^/]+)$/.exec(pathname);
-  if (followMatch && req.method === 'POST') {
-    const sessionId = followMatch[1];
-    if (!AGENT_ID_RE.test(sessionId)) {
-      sendJson(res, 400, { error: 'Invalid session ID.' }, { cacheControl: 'no-store' });
-      return;
-    }
-    if (!checkMessageRate(client)) {
-      sendJson(res, 429, { error: 'Too many messages. Please slow down slightly.' }, { cacheControl: 'no-store' });
-      return;
-    }
-    let body;
-    try { body = await readJson(req); }
-    catch (err) {
-      sendJson(res, err.status || 400, { error: err.message }, { cacheControl: 'no-store' });
-      return;
-    }
-    const message = typeof body?.message === 'string' ? body.message.trim().slice(0, MAX_MESSAGE_CHARS) : '';
-    if (!message) {
-      sendJson(res, 400, { error: 'Message is required.' }, { cacheControl: 'no-store' });
-      return;
-    }
-    const context = sanitizeContext(body?.context);
-    try {
-      const upstream = await fetch(`${base}/eve/v1/session/${encodeURIComponent(sessionId)}`, {
-        method: 'POST',
-        headers: agentHeaders(),
-        body: JSON.stringify({
-          message,
-          // eve forwards clientContext to every model call in the turn; metadata is not an eve field.
-          ...(context ? { clientContext: { libraryContext: context } } : {}),
-        }),
-        signal: AbortSignal.timeout(15_000),
-      });
-      const text = await upstream.text();
-      res.writeHead(upstream.status, {
-        'Content-Type': upstream.headers.get('content-type') || 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff',
-      });
-      res.end(text);
+      const payload = await upstream.json();
+      if (upstream.ok && records.length) {
+        payload.catalogueCards = records.map(({ id, title, author, translator, period, ttsUrl, hasAudio }) =>
+          ({ id, title, author, translator, period, ttsUrl, hasAudio }));
+      }
+      sendJson(res, upstream.status, payload, { cacheControl: 'no-store' });
     } catch {
       sendJson(res, 502, { error: 'Unable to reach the Librarian service.' }, { cacheControl: 'no-store' });
     }
@@ -195,7 +167,8 @@ export async function handleChatProxy(req, res, pathname) {
       return;
     }
     const controller = new AbortController();
-    req.on('close', () => controller.abort());
+    res.once('close', () => controller.abort());
+    const started = Date.now();
     try {
       // Follow-up turns resume from the client's cursor so earlier turns are not replayed.
       const startIndex = new URL(req.url || '/', 'http://localhost').searchParams.get('startIndex');
@@ -203,7 +176,7 @@ export async function handleChatProxy(req, res, pathname) {
       const upstream = await fetch(`${base}/eve/v1/session/${encodeURIComponent(sessionId)}/stream${cursor}`, {
         method: 'GET',
         headers: agentHeaders({ Accept: 'application/x-ndjson' }),
-        signal: controller.signal,
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(100_000)]),
       });
       if (!upstream.ok || !upstream.body) {
         sendJson(res, upstream.status || 502, { error: 'Stream unavailable.' }, { cacheControl: 'no-store' });
@@ -211,11 +184,18 @@ export async function handleChatProxy(req, res, pathname) {
       }
       res.writeHead(200, {
         'Content-Type': 'application/x-ndjson; charset=utf-8',
-        'Cache-Control': 'no-store',
+        'Cache-Control': 'no-store, no-transform',
         'X-Accel-Buffering': 'no',
         Connection: 'keep-alive',
       });
+      res.flushHeaders?.();
       const stream = Readable.fromWeb(upstream.body);
+      let firstByteMs;
+      stream.once('data', () => { firstByteMs = Date.now() - started; });
+      res.once('close', () => {
+        const elapsedMs = Date.now() - started;
+        if (elapsedMs > 10_000) console.info('[librarian] Slow stream', { elapsedMs, firstByteMs, resumed: Boolean(cursor) });
+      });
       stream.on('error', () => { if (!res.destroyed) res.end(); });
       stream.pipe(res);
     } catch {
