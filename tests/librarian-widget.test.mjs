@@ -212,7 +212,7 @@ test('voice survives state transitions and only spends a fresh challenge on deli
   const { agent } = ws.sent[0];
   assert.deepEqual(agent.listen.provider, { type: 'deepgram', model: 'nova-3' });
   assert.deepEqual(agent.speak.provider, { type: 'deepgram', version: 'v2', model: 'flux-dennis-en', speed: 1.2, expressivity: 1 });
-  assert.deepEqual(agent.think.provider, { type: 'open_ai', model: 'gpt-6.1-terra', temperature: 0.6 });
+  assert.deepEqual(agent.think.provider, { type: 'google', model: 'gemini-3.8-flash' });
   assert.equal(agent.greeting, firstGreeting);
   assert.match(ws.sent[0].agent.think.prompt, /Tao Te Ching/);
   await ws.receive({ type: 'Welcome' });

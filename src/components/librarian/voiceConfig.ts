@@ -26,7 +26,7 @@ export type VoiceModels = { tts?: string; llm?: string };
 export function buildVoiceAgentSettings(ctx: LibrarianContext, returning = false, models: VoiceModels = {}) {
   const voice = models.tts || 'flux-dennis-en';
   const flux = voice.startsWith('flux-');
-  const llm = models.llm || 'gpt-6.1-terra';
+  const llm = models.llm || 'gemini-3.8-flash';
   const greeting = returning
     ? 'How can I assist you with the Library?'
     : 'Welcome to the Library! Do you have a question, or shall I give you examples of what you can ask?';
@@ -68,7 +68,6 @@ export function buildVoiceAgentSettings(ctx: LibrarianContext, returning = false
         provider: {
           type: llm.startsWith('gemini-') ? 'google' : 'open_ai',
           model: llm,
-          ...(llm === 'gpt-6.1-terra' ? { temperature: 0.6 } : {}),
         },
         prompt,
         functions: [
