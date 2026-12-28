@@ -1,12 +1,13 @@
 import { stopSynopsis } from '../components/synopsisPlayer';
 import SynopsisButton from '../components/SynopsisButton';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, CalendarDays, ChevronDown, Clock, Compass, Headphones, Hexagon, List, MessageSquare, PlayCircle, Route, Search, X } from 'lucide-react';
+import { BookOpen, CalendarDays, ChevronDown, Clock, Compass, Headphones, Hexagon, List, PlayCircle, Route, Search, X } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { audioActionLabel, audioBadgeLabel, books as bundledBooks, isExplainerVideo, mergeBundledAudio, mergeCatalogueWithBundled } from '../data/library';
 import { fetchPublicLibraryUpdate } from '../data/publicLibrary';
 import { buildTimeline, eras, featuredTimelineEntries, includeCodebaseRecords, matchesTimelineQuery, type TimelineEntry, type TimelineMode } from '../data/libraryTimeline';
 import AudioPlayerModal from '../components/AudioPlayerModal';
+import { AskAboutRecord } from '../components/librarian/AskAboutRecord';
 import { useOptionalLibrarian } from '../components/librarian/LibrarianContext';
 import './libraryTimeline.css';
 import LibraryAges from './LibraryAges';
@@ -149,6 +150,10 @@ function ResearchDialog({ entry, onClose, onPlayAudio, showDescription, onAskLib
       <p className="timeline-label">{entry.collection}</p>
       <h2 id="timeline-record-title" dir="auto">{entry.book.title}</h2>
       {entry.book.author && entry.book.author !== 'Unknown' && <p className="timeline-dialog-author">Catalogue credit · {entry.book.author}</p>}
+      {onAskLibrarian && <AskAboutRecord onClick={() => {
+        dialog.current?.close();
+        onAskLibrarian(entry);
+      }} />}
       {showDescription && entry.book.description && <p className="ages-record-description">{entry.book.description}</p>}
       {facts.length > 0 && <dl className="timeline-facts">{facts.map(([label, value]) =>
         <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
@@ -170,17 +175,6 @@ function ResearchDialog({ entry, onClose, onPlayAudio, showDescription, onAskLib
       <div className="timeline-dialog-actions">
         <SynopsisButton book={entry.book} showLabel />
         <Link className="timeline-primary" to={`/library/?book=${encodeURIComponent(entry.book.id)}`}><BookOpen size={17} aria-hidden="true" /> Open in the Library</Link>
-        {onAskLibrarian && <button
-          type="button"
-          className="librarian-ask-btn"
-          aria-haspopup="dialog"
-          onClick={() => {
-            dialog.current?.close();
-            onAskLibrarian(entry);
-          }}
-        >
-          <MessageSquare size={15} aria-hidden="true" /> Ask me about this record
-        </button>}
         {audio && <button
           type="button"
           className="timeline-audio-action"

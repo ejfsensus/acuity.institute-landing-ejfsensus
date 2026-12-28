@@ -32,6 +32,7 @@ import { BookmarkButton, LibraryFormatActions, ShareArticleButton } from './Libr
 import LibraryInstallPrompt from './LibraryInstallPrompt';
 import LibraryOverviews from './LibraryOverviews';
 import LibraryWalkthrough from './LibraryWalkthrough';
+import { AskAboutRecord } from './librarian/AskAboutRecord';
 import { useOptionalLibrarian } from './librarian/LibrarianContext';
 import { useReadingList } from './useReadingList';
 const PdfReader = lazy(() => import('./PdfReader'));
@@ -540,7 +541,7 @@ export default function LibraryPage() {
       </section>
       <section className="library-next"><span className="library-eyebrow">A FOUNDATION FOR DEEPER INQUIRY</span><h2>Begin with the source.</h2><p>This is the first chapter of the Acuity Library. Our next step is a workspace for asking questions across texts, comparing passages and tracing answers back to their sources.</p><span className="library-planned">AI-assisted inquiry · In development</span><a href={feedbackHref}>Suggest a text or share an idea <ArrowUpRight size={16} /></a></section>
     </main>
-    <footer className="library-footer"><span>© 2026 Acuity Institute</span><p>Historical texts invite interpretation, not unquestioning acceptance.</p><div className="flex flex-wrap justify-center gap-x-4 gap-y-2">{librarian?.dismissed && <button type="button" className="librarian-footer-restore" onClick={librarian.restorePill}>Librarian</button>}<a href="https://acuity.institute/about/">About Acuity</a><a href={feedbackHref}>Feedback on Acuity</a><a href="https://acuity.institute/privacy/">Privacy</a></div></footer>
+    <footer className="library-footer"><span>© 2026 Acuity Institute</span><p>Historical texts invite interpretation, not unquestioning acceptance.</p><div className="flex flex-wrap justify-center gap-x-4 gap-y-2"><a href="https://acuity.institute/about/">About Acuity</a><a href={feedbackHref}>Feedback on Acuity</a><a href="https://acuity.institute/privacy/">Privacy</a></div></footer>
     {!installPromptOpen && walkthroughOpen && <LibraryWalkthrough onClose={closeWalkthrough} onPractice={() => {
       closeWalkthrough();
       setReading({ mode: 'ebook', practice: true });
@@ -552,7 +553,23 @@ export default function LibraryPage() {
       closeDetails();
       librarian.openWidget({ mode: 'chat', record: recordSummary(selected) });
     } : undefined} />}
-    {!installPromptOpen && !walkthroughOpen && selected && reading && readerOpen && <Suspense fallback={<div className="library-loading" role="status">Opening the reading room… <button onClick={closeReader}>Cancel</button></div>}>{reading.mode === 'ebook' && canReadEbook(selected) ? <EbookReader key={selected.id} book={selected} onClose={closeReader} onReadPdf={readPdf} /> : pdfDocument && <PdfReader key={activeOverview?.id || selected.id} book={pdfDocument} onClose={closeReader} initialPresentation={reading.mode === 'present'} documentLabel={activeOverview ? 'Visual overview · Companion slides' : undefined} onReadSource={activeOverview ? readSource : undefined} />}</Suspense>}
+    {!installPromptOpen && !walkthroughOpen && selected && reading && readerOpen && (
+      <Suspense fallback={<div className="library-loading" role="status">Opening the reading room… <button onClick={closeReader}>Cancel</button></div>}>
+        {reading.mode === 'ebook' && canReadEbook(selected) ? (
+          <EbookReader key={selected.id} book={selected} onClose={closeReader} onBackToLibrary={closeDetails} onReadPdf={readPdf} />
+        ) : pdfDocument && (
+          <PdfReader
+            key={activeOverview?.id || selected.id}
+            book={pdfDocument}
+            onClose={closeReader}
+            onBackToLibrary={closeDetails}
+            initialPresentation={reading.mode === 'present'}
+            documentLabel={activeOverview ? 'Visual overview · Companion slides' : undefined}
+            onReadSource={activeOverview ? readSource : undefined}
+          />
+        )}
+      </Suspense>
+    )}
     {!installPromptOpen && !walkthroughOpen && <AudioPlayerModal book={audioBook} onClose={closeAudio} onOpenBook={b => { closeAudio(); choose(b); }} openBookLabel="Edition details" />}
     <LibraryInstallPrompt
       open={installPromptOpen}
@@ -570,8 +587,10 @@ function BookDetails({ book, bookmark, onClose, onRead, onOverview, onAudio, onA
   const explainer = isExplainerVideo(audio);
   return <dialog ref={setDialog} className="library-details" onCancel={event => { event.preventDefault(); onClose(); }} aria-labelledby="book-title">
     <button className="library-close" onClick={onClose} aria-label="Close book details" autoFocus><X /></button>
-    <div className="library-eyebrow">{book.categoryLabel}{book.period && ` / ${book.period}`}</div><h2 id="book-title">{book.title}</h2><p className="library-byline">{book.author}{book.translator && ` · Translation by ${book.translator}`}</p><p>{book.description}</p>
-    <div className="library-detail-actions">{bookmark}<ShareArticleButton book={book} showLabel /><SynopsisButton book={book} showLabel />{onAskLibrarian && <button type="button" className="librarian-ask-btn" aria-haspopup="dialog" onClick={onAskLibrarian}><MessageSquare size={15} aria-hidden="true" /> Ask me about this record</button>}</div>
+    <div className="library-eyebrow">{book.categoryLabel}{book.period && ` / ${book.period}`}</div><h2 id="book-title">{book.title}</h2><p className="library-byline">{book.author}{book.translator && ` · Translation by ${book.translator}`}</p>
+    {onAskLibrarian && <AskAboutRecord onClick={onAskLibrarian} />}
+    <p>{book.description}</p>
+    <div className="library-detail-actions">{bookmark}<ShareArticleButton book={book} showLabel /><SynopsisButton book={book} showLabel /></div>
     <BookActions book={book} onRead={onRead} onAudio={onAudio} />
     {audio && <section className="library-audio-section" aria-labelledby="audio-heading">
       <h3 id="audio-heading">{explainer ? <PlayCircle size={18} aria-hidden="true" /> : <Headphones size={18} aria-hidden="true" />} {explainer ? 'Explainer video' : 'Audio version'}</h3>

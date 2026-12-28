@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import ePub, {type Book, type Contents, type Location, type NavItem, type Rendition} from 'epubjs';
-import { ArrowDownToLine, ChevronLeft, ChevronRight, List, Maximize, Minimize, Settings, X } from 'lucide-react';
+import { ArrowDownToLine, ChevronLeft, ChevronRight, List, Maximize, Minimize, Settings } from 'lucide-react';
 import { canReadEbook, type LibraryBook } from '../data/library';
 import readerGuide from '../data/readerGuide.json';
+import { ReaderBackButton } from './ReaderBackButton';
 import { useReaderDialog } from './useReaderDialog';
 import { bindEbookLinks } from './ebookLinks';
 import { ebookAppearanceKey, ebookFonts, ebookPageTones, ebookReadingTheme, parseEbookPageTone, type EbookFont, type EbookPageTone } from './ebookAppearance';
@@ -16,7 +17,9 @@ function flatten(items:NavItem[],depth=0):Chapter[]{
 }
 function stored(key:string){try{return parseEbookPreferences(localStorage.getItem(key));}catch{return;}}
 
-export default function EbookReader({book,onClose,onReadPdf}:{book:LibraryBook;onClose:()=>void;onReadPdf:()=>void}){
+export default function EbookReader({ book, onClose, onBackToLibrary, onReadPdf }: {
+  book: LibraryBook; onClose: () => void; onBackToLibrary: () => void; onReadPdf: () => void;
+}) {
   const {dialog,fullscreen,fullscreenError,toggleFullscreen,dismiss}=useReaderDialog(onClose, true);
   const stage=useRef<HTMLDivElement>(null);
   const engine=useRef<Rendition>();
@@ -232,7 +235,8 @@ export default function EbookReader({book,onClose,onReadPdf}:{book:LibraryBook;o
   const fullscreenLabel = fullscreen ? 'Exit fullscreen' : 'Enter fullscreen';
   return <dialog ref={dialog} className={`library-reader ebook-reader${fullscreen ? ' ebook-fullscreen' : ''}`} data-practice-cue={practiceCue} style={{'--ebook-page':ebookPageTones[pageTone].background} as CSSProperties} aria-labelledby="ebook-title" onCancel={event => {event.preventDefault();escapeRef.current();}} onKeyDown={keyboard}><div className="reader-application">
     <header className="reader-heading">
-      <div className="ebook-heading-text"><span className="library-eyebrow">ACUITY / E-BOOK</span><h2 id="ebook-title">{book.title}</h2></div>
+      <ReaderBackButton onClick={onBackToLibrary} />
+      <div className="reader-heading-text"><span className="library-eyebrow">ACUITY / E-BOOK</span><h2 id="ebook-title">{book.title}</h2></div>
       <div className="reader-actions">
         <button ref={contentsButton} data-reader-control="contents" aria-label="Contents" title="Contents" aria-expanded={panel === 'contents'} aria-controls="ebook-contents" onClick={() => setPanel(panel === 'contents' ? null : 'contents')}><List size={19}/></button>
         <section className="ebook-panel" id="ebook-contents" aria-labelledby="ebook-contents-title" hidden={panel !== 'contents'}>
@@ -270,7 +274,6 @@ export default function EbookReader({book,onClose,onReadPdf}:{book:LibraryBook;o
         </section>
         <a className="ebook-download" href={book.epub} download aria-label="Download EPUB" title="Download EPUB"><ArrowDownToLine size={18}/></a>
         <button data-reader-control="fullscreen" onClick={() => {setPanel(null);void toggleFullscreen();}} aria-label={fullscreenLabel} title={fullscreenLabel}>{fullscreen?<Minimize size={19}/>:<Maximize size={19}/>}</button>
-        <button autoFocus aria-label="Close ebook reader" title="Close ebook reader" onClick={onClose}><X size={21}/></button>
       </div>
     </header>
     <div className={fullscreen ? 'sr-only' : 'reader-status'} role="status">{fullscreenError|| (busy?'Preparing your page…':position)}</div>

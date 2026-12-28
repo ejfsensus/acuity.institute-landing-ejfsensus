@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownToLine, ChevronLeft, ChevronRight, Maximize, Minimize, Presentation, X } from 'lucide-react';
+import { ArrowDownToLine, ChevronLeft, ChevronRight, Maximize, Minimize, Presentation } from 'lucide-react';
 import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import type { LibraryBook } from '../data/library';
 import { observeReaderViewport } from './readerViewport';
+import { ReaderBackButton } from './ReaderBackButton';
 import { useReaderDialog } from './useReaderDialog';
 GlobalWorkerOptions.workerSrc = workerUrl;
 
 type PdfDocument = Pick<LibraryBook, 'title' | 'pdf' | 'author' | 'epub' | 'text' | 'sourceUrl'>;
-export default function PdfReader({ book, onClose, initialPresentation = false, documentLabel = 'Original PDF edition', onReadSource }: {
-  book: PdfDocument; onClose: () => void; initialPresentation?: boolean; documentLabel?:string; onReadSource?:()=>void;
+export default function PdfReader({ book, onClose, onBackToLibrary, initialPresentation = false, documentLabel = 'Original PDF edition', onReadSource }: {
+  book: PdfDocument; onClose: () => void; onBackToLibrary: () => void;
+  initialPresentation?: boolean; documentLabel?:string; onReadSource?:()=>void;
 }) {
   const {dialog,fullscreen,fullscreenError,toggleFullscreen,cancel} = useReaderDialog(onClose);
   const surface = useRef<HTMLDivElement>(null);
@@ -93,7 +95,19 @@ export default function PdfReader({ book, onClose, initialPresentation = false, 
     if(target !== undefined){event.preventDefault();go(target);}
   };
   return <dialog ref={dialog} className={`library-reader ${presentation?'reader-presenting':''}`} aria-labelledby="reader-title" onCancel={cancel} onKeyDown={turnKey}><div className="reader-application">
-    <header className="reader-heading"><div><span className="library-eyebrow">ACUITY / {presentation?'PRESENTATION':'READING ROOM'}</span><h2 id="reader-title">{book.title}</h2></div><div className="reader-actions"><a href={book.pdf} download aria-label="Download PDF"><ArrowDownToLine size={20}/></a><button onClick={()=>void toggleFullscreen()} aria-label={fullscreen?'Exit fullscreen':'Enter fullscreen'}>{fullscreen?<Minimize size={20}/>:<Maximize size={20}/>}</button><button autoFocus onClick={onClose} aria-label="Close PDF reader"><X size={23}/></button></div></header>
+    <header className="reader-heading">
+      <ReaderBackButton onClick={onBackToLibrary} />
+      <div className="reader-heading-text">
+        <span className="library-eyebrow">ACUITY / {presentation ? 'PRESENTATION' : 'READING ROOM'}</span>
+        <h2 id="reader-title">{book.title}</h2>
+      </div>
+      <div className="reader-actions">
+        <a href={book.pdf} download aria-label="Download PDF"><ArrowDownToLine size={20} /></a>
+        <button type="button" onClick={() => void toggleFullscreen()} aria-label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}>
+          {fullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
+        </button>
+      </div>
+    </header>
     <div className="reader-toolbar"><div className="reader-pagination"><button disabled={!pdf||page===1} aria-label="Previous page" onClick={()=>go(page-1)}><ChevronLeft size={19}/></button><label>Page <input type="number" aria-label="Page number" min={1} max={pdf?.numPages||1} value={pageInput} onChange={event=>setPageInput(event.target.value)} onBlur={()=>go(Number(pageInput))} onKeyDown={event=>{if(event.key==='Enter'){go(Number(pageInput));event.currentTarget.blur();}}}/></label><span>of {pdf?.numPages||'…'}</span><button disabled={!pdf||page===pdf.numPages} aria-label="Next page" onClick={()=>go(page+1)}><ChevronRight size={19}/></button></div>
       <div className="reader-options">{!presentation&&<><label><span className="sr-only">Zoom</span><select value={zoom} onChange={event=>setZoom(Number(event.target.value))}><option value={1}>Fit width</option><option value={1.25}>125%</option><option value={1.5}>150%</option><option value={2}>200%</option></select></label><button aria-pressed={textMode} onClick={()=>setTextMode(!textMode)}>{textMode?'Page view':'Text view'}</button></>}<button aria-pressed={presentation} onClick={()=>{setPresentation(!presentation);setTextMode(false);}}><Presentation size={16}/>{presentation?'Reading view':'Present'}</button></div></div>
     <div className="reader-status" role="status">{fullscreenError || (busy?`Loading page ${page}…`:`Page ${page} of ${pdf?.numPages||'…'}`)}</div>

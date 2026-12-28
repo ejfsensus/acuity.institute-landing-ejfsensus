@@ -9,39 +9,17 @@ import {
 } from 'react';
 import type { LibrarianContext, LibrarianMode, LibrarianRecordSummary } from './types';
 
-const DISMISSED_KEY = 'acuity.librarian.dismissed.v1';
-
-function readDismissed(): boolean {
-  try {
-    return window.localStorage.getItem(DISMISSED_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writeDismissed(value: boolean) {
-  try {
-    if (value) window.localStorage.setItem(DISMISSED_KEY, '1');
-    else window.localStorage.removeItem(DISMISSED_KEY);
-  } catch {
-    // Ignore storage failures in private browsing.
-  }
-}
-
 type LibrarianStore = {
   open: boolean;
   expanded: boolean;
   setExpanded: (value: boolean) => void;
   mode: LibrarianMode;
-  dismissed: boolean;
   suppressed: boolean;
   context: LibrarianContext;
   pinnedRecord?: LibrarianRecordSummary;
   pendingPrompt?: string;
   openWidget: (opts?: { mode?: LibrarianMode; record?: LibrarianRecordSummary; prompt?: string }) => void;
   closeWidget: () => void;
-  dismissPill: () => void;
-  restorePill: () => void;
   setMode: (mode: LibrarianMode) => void;
   setContext: (next: LibrarianContext) => void;
   setSuppressed: (value: boolean) => void;
@@ -62,7 +40,6 @@ export function LibrarianProvider({ children }: { children: ReactNode }) {
   const [expanded, setExpanded] = useState(false);
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<LibrarianMode>('chat');
-  const [dismissed, setDismissed] = useState<boolean>(() => (typeof window !== 'undefined' ? readDismissed() : false));
   const [suppressed, setSuppressed] = useState(false);
   const [context, setContext] = useState<LibrarianContext>(defaultContext);
   const [pinnedRecord, setPinnedRecord] = useState<LibrarianRecordSummary | undefined>();
@@ -75,8 +52,6 @@ export function LibrarianProvider({ children }: { children: ReactNode }) {
     const launch = params.get('librarian');
     const ask = params.get('ask');
     if (launch === 'open' || launch === 'voice' || ask) {
-      setDismissed(false);
-      writeDismissed(false);
       setMode(launch === 'voice' ? 'voice' : 'chat');
       setOpen(true);
       if (ask) setPendingPrompt(ask.slice(0, 500));
@@ -85,8 +60,6 @@ export function LibrarianProvider({ children }: { children: ReactNode }) {
 
   const openWidget = useCallback(
     (opts?: { mode?: LibrarianMode; record?: LibrarianRecordSummary; prompt?: string }) => {
-      setDismissed(false);
-      writeDismissed(false);
       if (opts?.mode) setMode(opts.mode);
       if (opts?.record) {
         setPinnedRecord(opts.record);
@@ -99,18 +72,6 @@ export function LibrarianProvider({ children }: { children: ReactNode }) {
   );
 
   const closeWidget = useCallback(() => setOpen(false), []);
-
-  const dismissPill = useCallback(() => {
-    setOpen(false);
-    setDismissed(true);
-    writeDismissed(true);
-  }, []);
-
-  const restorePill = useCallback(() => {
-    setDismissed(false);
-    writeDismissed(false);
-    setOpen(true);
-  }, []);
 
   const clearPinnedRecord = useCallback(() => setPinnedRecord(undefined), []);
 
@@ -135,15 +96,12 @@ export function LibrarianProvider({ children }: { children: ReactNode }) {
       expanded,
       setExpanded,
       mode,
-      dismissed,
       suppressed,
       context: activeContext,
       pinnedRecord,
       pendingPrompt,
       openWidget,
       closeWidget,
-      dismissPill,
-      restorePill,
       setMode,
       setContext,
       setSuppressed,
@@ -157,15 +115,12 @@ export function LibrarianProvider({ children }: { children: ReactNode }) {
       expanded,
       setExpanded,
       mode,
-      dismissed,
       suppressed,
       activeContext,
       pinnedRecord,
       pendingPrompt,
       openWidget,
       closeWidget,
-      dismissPill,
-      restorePill,
       clearPinnedRecord,
       consumePendingPrompt,
       recordHandler,

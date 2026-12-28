@@ -255,12 +255,16 @@ export function renderBookPage(book, {books, texts, byKey, lastmod}) {
   const audioAction = audio ? `<a href="/library/?book=${escapeHtml(book.id)}&amp;audio=1">${isAudiobook ? 'Listen to audio version' : 'Watch explainer video'}</a>` : '';
   const audioSection = audio ? `<h3>${isAudiobook ? 'Audio version' : 'Explainer video'}</h3><p>${escapeHtml(audio.title)}${audio.channel ? ` · ${escapeHtml(audio.channel)}` : ''}${audio.duration ? ` · ${escapeHtml(audio.duration)}` : ''}${audio.playlistCount ? ` (${audio.playlistCount} videos)` : ''}</p><ul><li><a href="/library/?book=${escapeHtml(book.id)}&amp;audio=1">Open embedded player</a></li><li><a href="${escapeHtml(audio.youtubeUrl)}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></li></ul>` : '';
   const body = `${crumbHtml(trail)}
-<article itemscope data-librarian-record="${escapeHtml(JSON.stringify({id:book.id,title:book.title,author:book.author||undefined,shortDescription:book.shortDescription||undefined}))}">
+<article itemscope>
 <p class="tags">${escapeHtml(isPresentation ? 'Research presentation' : 'Text')} · Acuity Open Library</p>
 <h1>${escapeHtml(book.title)}</h1>
 ${book.subtitle ? `<p class="subtitle">${escapeHtml(book.subtitle)}</p>` : ''}
+<a class="librarian-record-ask" data-librarian-ask href="/library/?book=${encodeURIComponent(book.id)}&amp;librarian=open">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21l1-5a9 9 0 1 1 4 4z"/><path d="M8 10h8M8 14h5"/></svg>
+  <span><strong>Ask about this record</strong><small>Chat with the Librarian by text or voice.</small></span>
+</a>
 <dl class="facts">${facts.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>
-<div class="actions"><a class="primary" href="/library/?book=${escapeHtml(book.id)}">Open in the Acuity reader</a>${synopsisAction}${audioAction}<button type="button" class="article-share-trigger" data-article-share aria-haspopup="dialog" hidden>Share</button><button type="button" class="article-share-trigger" data-librarian-ask hidden>Ask me about this record</button>${formats.filter(x => x.format !== 'markdown').map(x => `<a href="${escapeHtml(x.url)}"${x.format === 'pdf' || x.format === 'text' ? '' : ' download'}>${x.format === 'pdf' ? 'Read or download PDF' : `Download ${FORMAT_LABEL[x.format]}`}</a>`).join('')}</div>
+<div class="actions"><a class="primary" href="/library/?book=${escapeHtml(book.id)}">Open in the Acuity reader</a>${synopsisAction}${audioAction}<button type="button" class="article-share-trigger" data-article-share aria-haspopup="dialog" hidden>Share</button>${formats.filter(x => x.format !== 'markdown').map(x => `<a href="${escapeHtml(x.url)}"${x.format === 'pdf' || x.format === 'text' ? '' : ' download'}>${x.format === 'pdf' ? 'Read or download PDF' : `Download ${FORMAT_LABEL[x.format]}`}</a>`).join('')}</div>
 <h2>About this ${isPresentation ? 'presentation' : 'text'}</h2>
 ${String(book.description || '').split(/\n{2,}/).map(p => `<p>${escapeHtml(p)}</p>`).join('\n')}
 ${book.editionNote ? `<h2>About this edition</h2><p>${escapeHtml(book.editionNote)}</p>` : ''}

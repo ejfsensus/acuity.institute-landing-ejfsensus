@@ -29,7 +29,8 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px 12px 16px;
+  padding: 12px 18px 12px 14px;
+  text-decoration: none;
   color: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -50,23 +51,10 @@
   color: #e8c96a;
 }
 
-.librarian-launcher-dismiss {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 44px;
-  padding-right: 4px;
-  border: 0;
-  border-left: 1px solid rgba(225, 213, 190, 0.12);
-  background: transparent;
-  color: #a5a3ae;
-  cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.librarian-launcher-dismiss:hover {
-  color: #f0e6cf;
-  background: rgba(255, 255, 255, 0.05);
+.librarian-launcher-main:focus-visible {
+  outline: 2px solid #e8c96a;
+  outline-offset: -4px;
+  border-radius: inherit;
 }
 
 .librarian-panel:not([open]) { display: none; }
@@ -638,35 +626,64 @@
   text-align: center;
 }
 
-.librarian-ask-btn {
-  display: inline-flex;
+.librarian-record-ask {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 9px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(212, 181, 107, 0.48);
-  background: rgba(212, 181, 107, 0.1);
-  color: #ebd59e;
-  font-size: 12px;
+  gap: clamp(10px, 2vw, 16px);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 20px 0;
+  padding: 14px clamp(12px, 2vw, 20px);
+  border: 1px solid #ebcb80;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #f3db9f, #d9b76c);
+  color: #221b0f;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.librarian-ask-btn:hover {
-  background: rgba(212, 181, 107, 0.22);
-  border-color: rgba(232, 201, 106, 0.8);
+.librarian-record-ask:hover {
+  background: #f6dfa8;
+  color: #221b0f;
+  text-decoration: none;
 }
 
-.librarian-footer-restore {
-  border: 0;
-  background: transparent;
-  color: #d4b56b;
-  font-size: inherit;
-  cursor: pointer;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.librarian-record-ask:focus-visible {
+  outline: 2px solid #f6dfa8;
+  outline-offset: 4px;
+}
+
+.librarian-record-ask svg {
+  flex: none;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 50%;
+  color: #f3db9f;
+  background: #282119;
+}
+
+.librarian-record-ask strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.librarian-record-ask small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #49391b;
+}
+
+.librarian-record-ask::after {
+  content: '→';
+  margin-left: auto;
+  font-size: 22px;
 }
 
 .librarian-turnstile-slot {
@@ -789,8 +806,6 @@ body:has(.librarian-panel:modal) { overflow: hidden; }
 .librarian-voice { overflow-y: auto; }
 .librarian-voice-transcript { min-height: 74px; }
 .librarian-turnstile-slot { flex: none; }
-.librarian-ask-btn[aria-haspopup="dialog"] { background: #d4b56b; color: #16130c; }
-.librarian-ask-btn[aria-haspopup="dialog"]:hover { background: #ebcd89; }
 .is-expanded .librarian-welcome h3 { font-size: clamp(26px, 4vw, 35px); line-height: 1.15; }
 .is-expanded :is(.librarian-welcome p, .librarian-starter, .librarian-msg, .librarian-composer textarea) { font-size: 15px; }
 @media (min-width: 641px) {

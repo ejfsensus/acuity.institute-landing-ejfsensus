@@ -34,7 +34,7 @@ before(async () => {
   ({ Widget, Provider, useLibrarian } = await import(new URL('../' + out, import.meta.url)));
 });
 
-async function mount(t) {
+async function mount(t, openRecord = true) {
   let store;
   function App() {
     store = useLibrarian();
@@ -43,9 +43,37 @@ async function mount(t) {
   const root = createRoot(find('#root'));
   t.after(async () => { await act(async () => root.unmount()); });
   await act(async () => root.render(createElement(Provider, null, createElement(App))));
-  await act(async () => store.openWidget({ record }));
+  if (openRecord) await act(async () => store.openWidget({ record }));
   return root;
 }
+
+test('a previous dismissal cannot hide the launcher on load or after closing the panel', async t => {
+  const key = 'acuity.librarian.dismissed.v1';
+  window.localStorage.setItem(key, '1');
+  t.after(() => window.localStorage.removeItem(key));
+  await mount(t, false);
+  await click('.librarian-launcher-main');
+  await click('[aria-label="Expand Librarian"]');
+  const panel = find('dialog');
+  // The compact panel's close event can arrive after showModal().
+  await act(async () => panel.dispatchEvent(new window.Event('close')));
+  assert.equal(find('dialog')?.modal, true);
+  await click('[aria-label="Close Librarian"]');
+  assert.ok(find('.librarian-launcher-main'));
+  await click('.librarian-launcher-main');
+  assert.ok(find('dialog')?.open);
+});
+
+test('a native dialog close restores the launcher and keeps the record context', async t => {
+  await mount(t);
+  await act(async () => {
+    const panel = find('dialog');
+    panel.close();
+    panel.dispatchEvent(new window.Event('close'));
+  });
+  await click('.librarian-launcher-main');
+  assert.equal(find('.librarian-welcome h3').textContent, record.title);
+});
 
 test('record prompt expands, streams safe Markdown without moving the reader, then appends cards', async t => {
   let stream;

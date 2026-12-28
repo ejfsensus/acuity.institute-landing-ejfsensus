@@ -10,7 +10,6 @@ import {
   MessageSquare,
   Mic,
   MicOff,
-  Minus,
   Phone,
   PhoneOff,
   Send,
@@ -75,14 +74,12 @@ export default function LibrarianWidget() {
     expanded,
     setExpanded,
     mode,
-    dismissed,
     suppressed,
     context,
     pinnedRecord,
     pendingPrompt,
     openWidget,
     closeWidget,
-    dismissPill,
     setMode,
     clearPinnedRecord,
     consumePendingPrompt,
@@ -192,7 +189,6 @@ export default function LibrarianWidget() {
   };
 
   if (suppressed && !open) return null;
-  if (!open && dismissed) return null;
 
   if (!open) {
     return (
@@ -202,15 +198,6 @@ export default function LibrarianWidget() {
             <Compass size={15} strokeWidth={1.6} />
           </span>
           <span>Ask the Librarian</span>
-        </button>
-        <button
-          type="button"
-          className="librarian-launcher-dismiss"
-          onClick={dismissPill}
-          aria-label="Hide Digital Librarian"
-          title="Hide Digital Librarian"
-        >
-          <X size={14} aria-hidden="true" />
         </button>
       </div>
     );
@@ -244,6 +231,10 @@ export default function LibrarianWidget() {
       ref={dialogRef}
       className={expanded ? 'librarian-panel is-expanded' : 'librarian-panel'}
       aria-label="Acuity Digital Librarian"
+      onClose={event => {
+        // Switching between show() and showModal() queues a close event before reopening.
+        if (!event.currentTarget.open) closeWidget();
+      }}
       onCancel={event => { event.preventDefault(); closeWidget(); }}
       onKeyDown={event => {
         if (!expanded && event.key === 'Escape') closeWidget();
@@ -280,10 +271,7 @@ export default function LibrarianWidget() {
             aria-label={expanded ? 'Return to compact chat' : 'Expand Librarian'} title={expanded ? 'Compact view' : 'Expand'}>
             {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
           </button>
-          <button type="button" className="librarian-icon-btn" onClick={closeWidget} aria-label="Minimize Librarian">
-            <Minus size={16} aria-hidden="true" />
-          </button>
-          <button type="button" className="librarian-icon-btn" onClick={dismissPill} aria-label="Dismiss Librarian">
+          <button type="button" className="librarian-icon-btn" onClick={closeWidget} aria-label="Close Librarian">
             <X size={16} aria-hidden="true" />
           </button>
         </div>

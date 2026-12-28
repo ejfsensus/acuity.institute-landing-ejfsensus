@@ -145,6 +145,8 @@ test('Each record page is server-rendered with canonical, OG image, Book JSON-LD
     assert.ok(html.includes(`<meta property="og:url" content="${canonical}" />`));
     assert.match(html, /<meta property="og:image" content="https:\/\/acuity\.institute\/og\.png" \/>/);
     assert.ok(html.includes('<h1>'));
+    assert.ok(html.includes(`data-librarian-ask href="/library/?book=${encodeURIComponent(book.id)}&amp;librarian=open"`));
+    assert.ok(html.indexOf('data-librarian-ask') < html.indexOf('<dl class="facts">'));
     assert.match(html, /data-article-share aria-haspopup="dialog" hidden>Share/);
     assert.match(html, /src="\/library\/share\.js"/);
     assert.ok(html.includes('href="/library/"'));
