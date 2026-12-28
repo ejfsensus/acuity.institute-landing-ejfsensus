@@ -159,6 +159,8 @@ function voiceMocks(t, models) {
   const grants = [];
   const sockets = [];
   const tracks = [];
+  const contexts = [];
+  const constraints = [];
   let checks = 0;
   window.turnstile = {
     render(_, options) {
@@ -171,25 +173,51 @@ function voiceMocks(t, models) {
     reset() { assert.fail('must not reset an active call'); },
   };
   Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: {
-    async getUserMedia() {
+    async getUserMedia(options) {
+      constraints.push(options);
       const track = Object.assign(new EventTarget(), { stop() { this.stopped = true; } });
       tracks.push(track);
       return { getTracks: () => [track], getAudioTracks: () => [track] };
     },
   } });
   globalThis.AudioContext = class {
+    constructor() { contexts.push(this); }
     currentTime = 0;
+    sampleRate = 48000;
+    baseLatency = 0.01;
+    outputLatency = 0.07;
+    createBuffer(_, length, rate) {
+      return { duration: length / rate, getChannelData: () => new Float32Array(length) };
+    }
+    createBufferSource() { return { connect() {}, start() {}, stop() {} }; }
     async resume() {}
     async close() {}
     createMediaStreamSource() { return { connect() {} }; }
-    createScriptProcessor() { return { connect() {}, disconnect() {} }; }
+    createScriptProcessor(size) {
+      this.processor = { size, connect() {}, disconnect() {} };
+      return this.processor;
+    }
+    capture(time) {
+      this.currentTime = time;
+      const samples = new Float32Array(this.processor.size).fill(0.5);
+      const inputBuffer = { duration: samples.length / this.sampleRate, getChannelData: () => samples };
+      return act(async () => this.processor.onaudioprocess({ inputBuffer }));
+    }
   };
   globalThis.WebSocket = class {
     static OPEN = 1;
     readyState = 1;
     sent = [];
     constructor() { sockets.push(this); }
-    send(message) { this.sent.push(JSON.parse(message)); }
+    frames = [];
+    send(message) {
+      if (message instanceof ArrayBuffer) this.frames.push(message);
+      else this.sent.push(JSON.parse(message));
+    }
+    play(seconds) {
+      const data = new Int16Array(24000 * seconds).fill(16000).buffer;
+      return act(async () => this.onmessage({ data }));
+    }
     close() { this.readyState = 3; }
     receive(message) { return act(async () => this.onmessage({ data: JSON.stringify(message) })); }
   };
@@ -199,7 +227,7 @@ function voiceMocks(t, models) {
     grants.push(JSON.parse(init.body).turnstile);
     return Response.json({ accessToken: 'test-grant', models });
   });
-  return { grants, sockets, tracks, checkCount: () => checks };
+  return { grants, sockets, tracks, contexts, constraints, checkCount: () => checks };
 }
 
 test('voice survives state transitions and only spends a fresh challenge on deliberate retry', async t => {
@@ -248,6 +276,76 @@ test('voice survives state transitions and only spends a fresh challenge on deli
   await act(async () => sockets[1].onclose({ code: 1006 }));
   assert.ok(tracks[1].stopped);
   assert.match(find('.librarian-msg.is-system').textContent, /1006/);
+});
+
+test('mobile calls suppress speaker feedback through queued audio and resume without changing manual mute', async t => {
+  t.mock.getter(Object.getPrototypeOf(navigator), 'userAgent', () => 'Mozilla/5.0 (iPhone) Mobile');
+  const { sockets, contexts, constraints } = voiceMocks(t);
+  await mount(t);
+  await click('.librarian-mode-btn');
+  await click('.librarian-voice-start');
+  const [ws] = sockets;
+  const [audio] = contexts;
+  const status = () => find('.librarian-voice-status').textContent;
+  ws.onopen();
+  await ws.receive({ type: 'SettingsApplied' });
+  assert.equal(constraints[0].audio.echoCancellation, true);
+  assert.equal(constraints[0].audio.noiseSuppression, true);
+  await audio.capture(0);
+  assert.equal(ws.frames.length, 1);
+
+  // Greetings can arrive without AgentStartedSpeaking. The second chunk is
+  // queued after the first even though the server has already finished.
+  await ws.play(1);
+  await ws.play(1);
+  await ws.receive({ type: 'AgentAudioDone' });
+  await audio.capture(0.5);
+  await audio.capture(1.8);
+  await audio.capture(2.12);
+  await audio.capture(2.30); // this block still overlaps the echo tail
+  assert.equal(ws.frames.length, 1);
+  assert.match(status(), /Mic paused/);
+  await audio.capture(2.4);
+  assert.equal(ws.frames.length, 2);
+  assert.equal(status(), 'Listening');
+
+  await ws.receive({ type: 'AgentStartedSpeaking' });
+  await ws.play(1);
+  await click('.librarian-voice-mute');
+  await ws.receive({ type: 'AgentAudioDone' });
+  await audio.capture(4);
+  assert.equal(ws.frames.length, 2);
+  assert.equal(status(), 'Microphone muted');
+  await click('.librarian-voice-mute');
+  await audio.capture(4.1);
+  assert.equal(ws.frames.length, 3);
+
+  await ws.play(5);
+  await click('.librarian-voice-end');
+  assert.equal(status(), 'Call ended');
+  await click('.librarian-voice-start');
+  await click('.librarian-voice-start');
+  sockets[1].onopen();
+  await sockets[1].receive({ type: 'SettingsApplied' });
+  await contexts[1].capture(0);
+  assert.equal(sockets[1].frames.length, 1);
+});
+
+test('desktop callers can still interrupt while the Librarian is speaking', async t => {
+  const { sockets, contexts } = voiceMocks(t);
+  await mount(t);
+  await click('.librarian-mode-btn');
+  await click('.librarian-voice-start');
+  const [ws] = sockets;
+  ws.onopen();
+  await ws.receive({ type: 'SettingsApplied' });
+  await ws.receive({ type: 'AgentStartedSpeaking' });
+  await ws.play(2);
+  await contexts[0].capture(0.5);
+  assert.equal(ws.frames.length, 1);
+  assert.ok(new Int16Array(ws.frames[0]).some(sample => sample !== 0));
+  await ws.receive({ type: 'UserStartedSpeaking' });
+  assert.equal(find('.librarian-voice-status').textContent, 'Listening');
 });
 
 test('voice tools give each choice a spoken title and keep the original title on cards', async t => {

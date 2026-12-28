@@ -229,7 +229,9 @@ export default function LibrarianWidget() {
         : voice.state === 'thinking'
           ? 'Consulting the catalogue…'
           : voice.state === 'speaking'
-            ? 'Speaking'
+            ? voice.micPausedForPlayback && !voice.muted
+              ? 'Speaking · Mic paused'
+              : 'Speaking'
             : voice.state === 'error'
               ? 'Unavailable'
               : voice.state === 'ended'

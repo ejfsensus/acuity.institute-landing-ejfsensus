@@ -12,7 +12,15 @@ type VoiceTurn = {
 const DEFAULT_MAX_CALL_SECONDS = 300; // 5-minute max call
 const DEFAULT_IDLE_SECONDS = 60;
 const TAB_HIDE_GRACE_MS = 15_000;
+const MOBILE_ECHO_TAIL_SECONDS = 0.18;
 const VOICE_VISIT_KEY = 'acuity.librarian.voice.connected.v1';
+
+function needsPlaybackGuard() {
+  // iPadOS can identify as a Mac, including when installed as a PWA.
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && (navigator.platform === 'MacIntel' ||
+      window.matchMedia?.('(pointer: coarse)').matches));
+}
 
 function hasConnectedBefore() {
   try {
@@ -141,6 +149,7 @@ export function useVoiceLibrarian() {
   const [state, setState] = useState<VoiceCallState>('idle');
   const [error, setError] = useState<string | null>(null);
   const [muted, setMuted] = useState(false);
+  const [micPausedForPlayback, setMicPausedForPlayback] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [maxCallSeconds, setMaxCallSeconds] = useState(DEFAULT_MAX_CALL_SECONDS);
   const [transcript, setTranscript] = useState<VoiceTurn[]>([]);
@@ -195,6 +204,7 @@ export function useVoiceLibrarian() {
       void audioCtxRef.current.close().catch(() => {});
       audioCtxRef.current = null;
     }
+    setMicPausedForPlayback(false);
     setState(nextState);
   }, [clearPlayback]);
 
@@ -269,6 +279,8 @@ export function useVoiceLibrarian() {
       const call = new AbortController();
       callRef.current = call;
       const { signal } = call;
+      const guardPlayback = needsPlaybackGuard();
+      let holdingInput = false;
       const fail = (message: string) => {
         if (signal.aborted) return;
         setError(message);
@@ -293,7 +305,9 @@ export function useVoiceLibrarian() {
         return;
       }
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+        });
       } catch (err) {
         fail(err instanceof DOMException && err.name === 'NotAllowedError'
           ? 'Microphone access was denied. Allow access in your browser and try again.'
@@ -371,10 +385,20 @@ export function useVoiceLibrarian() {
         window.clearTimeout(timeout);
         lastActivityRef.current = Date.now();
         const source = audio.createMediaStreamSource(stream);
-        const processor = audio.createScriptProcessor(4096, 1, 1);
+        const processor = audio.createScriptProcessor(guardPlayback ? 2048 : 4096, 1, 1);
         processorRef.current = processor;
         processor.onaudioprocess = evt => {
-          if (signal.aborted || mutedRef.current || ws.readyState !== WebSocket.OPEN) return;
+          if (signal.aborted || ws.readyState !== WebSocket.OPEN) return;
+          if (holdingInput) {
+            // AgentAudioDone ends the network stream, not local playback. Use
+            // the audio clock so queued chunks and cancelled playback both count.
+            const latency = (audio.baseLatency || 0) + (audio.outputLatency || 0);
+            const resumeAt = nextPlayTimeRef.current + latency + MOBILE_ECHO_TAIL_SECONDS;
+            if (audio.currentTime - evt.inputBuffer.duration < resumeAt) return;
+            holdingInput = false;
+            setMicPausedForPlayback(false);
+          }
+          if (mutedRef.current) return;
           const down = downsampleTo16k(evt.inputBuffer.getChannelData(0), audio.sampleRate);
           ws.send(floatToPcm16(down));
         };
@@ -386,7 +410,7 @@ export function useVoiceLibrarian() {
           if (signal.aborted) return;
           const elapsed = Math.floor((Date.now() - startedAt) / 1000);
           setElapsedSeconds(elapsed);
-          if (mutedRef.current && elapsed > 0 && elapsed % 5 === 0 && ws.readyState === WebSocket.OPEN) {
+          if ((mutedRef.current || holdingInput) && elapsed > 0 && elapsed % 5 === 0 && ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({ type: 'KeepAlive' }));
           }
           const idleSec = (Date.now() - lastActivityRef.current) / 1000;
@@ -401,6 +425,10 @@ export function useVoiceLibrarian() {
         if (evt.data instanceof ArrayBuffer) {
           lastActivityRef.current = Date.now();
           playPcm24k(evt.data);
+          if (guardPlayback && evt.data.byteLength && !holdingInput) {
+            holdingInput = true;
+            setMicPausedForPlayback(true);
+          }
           return;
         }
         let msg: Record<string, unknown>;
@@ -494,7 +522,8 @@ export function useVoiceLibrarian() {
   );
 
   return {
-    state,
+    state: micPausedForPlayback ? 'speaking' : state,
+    micPausedForPlayback,
     error,
     muted,
     elapsedSeconds,
