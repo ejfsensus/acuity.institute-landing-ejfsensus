@@ -16,6 +16,7 @@ export default function LibraryOverviews({overviews, onOpen}: {
         <div className="library-downloads">
           <button className="library-primary" onClick={() => onOpen(overview, false)}><BookOpen size={16}/> View overview</button>
           <button className="library-secondary" onClick={() => onOpen(overview, true)}><Presentation size={16}/> Present overview</button>
+          <a className="library-secondary" href={`/library/overviews/?overview=${encodeURIComponent(overview.id)}`}><Presentation size={16}/> Explore in 3D gallery</a>
           <a className="library-secondary" href={overview.pdf} download><ArrowDownToLine size={16}/> Overview PDF</a>
           {overview.pptx && <a className="library-secondary" href={overview.pptx} download><ArrowDownToLine size={16}/> Overview PPTX</a>}
         </div>

@@ -35,7 +35,7 @@ const COMPRESSIBLE_EXT = new Set([
   '.html', '.js', '.mjs', '.css', '.json', '.webmanifest', '.svg', '.xml', '.txt', '.wasm',
 ]);
 const LONG_ASSET_PREFIXES = [
-  '/pdfjs/', '/tools/icons/', '/library/pwa/', '/library/timeline-art/',
+  '/pdfjs/', '/tools/icons/', '/library/pwa/', '/library/timeline-art/', '/library/overview-art/',
   '/images/', '/media/', '/apps/', '/agent/', '/tools/screenshots/',
 ];
 

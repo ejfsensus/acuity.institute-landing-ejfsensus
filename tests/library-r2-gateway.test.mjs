@@ -40,3 +40,18 @@ test('Synopsis streaming requires publication and supports byte ranges', async (
   assert.equal(response.headers.get('Content-Range'), 'bytes 0-15/100');
   assert.match(response.headers.get('Cache-Control'), /immutable/);
 });
+test('Gallery WebPs and manifests require publication and serve inline with proper caching', async () => {
+  const hero = 'library/gallery/hero/' + 'd'.repeat(64) + '.webp';
+  const manifest = 'library/gallery/manifest-latest.json';
+  assert.equal((await serve(new Request('https://assets.acuity.institute/' + hero), env(false))).status, 401);
+  assert.equal((await serve(new Request('https://assets.acuity.institute/' + manifest), env(false))).status, 401);
+  assert.equal((await serve(new Request('https://assets.acuity.institute/library/gallery/secret.webp'), env())).status, 404);
+  publicKeys.push(hero, manifest);
+  const heroRes = await serve(new Request('https://assets.acuity.institute/' + hero), env());
+  assert.equal(heroRes.status, 200);
+  assert.match(heroRes.headers.get('Cache-Control'), /immutable/);
+  assert.equal(heroRes.headers.get('Content-Disposition'), null);
+  const manifestRes = await serve(new Request('https://assets.acuity.institute/' + manifest), env());
+  assert.equal(manifestRes.status, 200);
+  assert.match(manifestRes.headers.get('Cache-Control'), /max-age=60/);
+});

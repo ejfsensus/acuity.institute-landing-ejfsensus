@@ -1,7 +1,7 @@
 import { stopSynopsis } from '../components/synopsisPlayer';
 import SynopsisButton from '../components/SynopsisButton';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, CalendarDays, ChevronDown, Clock, Compass, Headphones, Hexagon, List, PlayCircle, Route, Search, X } from 'lucide-react';
+import { BookOpen, CalendarDays, ChevronDown, Clock, Compass, Headphones, Hexagon, List, PlayCircle, Presentation, Route, Search, X } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { audioActionLabel, audioBadgeLabel, books as bundledBooks, isExplainerVideo, mergeBundledAudio, mergeCatalogueWithBundled } from '../data/library';
 import { fetchPublicLibraryUpdate } from '../data/publicLibrary';
@@ -394,6 +394,7 @@ export default function LibraryTimelinePage() {
           <span className="timeline-nav-current" aria-current="page">Timeline</span>
           <Link className="timeline-atlas-link" to={atlasUrl}><Compass size={16} aria-hidden="true" /> Atlas of Ages</Link>
           <Link className="timeline-atlas-link" to={journeyUrl}><Route size={16} aria-hidden="true" /> Journey through time</Link>
+          <Link className="timeline-atlas-link" to="/library/overviews/"><Presentation size={16} aria-hidden="true" /> Visual overviews</Link>
         </nav>
       </div>
     </header>

@@ -6,12 +6,16 @@ export default {async fetch(request,env) {
     if (url.pathname.startsWith('/publish/')) {
       const key = url.pathname.slice('/publish/'.length);
       const isTts = /^library\/tts\/[a-f0-9]{64}\.mp3$/.test(key);
-      if (request.method !== 'PUT' || (!isTts && !/^(library\/catalogues\/[a-z0-9.-]+\.json|library\/control\/(published-policy|policy-[a-z0-9.-]+)\.json)$/.test(key))) return new Response('Invalid publication target',{status:400});
+      const isGalleryWebp = /^library\/gallery\/(?:hero|strip|atlas)\/[a-f0-9]{64}\.webp$/.test(key);
+      const isGalleryAtlas = /^library\/gallery\/atlas\/[a-f0-9]{64}\.webp$/.test(key);
+      const isGalleryManifest = /^library\/gallery\/manifest(?:-[a-z0-9.-]+)?\.json$/.test(key);
+      if (request.method !== 'PUT' || (!isTts && !isGalleryWebp && !isGalleryManifest && !/^(library\/catalogues\/[a-z0-9.-]+\.json|library\/control\/(published-policy|policy-[a-z0-9.-]+)\.json)$/.test(key))) return new Response('Invalid publication target',{status:400});
       const hash = request.headers.get('X-Content-SHA256');
-      const maxBytes = isTts ? 10000000 : 5000000;
+      const maxBytes = isTts || isGalleryWebp ? 10000000 : 5000000;
       if (!/^[a-f0-9]{64}$/.test(hash || '') || Number(request.headers.get('Content-Length')) > maxBytes) return new Response('Invalid publication identity',{status:400});
       if (isTts && key !== `library/tts/${hash}.mp3`) return new Response('TTS key must match content SHA-256',{status:400});
-      const mutable = key.endsWith('/latest.json') || key.endsWith('/public-latest.json') || key.endsWith('/published-policy.json');
+      if (isGalleryAtlas && key !== `library/gallery/atlas/${hash}.webp`) return new Response('Atlas key must match content SHA-256',{status:400});
+      const mutable = key.endsWith('/latest.json') || key.endsWith('/public-latest.json') || key.endsWith('/published-policy.json') || key === 'library/gallery/manifest-latest.json';
       if (!mutable) {
         const existing = await env.LIBRARY.head(key);
         if (existing) {
@@ -19,7 +23,7 @@ export default {async fetch(request,env) {
           return stored === hash ? Response.json({key,bytes:existing.size,sha256:hash,resumed:true}) : new Response('Immutable release differs',{status:409});
         }
       }
-      const contentType = isTts ? 'audio/mpeg' : 'application/json';
+      const contentType = isTts ? 'audio/mpeg' : isGalleryWebp ? 'image/webp' : 'application/json';
       const result = await env.LIBRARY.put(key,request.body,{sha256:hash,onlyIf:mutable ? undefined : {etagDoesNotMatch:'*'},httpMetadata:{contentType},customMetadata:{sha256:hash}});
       return result ? Response.json({key,bytes:result.size,sha256:hash}) : new Response('Immutable release already exists',{status:409});
     }

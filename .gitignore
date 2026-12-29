@@ -17,6 +17,7 @@ dist-ssr
 .DS_Store
 data/catalogue.sqlite*
 build/library-tts/
+build/overview-gallery-cache/
 *.suo
 *.ntvs*
 *.njsproj

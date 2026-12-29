@@ -66,3 +66,28 @@ test('MCP use follows approved public asset identities and preserves source rest
   applyLibraryMcpAccess(full.books,full.assets);
   assert.deepEqual(book.rightsMetadata,{});
 });
+
+test('Public catalogue passes valid overview.gallery metadata and rejects untrusted gallery URLs', async () => {
+  const full = fixture();
+  full.assets[2].visibility = 'public';
+  const sha = 'c'.repeat(64);
+  const heroUrl = `https://assets.acuity.institute/library/gallery/hero/${sha}.webp`;
+  const stripUrl = `https://assets.acuity.institute/library/gallery/strip/${sha}.webp`;
+  full.books[0].overviews[0].gallery = {
+    heroUrl,
+    stripUrl,
+    samplePages: [1, 4, 8, 12],
+    palette: ['#d4a843', '#2a4a6b'],
+    aspect: 1.7778,
+  };
+  const out = publicLibraryCatalogue(full);
+  assert.deepEqual(out.books[0].overviews[0].gallery, {
+    heroUrl, stripUrl, samplePages: [1, 4, 8, 12], palette: ['#d4a843', '#2a4a6b'], aspect: 1.7778,
+  });
+  full.books[0].overviews[0].gallery = {
+    heroUrl: 'https://evil.example/hero.webp',
+    stripUrl: '/relative/strip.webp',
+  };
+  const stripped = publicLibraryCatalogue(full);
+  assert.equal(stripped.books[0].overviews[0].gallery, undefined);
+});

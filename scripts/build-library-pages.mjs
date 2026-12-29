@@ -19,6 +19,7 @@ const indexPage = {
   },
 };
 const timelinePage = pageMetadata['/library/timeline/'];
+const overviewsPage = pageMetadata['/library/overviews/'];
 validateSlugs(books);
 const {hubs, byKey} = categoryHubs(books, categories);
 const texts = pageTexts(books);
@@ -68,6 +69,20 @@ writeLibraryPage(timelinePage, `<main id="main" class="home-fallback" tabindex="
   url: ORIGIN + timelinePage.path, name: timelinePage.name, description: timelinePage.description,
   isPartOf: {'@id': structured['@id']},
 });
+const overviewCount = books.reduce((sum, b) => sum + (b.overviews?.length || 0), 0);
+const overviewPptxCount = books.reduce((sum, b) => sum + (b.overviews || []).filter(o => o.pptx).length, 0);
+const presentationCount = books.filter(b => b.kind === 'presentation').length;
+writeLibraryPage(overviewsPage, `<main id="main" class="home-fallback" tabindex="-1">
+<p><a href="/library/">Acuity Open Library</a></p>
+<h1>${escape(overviewsPage.name)}</h1>
+<p>${escape(overviewsPage.description)}</p>
+<p>${overviewCount} companion visual overview slide decks (${overviewPptxCount} with downloadable PowerPoint files) and ${presentationCount} standalone research presentation decks in the Acuity Open Library.</p>
+<noscript><p>Enable JavaScript to explore the interactive 3D Visual Overviews gallery.</p></noscript>
+</main>`, {
+  '@context': 'https://schema.org', '@type': 'WebPage',
+  url: ORIGIN + overviewsPage.path, name: overviewsPage.name, description: overviewsPage.description,
+  isPartOf: {'@id': structured['@id']},
+});
 await build({ entryPoints: ['src/components/libraryArticle.ts'], bundle: true, format: 'esm', minify: true, outfile: 'dist/library/share.js' });
 fs.copyFileSync('src/components/libraryShare.css', 'dist/library/share.css');
 await build({ entryPoints: ['src/components/librarian/librarianLauncher.ts'], bundle: true, format: 'esm', minify: true, outfile: 'dist/library/librarian-launcher.js' });
@@ -92,7 +107,7 @@ const leaked = [...fs.readdirSync('dist/library', {recursive:true})].filter(f =>
 if (leaked || books.some(b => b.sourceUrl && !isPublicSourceUrl(b.sourceUrl))) throw new Error('Access-bearing source URL reached generated Library pages');
 
 const libraryLastmod = [TEMPLATE_DATE, ...sitemapEntries.map(entry => entry.lastmod)].sort().at(-1);
-const urls = [{path:'/', lastmod: libraryLastmod}, {path:indexPage.path, lastmod: libraryLastmod}, {path:timelinePage.path}, {path:'/about/'}, {path:'/privacy/'}, ...sitemapEntries];
+const urls = [{path:'/', lastmod: libraryLastmod}, {path:indexPage.path, lastmod: libraryLastmod}, {path:timelinePage.path}, {path:overviewsPage.path, lastmod: libraryLastmod}, {path:'/about/'}, {path:'/privacy/'}, ...sitemapEntries];
 fs.writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${ORIGIN}${escape(u.path)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 if (fs.existsSync('dist/llms.txt')) {
   const llms = fs.readFileSync('dist/llms.txt', 'utf8');

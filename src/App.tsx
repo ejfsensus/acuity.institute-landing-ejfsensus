@@ -11,6 +11,7 @@ const SkillsDocs = lazy(() => import('./pages/SkillsDocs'));
 const SkillsPage = lazy(() => import('./pages/SkillsPage'));
 const LibraryMcpPage = lazy(() => import('./pages/LibraryMcpPage'));
 const LibraryTimelinePage = lazy(() => import('./pages/LibraryTimelinePage'));
+const LibraryOverviewsGalleryPage = lazy(() => import('./pages/LibraryOverviewsGalleryPage'));
 const LibrarianWidget = lazy(() => import('./components/librarian/LibrarianWidget'));
 import { LibrarianProvider } from './components/librarian/LibrarianContext';
 const Navigation = lazy(() => import('./components/Navigation'));
@@ -99,6 +100,14 @@ export default function App() {
           <LibrarianProvider>
             <Suspense fallback={<main id="main" className="min-h-screen bg-[#09090f] p-12 text-starlight">Opening the Library Timeline…</main>}>
               <LibraryTimelinePage />
+            </Suspense>
+            <Suspense fallback={null}><LibrarianWidget /></Suspense>
+          </LibrarianProvider>
+        } />
+        <Route path="/library/overviews" element={
+          <LibrarianProvider>
+            <Suspense fallback={<main id="main" className="min-h-screen bg-[#09090f] p-12 text-starlight">Opening the Visual Overviews Gallery…</main>}>
+              <LibraryOverviewsGalleryPage />
             </Suspense>
             <Suspense fallback={null}><LibrarianWidget /></Suspense>
           </LibrarianProvider>

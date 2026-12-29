@@ -1,0 +1,82 @@
+name: Library Overview Gallery Sync
+
+on:
+  pull_request:
+    paths:
+      - 'content/library-overviews.json'
+      - 'content/library-r2-registry.json'
+      - 'scripts/generate-overview-gallery.py'
+  push:
+    branches: ['main']
+    paths:
+      - 'content/library-overviews.json'
+      - 'content/library-r2-registry.json'
+      - 'scripts/generate-overview-gallery.py'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Optional limit on decks to capture (0 = all pending)'
+        required: false
+        default: '0'
+      include_presentations:
+        description: 'Also capture standalone widescreen Research Presentations'
+        type: boolean
+        default: true
+      dry_run:
+        description: 'Dry run (plan only, no downloads or uploads)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  gallery-dry-run:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+      - name: Plan pending overview gallery captures
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.include_presentations || 'true' }}" = "true" ]; then EXTRA="--include-presentations"; fi
+          python3 scripts/generate-overview-gallery.py $EXTRA --dry-run
+
+  gallery-sync:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pypdfium2 and Pillow
+        run: python3 -m pip install --quiet pypdfium2 pillow
+      - name: Capture and upload pending overview slide previews
+        env:
+          LIBRARY_INGEST_URL: ${{ vars.LIBRARY_INGEST_URL || 'https://library-ingest.acuity.institute' }}
+          LIBRARY_INGEST_TOKEN: ${{ secrets.LIBRARY_INGEST_TOKEN }}
+        run: |
+          LIMIT="${{ inputs.limit || '0' }}"
+          EXTRA=""
+          if [ "${{ inputs.include_presentations || 'true' }}" = "true" ]; then EXTRA="--include-presentations"; fi
+          if [ -z "$LIBRARY_INGEST_TOKEN" ]; then
+            echo "Skipping R2 upload: LIBRARY_INGEST_TOKEN secret not configured."
+            python3 scripts/generate-overview-gallery.py $EXTRA --dry-run
+            exit 0
+          fi
+          python3 scripts/generate-overview-gallery.py $EXTRA --concurrency 4 --limit "$LIMIT" --upload
+      - name: Commit updated gallery manifest and atlas sheets
+        run: |
+          if [ -n "$(git status --porcelain content/library-overview-gallery.json src/data/libraryOverviewGallery.json public/library/overview-art)" ]; then
+            git config user.name "acuity-library-bot"
+            git config user.email "bot@acuity.institute"
+            git add content/library-overview-gallery.json src/data/libraryOverviewGallery.json public/library/overview-art
+            git commit -m "chore(library): update visual overview gallery previews"
+            git push
+          fi

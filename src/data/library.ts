@@ -30,10 +30,18 @@ export {
   type LibraryAudioChapter,
   type LibraryAudioMediaType,
 };
+export type LibraryOverviewGallery = {
+  heroUrl?: string;
+  stripUrl?: string;
+  samplePages?: number[];
+  palette?: string[];
+  aspect?: number;
+};
 export type LibraryOverview = {
   id:string; title:string; sourceBookIds:string[]; language:string; pages:number;
   imageOnly:boolean; pdf?:string; pptx?:string; pdfBytes?:number;
   assets?:{format:string;url?:string;bytes?:number;sha256:string}[];
+  gallery?: LibraryOverviewGallery;
 };
 export type LibraryBook = {
   id: string; title: string; subtitle: string; author: string; translator: string | null;

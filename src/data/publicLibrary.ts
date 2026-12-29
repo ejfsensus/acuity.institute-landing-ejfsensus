@@ -51,7 +51,19 @@ export function validatePublicLibrary(catalogue:unknown):{books:LibraryBook[];ca
     const audio=validateAudioMetadata(b.audio);
     const book={...metadata,...formats,assets,direction:b.direction==='rtl'?'rtl' as const:'ltr' as const,capabilities:{pdf:!!formats.pdf,ebook:canReadEbook({...metadata,...formats}),present:!!formats.pdf},...(audio?{audio}:{})};
     // Overview URLs are validated under the same immutable asset contract.
-    for(const overview of book.overviews||[])for(const a of overview.assets||[]){const ext=a.format;if(!['pdf','pptx'].includes(ext)||!/^([a-f0-9]{64})$/.test(a.sha256)||a.url!==`${origin}/library/assets/${a.sha256}.${ext}`||overview[ext as 'pdf'|'pptx']!==a.url)throw new Error('Invalid public overview');}
+    for(const overview of book.overviews||[]){
+      for(const a of overview.assets||[]){const ext=a.format;if(!['pdf','pptx'].includes(ext)||!/^([a-f0-9]{64})$/.test(a.sha256)||a.url!==`${origin}/library/assets/${a.sha256}.${ext}`||overview[ext as 'pdf'|'pptx']!==a.url)throw new Error('Invalid public overview');}
+      if(overview.gallery!==undefined){
+        const g=overview.gallery;
+        if(!g||typeof g!=='object')throw new Error('Invalid public overview gallery');
+        for(const field of ['heroUrl','stripUrl'] as const){
+          if(g[field]!==undefined && (typeof g[field]!=='string' || !new RegExp(`^${origin.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}/library/gallery/${field==='heroUrl'?'hero':'strip'}/[a-f0-9]{64}\\.webp$`).test(g[field]!)))throw new Error('Invalid public overview gallery URL');
+        }
+        if(g.samplePages!==undefined && (!Array.isArray(g.samplePages) || !g.samplePages.every(n=>Number.isSafeInteger(n)&&n>=1)))throw new Error('Invalid public overview gallery pages');
+        if(g.palette!==undefined && (!Array.isArray(g.palette) || !g.palette.every(c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c))))throw new Error('Invalid public overview gallery palette');
+        if(g.aspect!==undefined && (typeof g.aspect!=='number'||!Number.isFinite(g.aspect)||g.aspect<=0))throw new Error('Invalid public overview gallery aspect');
+      }
+    }
     for(let depth=1;depth<=b.categoryPath.length;depth++){
       const key=b.categoryKey.split('/').slice(0,depth).join('/');const c=categories.get(key)||{key,label:b.categoryPath[depth-1],path:b.categoryPath.slice(0,depth),depth:depth-1,count:0};c.count++;categories.set(key,c);
     }

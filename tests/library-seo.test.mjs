@@ -98,6 +98,30 @@ test('Timeline is discoverable and its direct URL retains view filters', async (
   assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
 });
 
+test('Visual Overviews Gallery route has canonical SEO, Library link, sitemap entry, and keeps legacy asset redirects intact', async () => {
+  const query = '?mode=exhibition&overview=overview-tao-te-ching-legge';
+  const redirect = await fetch(`${origin}/library/overviews${query}`, {redirect: 'manual'});
+  assert.equal(redirect.status, 308);
+  assert.equal(redirect.headers.get('location'), `/library/overviews/${query}`);
+  const response = await fetch(`${origin}/library/overviews/${query}`);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const canonical = 'https://acuity.institute/library/overviews/';
+  assert.match(html, /<h1>Visual Overviews Gallery<\/h1>/);
+  assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`));
+  assert.ok(html.includes(`<meta property="og:url" content="${canonical}" />`));
+  assert.ok(html.includes('/tools/icons/library/favicon.ico'));
+  assert.ok(graphOf(html).some(node => node['@type'] === 'WebPage' && node.url === canonical));
+  const catalogue = await (await fetch(`${origin}/library/`)).text();
+  assert.ok(catalogue.includes('href="/library/overviews/"'));
+  const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
+  assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+  // Legacy hashed overview PDF redirect must remain untouched.
+  const legacy = await fetch(`${origin}/library/overviews/tao-te-ching-legge/5c1f30ab19bc.pdf`, {redirect: 'manual'});
+  assert.equal(legacy.status, 308);
+  assert.match(legacy.headers.get('location'), /^https:\/\/assets\.acuity\.institute\/library\/assets\/5c1f30ab19bc/);
+});
+
 test('Every edition card and CSV row carry the compiled MCP policy', () => {
   const [columns, ...rows] = parseCsv(fs.readFileSync('content/library-manifest.csv', 'utf8'));
   const byId = new Map(rows.map(row => [row[columns.indexOf('id')], row]));

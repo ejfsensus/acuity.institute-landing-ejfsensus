@@ -1,7 +1,7 @@
 import { stopSynopsis } from './synopsisPlayer';
 import SynopsisButton from './SynopsisButton';
 import { lazy, memo, startTransition, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Bookmark, BookOpen, CalendarRange, Compass, ExternalLink, Headphones, HelpCircle, Hexagon, LayoutGrid, List, MessageSquare, PlayCircle, Route, Search, Smartphone, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Bookmark, BookOpen, CalendarRange, Compass, ExternalLink, Headphones, HelpCircle, Hexagon, LayoutGrid, List, MessageSquare, PlayCircle, Presentation, Route, Search, Smartphone, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   audioActionLabel,
@@ -480,7 +480,7 @@ export default function LibraryPage() {
         <div className="library-eyebrow">THE ARCHIVE <span /> OPEN READING COLLECTION</div>
         <h1>A library for<br /><em>the enquiring mind.</em></h1>
         <p>Ancient wisdom. Enduring questions. Explore texts across philosophy and esoteric traditions, with room to form your own understanding.</p>
-        <div className="library-intro-meta"><span><BookOpen size={15} /> {books.length} texts & presentations</span><span>Free to read & download</span><span>No account needed</span><Link className="library-help-link" to="/library/timeline/"><CalendarRange size={16} aria-hidden="true" /> Browse the timeline</Link><Link className="library-help-link" to="/library/timeline/?layout=atlas&amp;view=content"><Compass size={16} aria-hidden="true" /> Atlas of Ages</Link><Link className="library-help-link" to="/library/timeline/?layout=journey&amp;view=content"><Route size={16} aria-hidden="true" /> Journey through time</Link><Link className="library-help-link" to="/library/mcp/"><MessageSquare size={16} aria-hidden="true" /> Connect your AI chat</Link><a ref={helpLink} className="library-help-link" href={libraryWalkthroughAnchor} aria-haspopup="dialog" onClick={event => {
+        <div className="library-intro-meta"><span><BookOpen size={15} /> {books.length} texts & presentations</span><span>Free to read & download</span><span>No account needed</span><Link className="library-help-link" to="/library/timeline/"><CalendarRange size={16} aria-hidden="true" /> Browse the timeline</Link><Link className="library-help-link" to="/library/timeline/?layout=atlas&amp;view=content"><Compass size={16} aria-hidden="true" /> Atlas of Ages</Link><Link className="library-help-link" to="/library/timeline/?layout=journey&amp;view=content"><Route size={16} aria-hidden="true" /> Journey through time</Link><Link className="library-help-link" to="/library/overviews/"><Presentation size={16} aria-hidden="true" /> Visual overviews gallery</Link><Link className="library-help-link" to="/library/mcp/"><MessageSquare size={16} aria-hidden="true" /> Connect your AI chat</Link><a ref={helpLink} className="library-help-link" href={libraryWalkthroughAnchor} aria-haspopup="dialog" onClick={event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           setWalkthroughOpen(true);

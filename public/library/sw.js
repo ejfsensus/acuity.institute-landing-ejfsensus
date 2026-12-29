@@ -43,6 +43,7 @@ function isStaticAsset(pathname) {
   return (
     pathname.startsWith('/assets/') ||
     pathname.startsWith('/library/pwa/') ||
+    pathname.startsWith('/library/overview-art/') ||
     pathname.startsWith('/tools/icons/library/') ||
     pathname.startsWith('/pdfjs/')
   );
@@ -63,8 +64,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // R2 public catalogues: stale-while-revalidate.
-  if (url.origin === R2_ORIGIN && url.pathname.startsWith('/library/catalogues/')) {
+  // R2 public catalogues and gallery manifests: stale-while-revalidate.
+  if (
+    url.origin === R2_ORIGIN &&
+    (url.pathname.startsWith('/library/catalogues/') ||
+      (url.pathname.startsWith('/library/gallery/') && url.pathname.endsWith('.json')))
+  ) {
     event.respondWith((async () => {
       const cache = await caches.open(ASSETS_CACHE);
       const cached = await cache.match(request);
@@ -78,6 +83,19 @@ self.addEventListener('fetch', (event) => {
       }
       const res = await network;
       return res || new Response('', { status: 503, statusText: 'Offline' });
+    })());
+    return;
+  }
+
+  // R2 gallery preview images (WebP): cache-first in ASSETS_CACHE.
+  if (url.origin === R2_ORIGIN && url.pathname.startsWith('/library/gallery/') && url.pathname.endsWith('.webp')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(ASSETS_CACHE);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      const res = await fetch(request);
+      if (res.ok) void cache.put(request, res.clone());
+      return res;
     })());
     return;
   }

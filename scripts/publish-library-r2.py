@@ -36,6 +36,26 @@ for book in public_body['books']:
  match=re.fullmatch(r'https://assets\.acuity\.institute/(library/tts/[0-9a-f]{64}\.mp3)',book['ttsUrl'])
  if not match:raise SystemExit('Invalid synopsis URL')
  policy['publicKeys'].append(match.group(1))
+gallery_manifest_path=root/'content/library-overview-gallery.json'
+if gallery_manifest_path.exists():
+ gallery_manifest=json.loads(gallery_manifest_path.read_text())
+ gallery_keys=set()
+ for sheet in gallery_manifest.get('sheets',[]):
+  if 'r2Url' in sheet:
+   match=re.fullmatch(r'https://assets\.acuity\.institute/(library/gallery/atlas/[0-9a-f]{64}\.webp)',sheet['r2Url'])
+   if not match:raise SystemExit('Invalid gallery atlas URL')
+   gallery_keys.add(match.group(1))
+ for entry in gallery_manifest.get('items',{}).values():
+  for field in ('heroUrl','stripUrl'):
+   url=entry.get(field,'')
+   if not url.startswith('https://'):continue
+   match=re.fullmatch(r'https://assets\.acuity\.institute/(library/gallery/(?:hero|strip)/[0-9a-f]{64}\.webp)',url)
+   if not match:raise SystemExit(f'Invalid gallery {field}')
+   gallery_keys.add(match.group(1))
+ if gallery_keys:
+  gallery_keys.add('library/gallery/manifest-latest.json')
+  policy['publicKeys'].extend(sorted(gallery_keys))
+policy['publicKeys']=list(dict.fromkeys(policy['publicKeys']))
 policy_data=(json.dumps(policy,separators=(',',':'))+'\n').encode()
 pointer={'version':1,'release':args.release,'catalogueUrl':inventory['baseUrl']+'/'+key,'sha256':digest,'bytes':len(data),'assetCount':len(known),'recordCount':len(books)}
 pointer_data=(json.dumps(pointer,indent=2)+'\n').encode()

@@ -12,6 +12,17 @@ function clean(value) {
   if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,clean(v)]));
   return value;
 }
+const GALLERY_URL_RE=/^https:\/\/assets\.acuity\.institute\/library\/gallery\/(hero|strip)\/[a-f0-9]{64}\.webp$/;
+function publicGallery(gallery) {
+  if(!gallery||typeof gallery!=='object')return undefined;
+  const out={};
+  if(typeof gallery.heroUrl==='string'&&GALLERY_URL_RE.test(gallery.heroUrl))out.heroUrl=gallery.heroUrl;
+  if(typeof gallery.stripUrl==='string'&&GALLERY_URL_RE.test(gallery.stripUrl))out.stripUrl=gallery.stripUrl;
+  if(Array.isArray(gallery.samplePages)&&gallery.samplePages.every(n=>Number.isSafeInteger(n)&&n>=1))out.samplePages=gallery.samplePages;
+  if(Array.isArray(gallery.palette)&&gallery.palette.length>=1&&gallery.palette.every(c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c)))out.palette=gallery.palette;
+  if(typeof gallery.aspect==='number'&&Number.isFinite(gallery.aspect)&&gallery.aspect>0)out.aspect=gallery.aspect;
+  return Object.keys(out).length?out:undefined;
+}
 export function publicLibraryCatalogue(full) {
   if(full?.version!==1||!Array.isArray(full.assets)||!Array.isArray(full.books))throw new Error('Invalid catalogue');
   const all=new Map();
@@ -29,7 +40,8 @@ export function publicLibraryCatalogue(full) {
     out.capabilities={pdf:!!out.pdf,ebook:!!(out.epub && (out.pdf || out.markdown || out.primaryFormat === 'epub')),present:!!out.pdf};
     out.overviews=(b.overviews||[]).flatMap(o=>{
       const oa=(o.assets||[]).filter(a=>visible.has(a.sha256)).map(view);if(!oa.some(a=>a.format==='pdf'))return [];
-      const v=clean({id:o.id,title:o.title,sourceBookIds:o.sourceBookIds,language:o.language,pages:o.pages,imageOnly:o.imageOnly,pdfBytes:o.pdfBytes,rightsMetadata:o.rightsMetadata});v.assets=oa;
+      const gallery=publicGallery(o.gallery);
+      const v=clean({id:o.id,title:o.title,sourceBookIds:o.sourceBookIds,language:o.language,pages:o.pages,imageOnly:o.imageOnly,pdfBytes:o.pdfBytes,rightsMetadata:o.rightsMetadata,...(gallery?{gallery}:{})});v.assets=oa;
       for(const a of oa)v[a.format]=a.url;return [v];
     });return [out];
   });

@@ -9,16 +9,17 @@ import { useReaderDialog } from './useReaderDialog';
 GlobalWorkerOptions.workerSrc = workerUrl;
 
 type PdfDocument = Pick<LibraryBook, 'title' | 'pdf' | 'author' | 'epub' | 'text' | 'sourceUrl'>;
-export default function PdfReader({ book, onClose, onBackToLibrary, initialPresentation = false, documentLabel = 'Original PDF edition', onReadSource }: {
+export default function PdfReader({ book, onClose, onBackToLibrary, initialPresentation = false, initialPage = 1, pptxUrl, documentLabel = 'Original PDF edition', onReadSource }: {
   book: PdfDocument; onClose: () => void; onBackToLibrary: () => void;
-  initialPresentation?: boolean; documentLabel?:string; onReadSource?:()=>void;
+  initialPresentation?: boolean; initialPage?: number; pptxUrl?: string; documentLabel?:string; onReadSource?:()=>void;
 }) {
   const {dialog,fullscreen,fullscreenError,toggleFullscreen,cancel} = useReaderDialog(onClose);
   const surface = useRef<HTMLDivElement>(null);
   const scrollViewport = useRef<HTMLDivElement>(null);
   const [pdf, setPdf] = useState<PDFDocumentProxy>();
-  const [page, setPage] = useState(1);
-  const [pageInput, setPageInput] = useState('1');
+  const startPage = Math.max(1, Math.trunc(initialPage) || 1);
+  const [page, setPage] = useState(startPage);
+  const [pageInput, setPageInput] = useState(String(startPage));
   const [zoom, setZoom] = useState(1);
   const [presentation, setPresentation] = useState(initialPresentation);
   const [error, setError] = useState('');
@@ -43,7 +44,11 @@ export default function PdfReader({ book, onClose, onBackToLibrary, initialPrese
     if (!book.pdf) {setError('A PDF edition is not available for this record.');setBusy(false);return;}
     let cancelled = false;
     const task = getDocument({url:book.pdf,standardFontDataUrl:'/pdfjs/standard_fonts/',cMapUrl:'/pdfjs/cmaps/',cMapPacked:true,wasmUrl:'/pdfjs/wasm/'});
-    task.promise.then(document => {if(!cancelled)setPdf(document);}).catch(()=>{
+    task.promise.then(document => {
+      if(cancelled)return;
+      setPdf(document);
+      setPage(prev => Math.max(1, Math.min(document.numPages, prev)));
+    }).catch(()=>{
       if(!cancelled){setError('This PDF could not be loaded. You can download it or open the source below.');setBusy(false);}
     });
     return () => {cancelled=true;void task.destroy();};
@@ -102,6 +107,7 @@ export default function PdfReader({ book, onClose, onBackToLibrary, initialPrese
         <h2 id="reader-title">{book.title}</h2>
       </div>
       <div className="reader-actions">
+        {pptxUrl && <a href={pptxUrl} download aria-label="Download PPTX" title="Download PPTX" className="reader-pptx-link">PPTX</a>}
         <a href={book.pdf} download aria-label="Download PDF"><ArrowDownToLine size={20} /></a>
         <button type="button" onClick={() => void toggleFullscreen()} aria-label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}>
           {fullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
@@ -115,6 +121,6 @@ export default function PdfReader({ book, onClose, onBackToLibrary, initialPrese
     <div ref={scrollViewport} className="reader-scroll"><div ref={surface} className={`reader-surface ${textMode?'reader-canvas-hidden':''}`}/>{!presentation&&<div className={textMode?'reader-text':'sr-only'} aria-label={`Text of page ${page}`} aria-busy={busy}>{busy?'':text || (textMode?'This page has no selectable text. Use Page view to see the original.':'')}</div>}
       {presentation&&<><button className="presentation-edge edge-left" aria-label="Previous slide" disabled={!pdf||page===1} onClick={()=>go(page-1)}><ChevronLeft/></button><button className="presentation-edge edge-right" aria-label="Next slide" disabled={!pdf||page===pdf.numPages} onClick={()=>go(page+1)}><ChevronRight/></button></>}
     </div>
-    <footer className="reader-footer"><span>{book.author} · {presentation?'Use arrow keys or the screen edges':documentLabel}</span>{onReadSource&&<button className="library-secondary" onClick={onReadSource}>Read source text</button>}{book.epub&&<a href={book.epub} download>Download EPUB</a>}{book.text&&<a href={book.text}>Full plain text</a>}</footer>
+    <footer className="reader-footer"><span>{book.author} · {presentation?'Use arrow keys or the screen edges':documentLabel}</span>{pptxUrl&&<a href={pptxUrl} download>Download PPTX</a>}{onReadSource&&<button className="library-secondary" onClick={onReadSource}>Read source text</button>}{book.epub&&<a href={book.epub} download>Download EPUB</a>}{book.text&&<a href={book.text}>Full plain text</a>}</footer>
   </div></dialog>;
 }
