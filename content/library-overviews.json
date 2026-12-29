@@ -9652,6 +9652,788 @@
           "sha256": "88f6fea1163733fd6f310964f8df0c356361818d90e8bf47c5974b44a5eab3a7"
         }
       ]
+    },
+    {
+      "id": "overview-1386-madhava-the-sarva-darsana-samgraha-or-review-of-the-different-systems-of",
+      "title": "The Sarva-Darsana-Samgraha Or, Review of the Different Systems of Hindu Philosophy — visual overview",
+      "sourceBookIds": [
+        "1386-madhava-the-sarva-darsana-samgraha-or-review-of-the-different-systems-of"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 21,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 24070304,
+          "sha256": "b6e525dc4cfac679366144d7b431ef71a34154622ec0ccad2db19ea1dad05176",
+          "url": "/library/overviews/1386-madhava-the-sarva-darsana-samgraha-or-review-of-the-different-systems-of/b6e525dc4cfa.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 26063931,
+          "sha256": "47eee71420707af3a776d639d5bc541442b1e51e42a040457fd064482fc94e8d",
+          "url": "/library/overviews/1386-madhava-the-sarva-darsana-samgraha-or-review-of-the-different-systems-of/47eee7142070.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-alfred-north-whitehead-science-and-the-modern-world-1926",
+      "title": "Science and the modern world — visual overview",
+      "sourceBookIds": [
+        "alfred-north-whitehead-science-and-the-modern-world-1926"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 19,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 21427217,
+          "sha256": "b805315ae1761e0b6ab40ecead97e8cd45395150c71f7b8769122bb3f2766e1b",
+          "url": "/library/overviews/alfred-north-whitehead-science-and-the-modern-world-1926/b805315ae176.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 23135740,
+          "sha256": "f2a0a7f4e26f4de446eadcac27e296f0f69272eb478951107e3a21dcb3a9ca4f",
+          "url": "/library/overviews/alfred-north-whitehead-science-and-the-modern-world-1926/f2a0a7f4e26f.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-alfred-north-whitehead-the-concept-of-nature-the-tarner-lectures-delivered-in-trinity-co",
+      "title": "The Concept of Nature The Tarner Lectures Delivered in Trinity College, November 1919 — visual overview",
+      "sourceBookIds": [
+        "alfred-north-whitehead-the-concept-of-nature-the-tarner-lectures-delivered-in-trinity-co"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 15,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 16354466,
+          "sha256": "b94158fcee73be2b1c4fb168715e7f92e048bcff02060ad3af8106099606c24d",
+          "url": "/library/overviews/alfred-north-whitehead-the-concept-of-nature-the-tarner-lectures-delivered-in-trinity-co/b94158fcee73.pdf"
+        }
+      ]
+    },
+    {
+      "id": "overview-bertrand-russell-the-analysis-of-mind",
+      "title": "The Analysis of Mind — visual overview",
+      "sourceBookIds": [
+        "bertrand-russell-the-analysis-of-mind"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 15,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 15088004,
+          "sha256": "edddaf2f31ac585994875628bea067f7b0b5192cc36dd865790367768e4c63b6",
+          "url": "/library/overviews/bertrand-russell-the-analysis-of-mind/edddaf2f31ac.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 16266420,
+          "sha256": "c6fe3aa4037f9df98c84905fcf4c24db3bf07636e88df375f3f253b14d57f13d",
+          "url": "/library/overviews/bertrand-russell-the-analysis-of-mind/c6fe3aa4037f.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-charles-a-eastman-the-soul-of-the-indian-an-interpretation",
+      "title": "The Soul of the Indian: An Interpretation — visual overview",
+      "sourceBookIds": [
+        "charles-a-eastman-the-soul-of-the-indian-an-interpretation"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 13,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 14097220,
+          "sha256": "0dcf7932431f105e1af21f785896fa8fa013190449238d928463d103a1053162",
+          "url": "/library/overviews/charles-a-eastman-the-soul-of-the-indian-an-interpretation/0dcf7932431f.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 15249525,
+          "sha256": "be78fd342db59b66c64aa13663b105bae82ccd9e6798b5a4f7b04a6dbd24a250",
+          "url": "/library/overviews/charles-a-eastman-the-soul-of-the-indian-an-interpretation/be78fd342db5.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-confucius-the-analects-of-confucius-from-the-chinese-classics",
+      "title": "The Analects of Confucius (from the Chinese Classics) — visual overview",
+      "sourceBookIds": [
+        "confucius-the-analects-of-confucius-from-the-chinese-classics"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 11,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 13686555,
+          "sha256": "de1888741a53c11abe89969f44f9ac49dcd8fa6e169eee1daf87a44ac9832673",
+          "url": "/library/overviews/confucius-the-analects-of-confucius-from-the-chinese-classics/de1888741a53.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 14858740,
+          "sha256": "b9cb177eefd9d31eaf1ee8e00a7f29f059878122b93851b58019378bf6f3a202",
+          "url": "/library/overviews/confucius-the-analects-of-confucius-from-the-chinese-classics/b9cb177eefd9.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-dasgupta-a-history-of-indian-philosophy-volume-2-1922",
+      "title": "A History of Indian Philosophy, Volume 2 — visual overview",
+      "sourceBookIds": [
+        "dasgupta-a-history-of-indian-philosophy-volume-2-1922"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 15,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 16381235,
+          "sha256": "f90c34dc8b628f8c601cb418a79e167d464aa698b02577d8984f670f6a996cb2",
+          "url": "/library/overviews/dasgupta-a-history-of-indian-philosophy-volume-2-1922/f90c34dc8b62.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 17840807,
+          "sha256": "3f739e3a8c801a00446719a17e41a866e1edfa593f64b2f0049d1913c9269919",
+          "url": "/library/overviews/dasgupta-a-history-of-indian-philosophy-volume-2-1922/3f739e3a8c80.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-denys-spirin-the-dying-god-the-philosophy-of-the-demiurge-2026",
+      "title": "The Dying God: The Philosophy of the Demiurge — visual overview",
+      "sourceBookIds": [
+        "denys-spirin-the-dying-god-the-philosophy-of-the-demiurge-2026"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 12,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 14614134,
+          "sha256": "2591d1550e838a81046434c59e7bfe99980cc4ba5ec1fd9ca305325edf05fcb1",
+          "url": "/library/overviews/denys-spirin-the-dying-god-the-philosophy-of-the-demiurge-2026/2591d1550e83.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 15883761,
+          "sha256": "f0ba1c40f81bf9192a9c740de059dfa382aa3a3cfdac92bcbb45abf2e35bb4fb",
+          "url": "/library/overviews/denys-spirin-the-dying-god-the-philosophy-of-the-demiurge-2026/f0ba1c40f81b.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-edouard-le-roy-a-new-philosophy",
+      "title": "A New Philosophy — visual overview",
+      "sourceBookIds": [
+        "edouard-le-roy-a-new-philosophy"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 17,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 20710910,
+          "sha256": "7badb755ed9b28869cf58ae4d05b3e11552aabe3e2deb773a57350fde14265f0",
+          "url": "/library/overviews/edouard-le-roy-a-new-philosophy/7badb755ed9b.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 22561432,
+          "sha256": "27fb93761d0d8dcaec83c2dc0a309b2eee789a67619ca006a7868df75f44338d",
+          "url": "/library/overviews/edouard-le-roy-a-new-philosophy/27fb93761d0d.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-eleanour-sinclair-rohde-the-old-english-herbals",
+      "title": "The Old English Herbals — visual overview",
+      "sourceBookIds": [
+        "eleanour-sinclair-rohde-the-old-english-herbals"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 13,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 13616369,
+          "sha256": "8b469eba782389e387468eac11e2c5d108c5ed411d7e9ac07ea4b5c3eb15ddf8",
+          "url": "/library/overviews/eleanour-sinclair-rohde-the-old-english-herbals/8b469eba7823.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 14400334,
+          "sha256": "aa84c5072f6ff6a5ca5777391136c5ebe2431a7e859ab0d573ccc02b298d1fb9",
+          "url": "/library/overviews/eleanour-sinclair-rohde-the-old-english-herbals/aa84c5072f6f.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-eric-s-nelson-daoism-and-non-action-wuwei-in-europe-an-intercultural-journey-2026",
+      "title": "Daoism and Non-Action (Wuwei) in Europe: An Intercultural Journey — visual overview",
+      "sourceBookIds": [
+        "eric-s-nelson-daoism-and-non-action-wuwei-in-europe-an-intercultural-journey-2026"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 15,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 16385249,
+          "sha256": "4c3b2d82627891f51ce156008f471b591e37c8b27255a97bd66b7a44b5d38f16",
+          "url": "/library/overviews/eric-s-nelson-daoism-and-non-action-wuwei-in-europe-an-intercultural-journey-2026/4c3b2d826278.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 17760710,
+          "sha256": "4d8b54d863f9367e39faa9855aca3df0ce8a525d69d6c8f7f318a83ca77ffa40",
+          "url": "/library/overviews/eric-s-nelson-daoism-and-non-action-wuwei-in-europe-an-intercultural-journey-2026/4d8b54d863f9.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-gaudapurnanandacakravarti-the-tattva-muktavali",
+      "title": "The Tattva-Muktavali — visual overview",
+      "sourceBookIds": [
+        "gaudapurnanandacakravarti-the-tattva-muktavali"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 14,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 17369205,
+          "sha256": "1165d07c54f0f17a5d9dd6cacb42efc42027827141aadc25920b0a9845317782",
+          "url": "/library/overviews/gaudapurnanandacakravarti-the-tattva-muktavali/1165d07c54f0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "overview-guodong-zhang-mindfulness-mind-body-exercises-and-health-promotion-2025",
+      "title": "Mindfulness, Mind-body Exercises, and Health Promotion — visual overview",
+      "sourceBookIds": [
+        "guodong-zhang-mindfulness-mind-body-exercises-and-health-promotion-2025"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 21,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 22572090,
+          "sha256": "c33690c35aff25c47dff6fde5fa9c1230f68876f34e05032fbc3087d322ca39d",
+          "url": "/library/overviews/guodong-zhang-mindfulness-mind-body-exercises-and-health-promotion-2025/c33690c35aff.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 24149890,
+          "sha256": "1cd38adafc56ebe3f37f035b99cfeea177f0fe9ad4ed60b93bb5ed73ff0a7c1e",
+          "url": "/library/overviews/guodong-zhang-mindfulness-mind-body-exercises-and-health-promotion-2025/1cd38adafc56.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-harold-h-joachim-a-study-of-the-ethics-of-spinoza-ethica-ordine-geometrico-demonst-1901",
+      "title": "A study of the Ethics of Spinoza (Ethica ordine geometrico demonstrata) — visual overview",
+      "sourceBookIds": [
+        "harold-h-joachim-a-study-of-the-ethics-of-spinoza-ethica-ordine-geometrico-demonst-1901"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 16,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 19118558,
+          "sha256": "6d1fa3b1b1f3e48912ae7fdffc059bc3e6912a2e59e8008763994e47c457402f",
+          "url": "/library/overviews/harold-h-joachim-a-study-of-the-ethics-of-spinoza-ethica-ordine-geometrico-demonst-1901/6d1fa3b1b1f3.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 20807322,
+          "sha256": "62919e4dc7e5af045ec391f4bb23bff136bee8a501d54217b97852e46871ba72",
+          "url": "/library/overviews/harold-h-joachim-a-study-of-the-ethics-of-spinoza-ethica-ordine-geometrico-demonst-1901/62919e4dc7e5.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-henri-bergson-laughter-an-essay-on-the-meaning-of-the-comic",
+      "title": "Laughter: An Essay on the Meaning of the Comic — visual overview",
+      "sourceBookIds": [
+        "henri-bergson-laughter-an-essay-on-the-meaning-of-the-comic"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 11,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 11616066,
+          "sha256": "f612b6f158e16c68b91144e064757e96620109fea1db8b9049046e28989612ea",
+          "url": "/library/overviews/henri-bergson-laughter-an-essay-on-the-meaning-of-the-comic/f612b6f158e1.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 12489245,
+          "sha256": "47335d1cde37d2b96a53bd8576ebd90344776a12388c7d49c65be6a2c55a5d27",
+          "url": "/library/overviews/henri-bergson-laughter-an-essay-on-the-meaning-of-the-comic/47335d1cde37.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-j-j-m-de-groot-religion-in-china-universism-a-key-to-the-study-of-taoism-and-con-1912",
+      "title": "Religion in China; universism. a key to the study of Taoism and Confucianism — visual overview",
+      "sourceBookIds": [
+        "j-j-m-de-groot-religion-in-china-universism-a-key-to-the-study-of-taoism-and-con-1912"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 17,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 20406642,
+          "sha256": "9a7885e356ebadcda1710e40be1fa72bfc5f89362e63265f494de1a3d0bdcbc8",
+          "url": "/library/overviews/j-j-m-de-groot-religion-in-china-universism-a-key-to-the-study-of-taoism-and-con-1912/9a7885e356eb.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 22191224,
+          "sha256": "9891fabd2c9dcc2f7048f356e18403216c19b890d851464e738dfba643ceb880",
+          "url": "/library/overviews/j-j-m-de-groot-religion-in-china-universism-a-key-to-the-study-of-taoism-and-con-1912/9891fabd2c9d.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-james-j-walsh-psychotherapy-including-the-history-of-the-use-of-mental-influenc",
+      "title": "Psychotherapy Including the History of the Use of Mental Influence, Directly and Indirectly, in Healing and the Principles for the Application of Energies Derived from the Mind to  — visual overview",
+      "sourceBookIds": [
+        "james-j-walsh-psychotherapy-including-the-history-of-the-use-of-mental-influenc"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 18,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 18133393,
+          "sha256": "f15c800cd9b81c59c0863a31827ce34208b208b31b6d660860b992dc755b3737",
+          "url": "/library/overviews/james-j-walsh-psychotherapy-including-the-history-of-the-use-of-mental-influenc/f15c800cd9b8.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 19563675,
+          "sha256": "b72938b18c43b9c91ffc24023736e4e2b7302ccbacb78fcdc974a23a8304954c",
+          "url": "/library/overviews/james-j-walsh-psychotherapy-including-the-history-of-the-use-of-mental-influenc/b72938b18c43.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-jessica-pykett-mindfulness-behaviour-change-and-decision-making-an-experimental-2016",
+      "title": "Mindfulness, Behaviour Change, and Decision Making: An Experimental Trial — visual overview",
+      "sourceBookIds": [
+        "jessica-pykett-mindfulness-behaviour-change-and-decision-making-an-experimental-2016"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 14,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 17382587,
+          "sha256": "49ce30644d5b725266a42fa1bbea5fe57942923a055f3a60de2fb05e2f0d1bf1",
+          "url": "/library/overviews/jessica-pykett-mindfulness-behaviour-change-and-decision-making-an-experimental-2016/49ce30644d5b.pdf"
+        }
+      ]
+    },
+    {
+      "id": "overview-john-alexander-gunn-bergson-and-his-philosophy",
+      "title": "Bergson and His Philosophy — visual overview",
+      "sourceBookIds": [
+        "john-alexander-gunn-bergson-and-his-philosophy"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 17,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 21405274,
+          "sha256": "a16a7a53ee4da1c5bcb153ce695c086556fe76ee5e2516e61f25dedaf7a8b99c",
+          "url": "/library/overviews/john-alexander-gunn-bergson-and-his-philosophy/a16a7a53ee4d.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 23462542,
+          "sha256": "ef09d0c2597691910e737af7d9eb2fbc2be82e4933d9bc2339d30b5f61d4c946",
+          "url": "/library/overviews/john-alexander-gunn-bergson-and-his-philosophy/ef09d0c25976.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-john-davies-hindu-philosophy-the-sankhya-karika-of-iswara-krishna-an-expositi-1881",
+      "title": "Hindu philosophy, the Sankhya Karika of Iswara Krishna, an exposition of the system of Kapila, with an appendix on the Nyaya and Vaiseshika systems — visual overview",
+      "sourceBookIds": [
+        "john-davies-hindu-philosophy-the-sankhya-karika-of-iswara-krishna-an-expositi-1881"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 13,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 13535377,
+          "sha256": "90eb62a6ae7c770f294b935d7e06b953d13abfefd069b45f44292813f20b6f9a",
+          "url": "/library/overviews/john-davies-hindu-philosophy-the-sankhya-karika-of-iswara-krishna-an-expositi-1881/90eb62a6ae7c.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 14591451,
+          "sha256": "f137cfa194cd6712f7d3c7b7cf793c48c022d81e422b2e82d430e0636730183d",
+          "url": "/library/overviews/john-davies-hindu-philosophy-the-sankhya-karika-of-iswara-krishna-an-expositi-1881/f137cfa194cd.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-joy-bose-building-consciousness-buddhism-neuroscience-and-the-design-of-se-2026",
+      "title": "Building Consciousness: Buddhism, Neuroscience, and the Design of Sentient Machines — visual overview",
+      "sourceBookIds": [
+        "joy-bose-building-consciousness-buddhism-neuroscience-and-the-design-of-se-2026"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 17,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 19518674,
+          "sha256": "cfbcd3badf7aad6ea4c74522d220b0e139783ee328e5d5bb05804b1da76dc192",
+          "url": "/library/overviews/joy-bose-building-consciousness-buddhism-neuroscience-and-the-design-of-se-2026/cfbcd3badf7a.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 21191054,
+          "sha256": "536753f46df8de788672878137984c50a71e25ab189c7ea8aca83380746aaab8",
+          "url": "/library/overviews/joy-bose-building-consciousness-buddhism-neuroscience-and-the-design-of-se-2026/536753f46df8.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-kenneth-morris-the-crest-wave-of-evolution-a-course-of-lectures-in-history-given",
+      "title": "The Crest-Wave of Evolution A Course of Lectures in History, Given to the Graduates' Class in the Raja-Yoga College, Point Loma, in the College-Year 1918-19 — visual overview",
+      "sourceBookIds": [
+        "kenneth-morris-the-crest-wave-of-evolution-a-course-of-lectures-in-history-given"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 15,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 15293923,
+          "sha256": "b99d45aa74ef0e0a682bdb8931facc1c32f77c9a59e4dda028fdc954594bd955",
+          "url": "/library/overviews/kenneth-morris-the-crest-wave-of-evolution-a-course-of-lectures-in-history-given/b99d45aa74ef.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 16562769,
+          "sha256": "2ea2f41de217b4b8f0d4308c615e8970d4ea89bc2dc110b206419160416bbf06",
+          "url": "/library/overviews/kenneth-morris-the-crest-wave-of-evolution-a-course-of-lectures-in-history-given/2ea2f41de217.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-krishna-mohan-banerjea-dialogues-on-the-hindu-philosophy-comprising-the-nyaya-the-sankhy-1861",
+      "title": "Dialogues on the Hindu philosophy, comprising the Nyaya, the Sankhya, the Vedant; to which is added a discussion of the authority of the Vedas — visual overview",
+      "sourceBookIds": [
+        "krishna-mohan-banerjea-dialogues-on-the-hindu-philosophy-comprising-the-nyaya-the-sankhy-1861"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 16,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 21122526,
+          "sha256": "e7d61d2ba3425ab54b7eabb14775461502abddba723d9b3344923d9c859a4aea",
+          "url": "/library/overviews/krishna-mohan-banerjea-dialogues-on-the-hindu-philosophy-comprising-the-nyaya-the-sankhy-1861/e7d61d2ba342.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 22933969,
+          "sha256": "6e8ef52da342b31cf653ea35c06fb32bae0d57e16a3375cf5a66e808c71dc36b",
+          "url": "/library/overviews/krishna-mohan-banerjea-dialogues-on-the-hindu-philosophy-comprising-the-nyaya-the-sankhy-1861/6e8ef52da342.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-laozi-the-tao-teh-king-or-the-tao-and-its-characteristics",
+      "title": "The Tao Teh King, or the Tao and its Characteristics — visual overview",
+      "sourceBookIds": [
+        "laozi-the-tao-teh-king-or-the-tao-and-its-characteristics"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 16,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 16827605,
+          "sha256": "063ccdd6de2a87ea612d528fcc40f9c6e3e50ac5245a9b10b36d94f8b32a3243",
+          "url": "/library/overviews/laozi-the-tao-teh-king-or-the-tao-and-its-characteristics/063ccdd6de2a.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 18279815,
+          "sha256": "65726d01278bbfbab9f6af534d919955b2dd4bb90c56765734a944ec889d7500",
+          "url": "/library/overviews/laozi-the-tao-teh-king-or-the-tao-and-its-characteristics/65726d01278b.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-merck-co-merck-s-1899-manual-of-the-materia-medica",
+      "title": "Merck's 1899 Manual of the Materia Medica — visual overview",
+      "sourceBookIds": [
+        "merck-co-merck-s-1899-manual-of-the-materia-medica"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 15,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 15397406,
+          "sha256": "e343c9e5fec29f2093e447085e7ce0c823e48144477c9c24a973cbd0357448ca",
+          "url": "/library/overviews/merck-co-merck-s-1899-manual-of-the-materia-medica/e343c9e5fec2.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 16754647,
+          "sha256": "b6556e274c82ac150711eb1f242451147e01b0b56c5b599ca1d9c8045ba8ed63",
+          "url": "/library/overviews/merck-co-merck-s-1899-manual-of-the-materia-medica/b6556e274c82.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-morny-joy-after-appropriation-explorations-in-intercultural-philosophy-and-2012",
+      "title": "After Appropriation: Explorations in Intercultural Philosophy and Religion — visual overview",
+      "sourceBookIds": [
+        "morny-joy-after-appropriation-explorations-in-intercultural-philosophy-and-2012"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 14,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 17042862,
+          "sha256": "2b1847394406427a5753cca1c6763d6413b3884c0f2a704095f51748ad17120a",
+          "url": "/library/overviews/morny-joy-after-appropriation-explorations-in-intercultural-philosophy-and-2012/2b1847394406.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 18441061,
+          "sha256": "ffd057ecc6ee8f4ec69a9f6a513da97cffcb050bb7d7c2b50d713c9d5ece7e3c",
+          "url": "/library/overviews/morny-joy-after-appropriation-explorations-in-intercultural-philosophy-and-2012/ffd057ecc6ee.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-mukerji-the-doctrine-and-practice-of-yoga-including-the-practices-and-exe",
+      "title": "The Doctrine and Practice of Yoga Including the Practices and Exercises of Concentration, both Objective and Subjective, and Active and Passive Mentation, an Elucidation of Maya, G — visual overview",
+      "sourceBookIds": [
+        "mukerji-the-doctrine-and-practice-of-yoga-including-the-practices-and-exe"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 18,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 22199284,
+          "sha256": "c133f3591cbda42b4311e73a6c7d43ba8a3f5154c61123c999f5f8267c2b3fbd",
+          "url": "/library/overviews/mukerji-the-doctrine-and-practice-of-yoga-including-the-practices-and-exe/c133f3591cbd.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 24368325,
+          "sha256": "106ef57d64c5da6d9ece94ee4176b9c27b696306f02163fad175b28e5575e956",
+          "url": "/library/overviews/mukerji-the-doctrine-and-practice-of-yoga-including-the-practices-and-exe/106ef57d64c5.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-ruchi-sachan-schools-of-philosophy-2026",
+      "title": "Schools of philosophy — visual overview",
+      "sourceBookIds": [
+        "ruchi-sachan-schools-of-philosophy-2026"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 14,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 11262173,
+          "sha256": "c7ae5bc3bd31581fd18b98802708113955ead4717f99aba2e3d732a4370513e5",
+          "url": "/library/overviews/ruchi-sachan-schools-of-philosophy-2026/c7ae5bc3bd31.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 12080143,
+          "sha256": "722890ba4647efefa1800d3226473aabee74bbf0696ad9ab9baf6230d569f9b2",
+          "url": "/library/overviews/ruchi-sachan-schools-of-philosophy-2026/722890ba4647.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-surendranath-dasgupta-a-history-of-indian-philosophy-volume-1",
+      "title": "A History of Indian Philosophy, Volume 1 — visual overview",
+      "sourceBookIds": [
+        "surendranath-dasgupta-a-history-of-indian-philosophy-volume-1"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 15,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 18004356,
+          "sha256": "90db6b8a2a0ced84e6e985f675724638c1dd4cf6fd52c5aec52dd8cad832e44a",
+          "url": "/library/overviews/surendranath-dasgupta-a-history-of-indian-philosophy-volume-1/90db6b8a2a0c.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 19684787,
+          "sha256": "014d1754636e3cb9c7b108289c5c1be01576f845d856631284592e5eb89872b1",
+          "url": "/library/overviews/surendranath-dasgupta-a-history-of-indian-philosophy-volume-1/014d1754636e.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-surendranath-dasgupta-yoga-as-philosophy-and-religion",
+      "title": "Yoga as philosophy and religion — visual overview",
+      "sourceBookIds": [
+        "surendranath-dasgupta-yoga-as-philosophy-and-religion"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 17,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 17898077,
+          "sha256": "d9fe37819eeeac79a9472aa283ab1a1e271557fdf1cb8ec267bf77c7bb017a9f",
+          "url": "/library/overviews/surendranath-dasgupta-yoga-as-philosophy-and-religion/d9fe37819eee.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 19468066,
+          "sha256": "a7ea5ecdfc965645bd983a9d33670d3d77f1f76775918d4f448574599499b10d",
+          "url": "/library/overviews/surendranath-dasgupta-yoga-as-philosophy-and-religion/a7ea5ecdfc96.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-swami-abhedananda-five-lectures-on-reincarnation",
+      "title": "Five Lectures on Reincarnation — visual overview",
+      "sourceBookIds": [
+        "swami-abhedananda-five-lectures-on-reincarnation"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 18,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 17320310,
+          "sha256": "4d94d1c31ae71803acfb6784a7e21ca748439c85131bc86b57b0d1ab9878c660",
+          "url": "/library/overviews/swami-abhedananda-five-lectures-on-reincarnation/4d94d1c31ae7.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 18332022,
+          "sha256": "efb3a0ab9d8a8809b01e5ed33f99b14e33482078f531c767dcc8d161f18a68ca",
+          "url": "/library/overviews/swami-abhedananda-five-lectures-on-reincarnation/efb3a0ab9d8a.pptx"
+        }
+      ]
+    },
+    {
+      "id": "overview-w-wattles-the-science-of-being-well",
+      "title": "The Science of Being Well — visual overview",
+      "sourceBookIds": [
+        "w-wattles-the-science-of-being-well"
+      ],
+      "language": "English",
+      "resourceRole": "visual-overview",
+      "pages": 21,
+      "imageOnly": true,
+      "assets": [
+        {
+          "format": "pdf",
+          "bytes": 25940822,
+          "sha256": "49a78cbf25a89a347b5dcf12405e682aed21a46d85bb78d6684013db8897b43d",
+          "url": "/library/overviews/w-wattles-the-science-of-being-well/49a78cbf25a8.pdf"
+        },
+        {
+          "format": "pptx",
+          "bytes": 28223865,
+          "sha256": "489ecc1a7fc957f10199925c2207bcf3ef1ec7f60c08b81bcc058141abf833d1",
+          "url": "/library/overviews/w-wattles-the-science-of-being-well/489ecc1a7fc9.pptx"
+        }
+      ]
     }
   ]
 }
