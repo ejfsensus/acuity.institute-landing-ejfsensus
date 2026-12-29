@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "968c590c29735c85782f44ff3f7b9fda129157f9",
+  "sourceCommit": "d94b985ade672dc2d562dd3861c0f2a518f2edfd",
   "bucket": "acuity",
   "baseUrl": "https://assets.acuity.institute",
   "assets": [
@@ -39937,11 +39937,2816 @@
       "verifiedAt": "2026-12-27T20:38:53.787523+00:00",
       "verification": "independent GET byte count and SHA-256",
       "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "b8e18ae200706536208c5c60c2bfc5c52ff546b3e26b30a5d6a775d68c775ac7",
+      "bytes": 18289846,
+      "key": "library/assets/b8e18ae200706536208c5c60c2bfc5c52ff546b3e26b30a5d6a775d68c775ac7.pdf",
+      "url": "https://assets.acuity.institute/library/assets/b8e18ae200706536208c5c60c2bfc5c52ff546b3e26b30a5d6a775d68c775ac7.pdf",
+      "legacyUrl": "/library/overviews/vansittart-the-singing-caravan-a-sufi-tale/b8e18ae20070.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-vansittart-the-singing-caravan-a-sufi-tale"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "0a73a412ffa292e2f270c2ffcb503040e84019c4972f338168dbd187854ee5f1",
+      "bytes": 19908103,
+      "key": "library/assets/0a73a412ffa292e2f270c2ffcb503040e84019c4972f338168dbd187854ee5f1.pptx",
+      "url": "https://assets.acuity.institute/library/assets/0a73a412ffa292e2f270c2ffcb503040e84019c4972f338168dbd187854ee5f1.pptx",
+      "legacyUrl": "/library/overviews/vansittart-the-singing-caravan-a-sufi-tale/0a73a412ffa2.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-vansittart-the-singing-caravan-a-sufi-tale"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "8cf6e213575c577c42c6dd610cb81acd647f0fac526020319c65102387740d6c",
+      "bytes": 16666985,
+      "key": "library/assets/8cf6e213575c577c42c6dd610cb81acd647f0fac526020319c65102387740d6c.pdf",
+      "url": "https://assets.acuity.institute/library/assets/8cf6e213575c577c42c6dd610cb81acd647f0fac526020319c65102387740d6c.pdf",
+      "legacyUrl": "/library/overviews/omar-khayyam-the-sufistic-quatrains-of-omar-khayyam-in-definitive-form-1903/8cf6e213575c.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-omar-khayyam-the-sufistic-quatrains-of-omar-khayyam-in-definitive-form-1903"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "a0262cf6ea2a0592180630ae3d9c67cb19be5e903117473ddfc952fc17debf64",
+      "bytes": 18005412,
+      "key": "library/assets/a0262cf6ea2a0592180630ae3d9c67cb19be5e903117473ddfc952fc17debf64.pptx",
+      "url": "https://assets.acuity.institute/library/assets/a0262cf6ea2a0592180630ae3d9c67cb19be5e903117473ddfc952fc17debf64.pptx",
+      "legacyUrl": "/library/overviews/omar-khayyam-the-sufistic-quatrains-of-omar-khayyam-in-definitive-form-1903/a0262cf6ea2a.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-omar-khayyam-the-sufistic-quatrains-of-omar-khayyam-in-definitive-form-1903"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "82a77689a57f153aced759ede83d3a8aaa11790dce01448ca2ddb0ef3bacf3f4",
+      "bytes": 14396494,
+      "key": "library/assets/82a77689a57f153aced759ede83d3a8aaa11790dce01448ca2ddb0ef3bacf3f4.pdf",
+      "url": "https://assets.acuity.institute/library/assets/82a77689a57f153aced759ede83d3a8aaa11790dce01448ca2ddb0ef3bacf3f4.pdf",
+      "legacyUrl": "/library/overviews/qasim-mohammed-mikhlif-hammad-women-s-scientific-and-educational-contribution-to-islamic-sufism-2026/82a77689a57f.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-qasim-mohammed-mikhlif-hammad-women-s-scientific-and-educational-contribution-to-islamic-sufism-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "7c7acddbba09d2cd824f42a0ade23c01d8af52f122dee2987198271cbaca6b37",
+      "bytes": 15535374,
+      "key": "library/assets/7c7acddbba09d2cd824f42a0ade23c01d8af52f122dee2987198271cbaca6b37.pptx",
+      "url": "https://assets.acuity.institute/library/assets/7c7acddbba09d2cd824f42a0ade23c01d8af52f122dee2987198271cbaca6b37.pptx",
+      "legacyUrl": "/library/overviews/qasim-mohammed-mikhlif-hammad-women-s-scientific-and-educational-contribution-to-islamic-sufism-2026/7c7acddbba09.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-qasim-mohammed-mikhlif-hammad-women-s-scientific-and-educational-contribution-to-islamic-sufism-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "722fefb72d4652f6fe4bb2381fee0e9b0d47e614194207311bc740eb74494618",
+      "bytes": 17253079,
+      "key": "library/assets/722fefb72d4652f6fe4bb2381fee0e9b0d47e614194207311bc740eb74494618.pdf",
+      "url": "https://assets.acuity.institute/library/assets/722fefb72d4652f6fe4bb2381fee0e9b0d47e614194207311bc740eb74494618.pdf",
+      "legacyUrl": "/library/overviews/christopher-gutland-deepening-consciousness-what-phenomenology-yogic-and-buddhist-med-2026/722fefb72d46.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-christopher-gutland-deepening-consciousness-what-phenomenology-yogic-and-buddhist-med-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "384c2d778cc7fcde6c5dcc0bfda55d3e99fb4c984dfbfeaff2e629a46eef1cd8",
+      "bytes": 18748498,
+      "key": "library/assets/384c2d778cc7fcde6c5dcc0bfda55d3e99fb4c984dfbfeaff2e629a46eef1cd8.pptx",
+      "url": "https://assets.acuity.institute/library/assets/384c2d778cc7fcde6c5dcc0bfda55d3e99fb4c984dfbfeaff2e629a46eef1cd8.pptx",
+      "legacyUrl": "/library/overviews/christopher-gutland-deepening-consciousness-what-phenomenology-yogic-and-buddhist-med-2026/384c2d778cc7.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-christopher-gutland-deepening-consciousness-what-phenomenology-yogic-and-buddhist-med-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "b1c240dc6d85951c10d862f190cff34a5804c25e26262523782fed1c8643f2d6",
+      "bytes": 24969116,
+      "key": "library/assets/b1c240dc6d85951c10d862f190cff34a5804c25e26262523782fed1c8643f2d6.pdf",
+      "url": "https://assets.acuity.institute/library/assets/b1c240dc6d85951c10d862f190cff34a5804c25e26262523782fed1c8643f2d6.pdf",
+      "legacyUrl": "/library/overviews/masa-zvelc-gregor-zvelc-integrative-psychotherapy-a-mindfulness-and-compassion-oriented-a-2020/b1c240dc6d85.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-masa-zvelc-gregor-zvelc-integrative-psychotherapy-a-mindfulness-and-compassion-oriented-a-2020"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "843e0ceb80a7132fdb991ecfe7169cadda82dfd9941859a74f9338a5d474f66b",
+      "bytes": 26893232,
+      "key": "library/assets/843e0ceb80a7132fdb991ecfe7169cadda82dfd9941859a74f9338a5d474f66b.pptx",
+      "url": "https://assets.acuity.institute/library/assets/843e0ceb80a7132fdb991ecfe7169cadda82dfd9941859a74f9338a5d474f66b.pptx",
+      "legacyUrl": "/library/overviews/masa-zvelc-gregor-zvelc-integrative-psychotherapy-a-mindfulness-and-compassion-oriented-a-2020/843e0ceb80a7.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-masa-zvelc-gregor-zvelc-integrative-psychotherapy-a-mindfulness-and-compassion-oriented-a-2020"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "b1cc90147ab8139395f769aa21d9076af80517bdc0281e8c3729ade7503e5d54",
+      "bytes": 26831082,
+      "key": "library/assets/b1cc90147ab8139395f769aa21d9076af80517bdc0281e8c3729ade7503e5d54.pdf",
+      "url": "https://assets.acuity.institute/library/assets/b1cc90147ab8139395f769aa21d9076af80517bdc0281e8c3729ade7503e5d54.pdf",
+      "legacyUrl": "/library/overviews/william-walker-atkinson-the-hindu-yogi-science-of-breath/b1cc90147ab8.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-william-walker-atkinson-the-hindu-yogi-science-of-breath"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "a4fd3543ce173003e14592e0d7cebc287b337b6fcfbe2447fea67887e27fb1bb",
+      "bytes": 29348644,
+      "key": "library/assets/a4fd3543ce173003e14592e0d7cebc287b337b6fcfbe2447fea67887e27fb1bb.pptx",
+      "url": "https://assets.acuity.institute/library/assets/a4fd3543ce173003e14592e0d7cebc287b337b6fcfbe2447fea67887e27fb1bb.pptx",
+      "legacyUrl": "/library/overviews/william-walker-atkinson-the-hindu-yogi-science-of-breath/a4fd3543ce17.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-william-walker-atkinson-the-hindu-yogi-science-of-breath"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "0ea58439069412140bf72b44070b9e05187546132c7ef627df3755850be24651",
+      "bytes": 19151648,
+      "key": "library/assets/0ea58439069412140bf72b44070b9e05187546132c7ef627df3755850be24651.pptx",
+      "url": "https://assets.acuity.institute/library/assets/0ea58439069412140bf72b44070b9e05187546132c7ef627df3755850be24651.pptx",
+      "legacyUrl": "/library/overviews/henry-sidgwick-the-methods-of-ethics-1907/0ea584390694.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-sidgwick-the-methods-of-ethics-1907"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "ad00934c53672c6f3786bf036927f0fc9092d292f1e3b77d350fcceeee77e930",
+      "bytes": 18079539,
+      "key": "library/assets/ad00934c53672c6f3786bf036927f0fc9092d292f1e3b77d350fcceeee77e930.pdf",
+      "url": "https://assets.acuity.institute/library/assets/ad00934c53672c6f3786bf036927f0fc9092d292f1e3b77d350fcceeee77e930.pdf",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-1/ad00934c5367.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-1"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "2fbaa6410d84bc186d3fc1476436f88e91bcc8f8af1545ce6111a4ad914cb0cc",
+      "bytes": 19032123,
+      "key": "library/assets/2fbaa6410d84bc186d3fc1476436f88e91bcc8f8af1545ce6111a4ad914cb0cc.pptx",
+      "url": "https://assets.acuity.institute/library/assets/2fbaa6410d84bc186d3fc1476436f88e91bcc8f8af1545ce6111a4ad914cb0cc.pptx",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-1/2fbaa6410d84.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-1"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "d11f2f39a217f51f47e7148c037bbbee19997e6394f1d9f5640fec5202bb07e2",
+      "bytes": 27213973,
+      "key": "library/assets/d11f2f39a217f51f47e7148c037bbbee19997e6394f1d9f5640fec5202bb07e2.pdf",
+      "url": "https://assets.acuity.institute/library/assets/d11f2f39a217f51f47e7148c037bbbee19997e6394f1d9f5640fec5202bb07e2.pdf",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-2/d11f2f39a217.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-2"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "5c4ac5e86bcd115d41fa0adedaaff3e7dcccf2e1a132bef96bef950894d88e21",
+      "bytes": 29619159,
+      "key": "library/assets/5c4ac5e86bcd115d41fa0adedaaff3e7dcccf2e1a132bef96bef950894d88e21.pptx",
+      "url": "https://assets.acuity.institute/library/assets/5c4ac5e86bcd115d41fa0adedaaff3e7dcccf2e1a132bef96bef950894d88e21.pptx",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-2/5c4ac5e86bcd.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-2"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "d987b3fc9edfcce047c2224c4eff6739a17c3020b6ffef2e02ee39ff42604ffa",
+      "bytes": 22956992,
+      "key": "library/assets/d987b3fc9edfcce047c2224c4eff6739a17c3020b6ffef2e02ee39ff42604ffa.pdf",
+      "url": "https://assets.acuity.institute/library/assets/d987b3fc9edfcce047c2224c4eff6739a17c3020b6ffef2e02ee39ff42604ffa.pdf",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-3/d987b3fc9edf.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-3"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "1d4b3a075122fbcfece9e0b83bedeef5d6e07854ae7bc68411de735326b25627",
+      "bytes": 24896700,
+      "key": "library/assets/1d4b3a075122fbcfece9e0b83bedeef5d6e07854ae7bc68411de735326b25627.pptx",
+      "url": "https://assets.acuity.institute/library/assets/1d4b3a075122fbcfece9e0b83bedeef5d6e07854ae7bc68411de735326b25627.pptx",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-3/1d4b3a075122.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-3"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "c2edc27d17b1757330901ea477ced980d5047db11c79dd2c80d8ea6f2f92844d",
+      "bytes": 22795421,
+      "key": "library/assets/c2edc27d17b1757330901ea477ced980d5047db11c79dd2c80d8ea6f2f92844d.pdf",
+      "url": "https://assets.acuity.institute/library/assets/c2edc27d17b1757330901ea477ced980d5047db11c79dd2c80d8ea6f2f92844d.pdf",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-4/c2edc27d17b1.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-4"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "d1e8d68d2b9995b698f4a282f78b48bc79c275a65dc432a6d13a31958b7eee25",
+      "bytes": 24698445,
+      "key": "library/assets/d1e8d68d2b9995b698f4a282f78b48bc79c275a65dc432a6d13a31958b7eee25.pptx",
+      "url": "https://assets.acuity.institute/library/assets/d1e8d68d2b9995b698f4a282f78b48bc79c275a65dc432a6d13a31958b7eee25.pptx",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-4/d1e8d68d2b99.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-4"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "ab41bc33d6ef3cc9f511aac96621ec46b68539cb5096ffd94ea9d8bae6768a0a",
+      "bytes": 18396139,
+      "key": "library/assets/ab41bc33d6ef3cc9f511aac96621ec46b68539cb5096ffd94ea9d8bae6768a0a.pdf",
+      "url": "https://assets.acuity.institute/library/assets/ab41bc33d6ef3cc9f511aac96621ec46b68539cb5096ffd94ea9d8bae6768a0a.pdf",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-5/ab41bc33d6ef.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-5"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "70e01be4849d6635d7918e3eacbb742177960d7300098311ad726ea35259f98d",
+      "bytes": 19877342,
+      "key": "library/assets/70e01be4849d6635d7918e3eacbb742177960d7300098311ad726ea35259f98d.pptx",
+      "url": "https://assets.acuity.institute/library/assets/70e01be4849d6635d7918e3eacbb742177960d7300098311ad726ea35259f98d.pptx",
+      "legacyUrl": "/library/overviews/henry-smith-williams-a-history-of-science-volume-5/70e01be4849d.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-henry-smith-williams-a-history-of-science-volume-5"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "473714c28f70bcb7f720c388755c206d49e7f9b19a4744522d4ef6d6e14858b1",
+      "bytes": 17232131,
+      "key": "library/assets/473714c28f70bcb7f720c388755c206d49e7f9b19a4744522d4ef6d6e14858b1.pptx",
+      "url": "https://assets.acuity.institute/library/assets/473714c28f70bcb7f720c388755c206d49e7f9b19a4744522d4ef6d6e14858b1.pptx",
+      "legacyUrl": "/library/overviews/libby-an-introduction-to-the-history-of-science/473714c28f70.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-libby-an-introduction-to-the-history-of-science"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "09f2e0e390db315cad27d386e0ef37aa7c391684cb099100e632645088e559fd",
+      "bytes": 20638516,
+      "key": "library/assets/09f2e0e390db315cad27d386e0ef37aa7c391684cb099100e632645088e559fd.pdf",
+      "url": "https://assets.acuity.institute/library/assets/09f2e0e390db315cad27d386e0ef37aa7c391684cb099100e632645088e559fd.pdf",
+      "legacyUrl": "/library/overviews/garrett-putman-serviss-how-to-use-the-popular-science-library-history-of-science-general/09f2e0e390db.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-garrett-putman-serviss-how-to-use-the-popular-science-library-history-of-science-general"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "6432c96ab67fa7627d029069b5d4706baa35906afd0c5cafc3693e268f627ff4",
+      "bytes": 22445835,
+      "key": "library/assets/6432c96ab67fa7627d029069b5d4706baa35906afd0c5cafc3693e268f627ff4.pptx",
+      "url": "https://assets.acuity.institute/library/assets/6432c96ab67fa7627d029069b5d4706baa35906afd0c5cafc3693e268f627ff4.pptx",
+      "legacyUrl": "/library/overviews/garrett-putman-serviss-how-to-use-the-popular-science-library-history-of-science-general/6432c96ab67f.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-garrett-putman-serviss-how-to-use-the-popular-science-library-history-of-science-general"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "9a606e3fba2692b4dac10e759ce3e30fe96179e1deed2c8b3a5579ac6479d5b2",
+      "bytes": 19446418,
+      "key": "library/assets/9a606e3fba2692b4dac10e759ce3e30fe96179e1deed2c8b3a5579ac6479d5b2.pdf",
+      "url": "https://assets.acuity.institute/library/assets/9a606e3fba2692b4dac10e759ce3e30fe96179e1deed2c8b3a5579ac6479d5b2.pdf",
+      "legacyUrl": "/library/overviews/joseph-trapp-lectures-on-poetry-read-in-the-schools-of-natural-philosophy-at-o/9a606e3fba26.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-joseph-trapp-lectures-on-poetry-read-in-the-schools-of-natural-philosophy-at-o"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "31ef6861ca626e8ce6ffdc2f8f24928b0f7fdaeccc9d20ed1e357d8e322b0405",
+      "bytes": 21208386,
+      "key": "library/assets/31ef6861ca626e8ce6ffdc2f8f24928b0f7fdaeccc9d20ed1e357d8e322b0405.pptx",
+      "url": "https://assets.acuity.institute/library/assets/31ef6861ca626e8ce6ffdc2f8f24928b0f7fdaeccc9d20ed1e357d8e322b0405.pptx",
+      "legacyUrl": "/library/overviews/joseph-trapp-lectures-on-poetry-read-in-the-schools-of-natural-philosophy-at-o/31ef6861ca62.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-joseph-trapp-lectures-on-poetry-read-in-the-schools-of-natural-philosophy-at-o"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "b8c93283362bf1425905c5fcfe93a66412be24eeddb8fb956fae5920d7a16d22",
+      "bytes": 18973497,
+      "key": "library/assets/b8c93283362bf1425905c5fcfe93a66412be24eeddb8fb956fae5920d7a16d22.pptx",
+      "url": "https://assets.acuity.institute/library/assets/b8c93283362bf1425905c5fcfe93a66412be24eeddb8fb956fae5920d7a16d22.pptx",
+      "legacyUrl": "/library/overviews/wilhelm-ostwald-natural-philosophy/b8c93283362b.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-wilhelm-ostwald-natural-philosophy"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "193bf842124d727942fdf8cb958ed3f3fb057dbe337e2495f690a0ecf33f48af",
+      "bytes": 21169465,
+      "key": "library/assets/193bf842124d727942fdf8cb958ed3f3fb057dbe337e2495f690a0ecf33f48af.pdf",
+      "url": "https://assets.acuity.institute/library/assets/193bf842124d727942fdf8cb958ed3f3fb057dbe337e2495f690a0ecf33f48af.pdf",
+      "legacyUrl": "/library/overviews/thomas-thomson-the-history-of-chemistry-volume-1-of-2/193bf842124d.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-thomas-thomson-the-history-of-chemistry-volume-1-of-2"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "b1be5fce10c20d6cfac447a4799fd157cc7e28cf7725fc1e146800b85280a17f",
+      "bytes": 22982614,
+      "key": "library/assets/b1be5fce10c20d6cfac447a4799fd157cc7e28cf7725fc1e146800b85280a17f.pptx",
+      "url": "https://assets.acuity.institute/library/assets/b1be5fce10c20d6cfac447a4799fd157cc7e28cf7725fc1e146800b85280a17f.pptx",
+      "legacyUrl": "/library/overviews/thomas-thomson-the-history-of-chemistry-volume-1-of-2/b1be5fce10c2.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-thomas-thomson-the-history-of-chemistry-volume-1-of-2"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "909a2b3d160bed28b9284ac45c01ac729a1ec7da0c795bb5f3a869a7fc390b9b",
+      "bytes": 19498487,
+      "key": "library/assets/909a2b3d160bed28b9284ac45c01ac729a1ec7da0c795bb5f3a869a7fc390b9b.pdf",
+      "url": "https://assets.acuity.institute/library/assets/909a2b3d160bed28b9284ac45c01ac729a1ec7da0c795bb5f3a869a7fc390b9b.pdf",
+      "legacyUrl": "/library/overviews/thomas-thomson-the-history-of-chemistry-volume-2-of-2/909a2b3d160b.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-thomas-thomson-the-history-of-chemistry-volume-2-of-2"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "69af586da70375ea514b1a24a6cfe8e64d30b3ba19b80130b41671e9796ead8c",
+      "bytes": 21254177,
+      "key": "library/assets/69af586da70375ea514b1a24a6cfe8e64d30b3ba19b80130b41671e9796ead8c.pptx",
+      "url": "https://assets.acuity.institute/library/assets/69af586da70375ea514b1a24a6cfe8e64d30b3ba19b80130b41671e9796ead8c.pptx",
+      "legacyUrl": "/library/overviews/thomas-thomson-the-history-of-chemistry-volume-2-of-2/69af586da703.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-thomas-thomson-the-history-of-chemistry-volume-2-of-2"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "b8841024ba288522ea01df0d2ca20a3fd5b0c3bea4c79e3557df337b28f9f8e3",
+      "bytes": 17276439,
+      "key": "library/assets/b8841024ba288522ea01df0d2ca20a3fd5b0c3bea4c79e3557df337b28f9f8e3.pptx",
+      "url": "https://assets.acuity.institute/library/assets/b8841024ba288522ea01df0d2ca20a3fd5b0c3bea4c79e3557df337b28f9f8e3.pptx",
+      "legacyUrl": "/library/overviews/king-the-natural-philosophy-of-william-gilbert-and-his-predecessors/b8841024ba28.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-king-the-natural-philosophy-of-william-gilbert-and-his-predecessors"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "44fdc59ff88d1b9d28c12a4fc16a525a4fbe13f68e4ac4794ce8e865a412c146",
+      "bytes": 21477946,
+      "key": "library/assets/44fdc59ff88d1b9d28c12a4fc16a525a4fbe13f68e4ac4794ce8e865a412c146.pdf",
+      "url": "https://assets.acuity.institute/library/assets/44fdc59ff88d1b9d28c12a4fc16a525a4fbe13f68e4ac4794ce8e865a412c146.pdf",
+      "legacyUrl": "/library/overviews/agnes-m-clerke-a-popular-history-of-astronomy-during-the-nineteenth-century-four/44fdc59ff88d.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-agnes-m-clerke-a-popular-history-of-astronomy-during-the-nineteenth-century-four"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "25be384f51a1bd13a94c79cc1f5d993f67415535fc219395f748b35e5e0dc521",
+      "bytes": 23262400,
+      "key": "library/assets/25be384f51a1bd13a94c79cc1f5d993f67415535fc219395f748b35e5e0dc521.pptx",
+      "url": "https://assets.acuity.institute/library/assets/25be384f51a1bd13a94c79cc1f5d993f67415535fc219395f748b35e5e0dc521.pptx",
+      "legacyUrl": "/library/overviews/agnes-m-clerke-a-popular-history-of-astronomy-during-the-nineteenth-century-four/25be384f51a1.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-agnes-m-clerke-a-popular-history-of-astronomy-during-the-nineteenth-century-four"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "b629bfb0bde54f69391327dc80fe8642ceebe8cc2c5293b1cd433298bd36e04a",
+      "bytes": 19247512,
+      "key": "library/assets/b629bfb0bde54f69391327dc80fe8642ceebe8cc2c5293b1cd433298bd36e04a.pdf",
+      "url": "https://assets.acuity.institute/library/assets/b629bfb0bde54f69391327dc80fe8642ceebe8cc2c5293b1cd433298bd36e04a.pdf",
+      "legacyUrl": "/library/overviews/heath-aristarchus-of-samos-the-ancient-copernicus-1913/b629bfb0bde5.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-heath-aristarchus-of-samos-the-ancient-copernicus-1913"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "634d759f7ac24105c6bb2b4d0a632bd731868ab19fea6beb61bf51d582fe2576",
+      "bytes": 20962483,
+      "key": "library/assets/634d759f7ac24105c6bb2b4d0a632bd731868ab19fea6beb61bf51d582fe2576.pptx",
+      "url": "https://assets.acuity.institute/library/assets/634d759f7ac24105c6bb2b4d0a632bd731868ab19fea6beb61bf51d582fe2576.pptx",
+      "legacyUrl": "/library/overviews/heath-aristarchus-of-samos-the-ancient-copernicus-1913/634d759f7ac2.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-heath-aristarchus-of-samos-the-ancient-copernicus-1913"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "29a3a1a5249979f40c15b5b5321ed2972ba7c3f7bf05cee8fdd3fbd339d894f2",
+      "bytes": 18978433,
+      "key": "library/assets/29a3a1a5249979f40c15b5b5321ed2972ba7c3f7bf05cee8fdd3fbd339d894f2.pdf",
+      "url": "https://assets.acuity.institute/library/assets/29a3a1a5249979f40c15b5b5321ed2972ba7c3f7bf05cee8fdd3fbd339d894f2.pdf",
+      "legacyUrl": "/library/overviews/alexander-von-humboldt-cosmos-a-sketch-of-the-physical-description-of-the-universe-vol-1/29a3a1a52499.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-alexander-von-humboldt-cosmos-a-sketch-of-the-physical-description-of-the-universe-vol-1"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "5d80a2c10b95eeefac6b53d6aac5b59cecc0af8840a9897097c6036f53aba1a1",
+      "bytes": 20448928,
+      "key": "library/assets/5d80a2c10b95eeefac6b53d6aac5b59cecc0af8840a9897097c6036f53aba1a1.pptx",
+      "url": "https://assets.acuity.institute/library/assets/5d80a2c10b95eeefac6b53d6aac5b59cecc0af8840a9897097c6036f53aba1a1.pptx",
+      "legacyUrl": "/library/overviews/alexander-von-humboldt-cosmos-a-sketch-of-the-physical-description-of-the-universe-vol-1/5d80a2c10b95.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-alexander-von-humboldt-cosmos-a-sketch-of-the-physical-description-of-the-universe-vol-1"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "c9755757c9dc1dc188ed4f6e9534691bea08642f5d4657437c0c65aa701ccc8e",
+      "bytes": 16053763,
+      "key": "library/assets/c9755757c9dc1dc188ed4f6e9534691bea08642f5d4657437c0c65aa701ccc8e.pdf",
+      "url": "https://assets.acuity.institute/library/assets/c9755757c9dc1dc188ed4f6e9534691bea08642f5d4657437c0c65aa701ccc8e.pdf",
+      "legacyUrl": "/library/overviews/timothy-hegedus-early-christianity-and-ancient-astrology-2007/c9755757c9dc.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-timothy-hegedus-early-christianity-and-ancient-astrology-2007"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "ace2dc1f244edfa83031b73fa01e74a887d25e4b4c6afb6efe4673caceeab5ac",
+      "bytes": 17543728,
+      "key": "library/assets/ace2dc1f244edfa83031b73fa01e74a887d25e4b4c6afb6efe4673caceeab5ac.pptx",
+      "url": "https://assets.acuity.institute/library/assets/ace2dc1f244edfa83031b73fa01e74a887d25e4b4c6afb6efe4673caceeab5ac.pptx",
+      "legacyUrl": "/library/overviews/timothy-hegedus-early-christianity-and-ancient-astrology-2007/ace2dc1f244e.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-timothy-hegedus-early-christianity-and-ancient-astrology-2007"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "eb70a78613ad9b3156491b5f1af5e0126f61e5ea0952112d254d8bb4aa71df6a",
+      "bytes": 16315606,
+      "key": "library/assets/eb70a78613ad9b3156491b5f1af5e0126f61e5ea0952112d254d8bb4aa71df6a.pdf",
+      "url": "https://assets.acuity.institute/library/assets/eb70a78613ad9b3156491b5f1af5e0126f61e5ea0952112d254d8bb4aa71df6a.pdf",
+      "legacyUrl": "/library/overviews/albumasar-english-translation-of-flowers-of-astrology-2026/eb70a78613ad.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-albumasar-english-translation-of-flowers-of-astrology-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "d9cb18d40c2821315380f6dd49bcf8d7fda76052c5a7ad9835dc48308a300dd3",
+      "bytes": 17743450,
+      "key": "library/assets/d9cb18d40c2821315380f6dd49bcf8d7fda76052c5a7ad9835dc48308a300dd3.pptx",
+      "url": "https://assets.acuity.institute/library/assets/d9cb18d40c2821315380f6dd49bcf8d7fda76052c5a7ad9835dc48308a300dd3.pptx",
+      "legacyUrl": "/library/overviews/albumasar-english-translation-of-flowers-of-astrology-2026/d9cb18d40c28.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-albumasar-english-translation-of-flowers-of-astrology-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "6ce4d6a0c0264df5962bd909a349e7333e5e9794b18dd555a06a8c29eec6d619",
+      "bytes": 13072415,
+      "key": "library/assets/6ce4d6a0c0264df5962bd909a349e7333e5e9794b18dd555a06a8c29eec6d619.pdf",
+      "url": "https://assets.acuity.institute/library/assets/6ce4d6a0c0264df5962bd909a349e7333e5e9794b18dd555a06a8c29eec6d619.pdf",
+      "legacyUrl": "/library/overviews/unknown-english-translation-of-medical-and-astrological-compendium-2026/6ce4d6a0c026.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-unknown-english-translation-of-medical-and-astrological-compendium-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "8b31646a364f6d4274ee405233aedd3c203e780b397bc3633dc59901b4fd84e1",
+      "bytes": 14067902,
+      "key": "library/assets/8b31646a364f6d4274ee405233aedd3c203e780b397bc3633dc59901b4fd84e1.pptx",
+      "url": "https://assets.acuity.institute/library/assets/8b31646a364f6d4274ee405233aedd3c203e780b397bc3633dc59901b4fd84e1.pptx",
+      "legacyUrl": "/library/overviews/unknown-english-translation-of-medical-and-astrological-compendium-2026/8b31646a364f.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-unknown-english-translation-of-medical-and-astrological-compendium-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "0d3a02d87541698c89acb8f4bd5f5917dd5204d848763235485af3504d36f224",
+      "bytes": 23072722,
+      "key": "library/assets/0d3a02d87541698c89acb8f4bd5f5917dd5204d848763235485af3504d36f224.pdf",
+      "url": "https://assets.acuity.institute/library/assets/0d3a02d87541698c89acb8f4bd5f5917dd5204d848763235485af3504d36f224.pdf",
+      "legacyUrl": "/library/overviews/robert-s-ball-great-astronomers/0d3a02d87541.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-robert-s-ball-great-astronomers"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "4db93a6848f1d1c1fa85b3ef53c7bfdaa2318629a049febbc8413e46e6803ebf",
+      "bytes": 24782524,
+      "key": "library/assets/4db93a6848f1d1c1fa85b3ef53c7bfdaa2318629a049febbc8413e46e6803ebf.pptx",
+      "url": "https://assets.acuity.institute/library/assets/4db93a6848f1d1c1fa85b3ef53c7bfdaa2318629a049febbc8413e46e6803ebf.pptx",
+      "legacyUrl": "/library/overviews/robert-s-ball-great-astronomers/4db93a6848f1.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-robert-s-ball-great-astronomers"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "3722dff48efdbe5ca202f5c33b001ff419f47cf41ec2f9b0d72fd43964392658",
+      "bytes": 15660984,
+      "key": "library/assets/3722dff48efdbe5ca202f5c33b001ff419f47cf41ec2f9b0d72fd43964392658.pdf",
+      "url": "https://assets.acuity.institute/library/assets/3722dff48efdbe5ca202f5c33b001ff419f47cf41ec2f9b0d72fd43964392658.pdf",
+      "legacyUrl": "/library/overviews/george-forbes-history-of-astronomy/3722dff48efd.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-george-forbes-history-of-astronomy"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "86a5bf080f52ef175039118cc1b9a95b93b0179f4cc054a0624207923d2e7ba9",
+      "bytes": 16978813,
+      "key": "library/assets/86a5bf080f52ef175039118cc1b9a95b93b0179f4cc054a0624207923d2e7ba9.pptx",
+      "url": "https://assets.acuity.institute/library/assets/86a5bf080f52ef175039118cc1b9a95b93b0179f4cc054a0624207923d2e7ba9.pptx",
+      "legacyUrl": "/library/overviews/george-forbes-history-of-astronomy/86a5bf080f52.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-george-forbes-history-of-astronomy"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "1c499343daed111259cef167516f3e2003fc8cf0b7d8549e7347b7a054497c55",
+      "bytes": 14511659,
+      "key": "library/assets/1c499343daed111259cef167516f3e2003fc8cf0b7d8549e7347b7a054497c55.pdf",
+      "url": "https://assets.acuity.institute/library/assets/1c499343daed111259cef167516f3e2003fc8cf0b7d8549e7347b7a054497c55.pdf",
+      "legacyUrl": "/library/overviews/richard-a-proctor-myths-and-marvels-of-astronomy/1c499343daed.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-richard-a-proctor-myths-and-marvels-of-astronomy"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "d7e0c0b13f392d344480e498db1289a1486895c2e65e21d56d84cb3294717f3e",
+      "bytes": 15600795,
+      "key": "library/assets/d7e0c0b13f392d344480e498db1289a1486895c2e65e21d56d84cb3294717f3e.pptx",
+      "url": "https://assets.acuity.institute/library/assets/d7e0c0b13f392d344480e498db1289a1486895c2e65e21d56d84cb3294717f3e.pptx",
+      "legacyUrl": "/library/overviews/richard-a-proctor-myths-and-marvels-of-astronomy/d7e0c0b13f39.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-richard-a-proctor-myths-and-marvels-of-astronomy"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "1027a1a8080c96e010148fb049fb78ba03711628c2ab5539e5f760fe57632fa7",
+      "bytes": 17395772,
+      "key": "library/assets/1027a1a8080c96e010148fb049fb78ba03711628c2ab5539e5f760fe57632fa7.pdf",
+      "url": "https://assets.acuity.institute/library/assets/1027a1a8080c96e010148fb049fb78ba03711628c2ab5539e5f760fe57632fa7.pdf",
+      "legacyUrl": "/library/overviews/yen-chin-ong-understanding-the-universe-a-conversational-introduction-to-cosmo-2025/1027a1a8080c.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-yen-chin-ong-understanding-the-universe-a-conversational-introduction-to-cosmo-2025"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "750ae6100b18e7f84f5539ed45001959d081a124317b5791a2329d68712b0595",
+      "bytes": 18707496,
+      "key": "library/assets/750ae6100b18e7f84f5539ed45001959d081a124317b5791a2329d68712b0595.pptx",
+      "url": "https://assets.acuity.institute/library/assets/750ae6100b18e7f84f5539ed45001959d081a124317b5791a2329d68712b0595.pptx",
+      "legacyUrl": "/library/overviews/yen-chin-ong-understanding-the-universe-a-conversational-introduction-to-cosmo-2025/750ae6100b18.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-yen-chin-ong-understanding-the-universe-a-conversational-introduction-to-cosmo-2025"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "f20757a16ba2f0ae7ffac68f1d696a55cad4febfeb9f5a9f3794e2958b733a66",
+      "bytes": 16137071,
+      "key": "library/assets/f20757a16ba2f0ae7ffac68f1d696a55cad4febfeb9f5a9f3794e2958b733a66.pdf",
+      "url": "https://assets.acuity.institute/library/assets/f20757a16ba2f0ae7ffac68f1d696a55cad4febfeb9f5a9f3794e2958b733a66.pdf",
+      "legacyUrl": "/library/overviews/william-lilly-william-lilly-s-history-of-his-life-and-times-from-the-year-1602/f20757a16ba2.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-william-lilly-william-lilly-s-history-of-his-life-and-times-from-the-year-1602"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "5de4c9e6b4ae2abff52485059ab07c386b58e270ff347ac04f8c2d232135fcbd",
+      "bytes": 17422170,
+      "key": "library/assets/5de4c9e6b4ae2abff52485059ab07c386b58e270ff347ac04f8c2d232135fcbd.pptx",
+      "url": "https://assets.acuity.institute/library/assets/5de4c9e6b4ae2abff52485059ab07c386b58e270ff347ac04f8c2d232135fcbd.pptx",
+      "legacyUrl": "/library/overviews/william-lilly-william-lilly-s-history-of-his-life-and-times-from-the-year-1602/5de4c9e6b4ae.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-william-lilly-william-lilly-s-history-of-his-life-and-times-from-the-year-1602"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "ea57e6bd8f4d673d519460b034386af6fde88115010b9dc56f855264a4ca08c5",
+      "bytes": 17330380,
+      "key": "library/assets/ea57e6bd8f4d673d519460b034386af6fde88115010b9dc56f855264a4ca08c5.pdf",
+      "url": "https://assets.acuity.institute/library/assets/ea57e6bd8f4d673d519460b034386af6fde88115010b9dc56f855264a4ca08c5.pdf",
+      "legacyUrl": "/library/overviews/l-nelstrop-h-appleton-art-and-mysticism-interfaces-in-the-medieval-and-modern-periods-2018/ea57e6bd8f4d.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-l-nelstrop-h-appleton-art-and-mysticism-interfaces-in-the-medieval-and-modern-periods-2018"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "9a45fb884a99e65565c5f9d0add01c99996601b41991b39831412b76cf8cbe10",
+      "bytes": 18640245,
+      "key": "library/assets/9a45fb884a99e65565c5f9d0add01c99996601b41991b39831412b76cf8cbe10.pptx",
+      "url": "https://assets.acuity.institute/library/assets/9a45fb884a99e65565c5f9d0add01c99996601b41991b39831412b76cf8cbe10.pptx",
+      "legacyUrl": "/library/overviews/l-nelstrop-h-appleton-art-and-mysticism-interfaces-in-the-medieval-and-modern-periods-2018/9a45fb884a99.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-l-nelstrop-h-appleton-art-and-mysticism-interfaces-in-the-medieval-and-modern-periods-2018"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "f514cf7303753a69e8cb41085d1065e446441f8cd163363d888660b5a1c76e6e",
+      "bytes": 19347316,
+      "key": "library/assets/f514cf7303753a69e8cb41085d1065e446441f8cd163363d888660b5a1c76e6e.pdf",
+      "url": "https://assets.acuity.institute/library/assets/f514cf7303753a69e8cb41085d1065e446441f8cd163363d888660b5a1c76e6e.pdf",
+      "legacyUrl": "/library/overviews/tom-elwood-culham-ethics-education-of-business-leaders-emotional-intelligence-virtu-2013/f514cf730375.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-tom-elwood-culham-ethics-education-of-business-leaders-emotional-intelligence-virtu-2013"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "5316ece804b5ffcbbfe7cd3a90167e1ba9b2ee4699ad0c926645166661c6240f",
+      "bytes": 20973127,
+      "key": "library/assets/5316ece804b5ffcbbfe7cd3a90167e1ba9b2ee4699ad0c926645166661c6240f.pptx",
+      "url": "https://assets.acuity.institute/library/assets/5316ece804b5ffcbbfe7cd3a90167e1ba9b2ee4699ad0c926645166661c6240f.pptx",
+      "legacyUrl": "/library/overviews/tom-elwood-culham-ethics-education-of-business-leaders-emotional-intelligence-virtu-2013/5316ece804b5.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-tom-elwood-culham-ethics-education-of-business-leaders-emotional-intelligence-virtu-2013"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "e3e16b5598fd06d3627b1406878140d46e73df148fc46fc15445cea601b282c4",
+      "bytes": 14591199,
+      "key": "library/assets/e3e16b5598fd06d3627b1406878140d46e73df148fc46fc15445cea601b282c4.pdf",
+      "url": "https://assets.acuity.institute/library/assets/e3e16b5598fd06d3627b1406878140d46e73df148fc46fc15445cea601b282c4.pdf",
+      "legacyUrl": "/library/overviews/alexander-whyte-jacob-behmen-an-appreciation/e3e16b5598fd.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-alexander-whyte-jacob-behmen-an-appreciation"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "dd273c15f4ec8234426477b9a905198af1878945b492da4cce8782eb9ea530f9",
+      "bytes": 15826189,
+      "key": "library/assets/dd273c15f4ec8234426477b9a905198af1878945b492da4cce8782eb9ea530f9.pptx",
+      "url": "https://assets.acuity.institute/library/assets/dd273c15f4ec8234426477b9a905198af1878945b492da4cce8782eb9ea530f9.pptx",
+      "legacyUrl": "/library/overviews/alexander-whyte-jacob-behmen-an-appreciation/dd273c15f4ec.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-alexander-whyte-jacob-behmen-an-appreciation"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "d6522dc01034b407bd810394d0b6a7584a5f9beca131157272beba265c0059e7",
+      "bytes": 16561310,
+      "key": "library/assets/d6522dc01034b407bd810394d0b6a7584a5f9beca131157272beba265c0059e7.pdf",
+      "url": "https://assets.acuity.institute/library/assets/d6522dc01034b407bd810394d0b6a7584a5f9beca131157272beba265c0059e7.pdf",
+      "legacyUrl": "/library/overviews/william-ralph-inge-light-life-and-love-selections-from-the-german-mystics-of-the-mid/d6522dc01034.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-william-ralph-inge-light-life-and-love-selections-from-the-german-mystics-of-the-mid"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "13a397d3e82617f910e9c290b5b2d7760619c163c29390a3a3ecbf2a945cbe6a",
+      "bytes": 17685109,
+      "key": "library/assets/13a397d3e82617f910e9c290b5b2d7760619c163c29390a3a3ecbf2a945cbe6a.pptx",
+      "url": "https://assets.acuity.institute/library/assets/13a397d3e82617f910e9c290b5b2d7760619c163c29390a3a3ecbf2a945cbe6a.pptx",
+      "legacyUrl": "/library/overviews/william-ralph-inge-light-life-and-love-selections-from-the-german-mystics-of-the-mid/13a397d3e826.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-william-ralph-inge-light-life-and-love-selections-from-the-german-mystics-of-the-mid"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "300552350574d5914b5415db6beade1e49b57a520839e10ac7d076c2cb35f915",
+      "bytes": 19344671,
+      "key": "library/assets/300552350574d5914b5415db6beade1e49b57a520839e10ac7d076c2cb35f915.pdf",
+      "url": "https://assets.acuity.institute/library/assets/300552350574d5914b5415db6beade1e49b57a520839e10ac7d076c2cb35f915.pdf",
+      "legacyUrl": "/library/overviews/caroline-f-e-spurgeon-mysticism-in-english-literature/300552350574.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-caroline-f-e-spurgeon-mysticism-in-english-literature"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "a304203ab24cb85b4b3f6586789e48018ddff3033a3cd645f13a361e2869c022",
+      "bytes": 20772091,
+      "key": "library/assets/a304203ab24cb85b4b3f6586789e48018ddff3033a3cd645f13a361e2869c022.pptx",
+      "url": "https://assets.acuity.institute/library/assets/a304203ab24cb85b4b3f6586789e48018ddff3033a3cd645f13a361e2869c022.pptx",
+      "legacyUrl": "/library/overviews/caroline-f-e-spurgeon-mysticism-in-english-literature/a304203ab24c.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-caroline-f-e-spurgeon-mysticism-in-english-literature"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "35e910f72926e3e87f74a8d34312c02b03d9281a43aa2fae8ce1454ab8e82343",
+      "bytes": 14758992,
+      "key": "library/assets/35e910f72926e3e87f74a8d34312c02b03d9281a43aa2fae8ce1454ab8e82343.pdf",
+      "url": "https://assets.acuity.institute/library/assets/35e910f72926e3e87f74a8d34312c02b03d9281a43aa2fae8ce1454ab8e82343.pdf",
+      "legacyUrl": "/library/overviews/mercer-nature-mysticism/35e910f72926.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-mercer-nature-mysticism"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "219137ff691c17a5c8e9d41aa6812744e195a29d9ed02633dbf95241dc0d622e",
+      "bytes": 15909844,
+      "key": "library/assets/219137ff691c17a5c8e9d41aa6812744e195a29d9ed02633dbf95241dc0d622e.pptx",
+      "url": "https://assets.acuity.institute/library/assets/219137ff691c17a5c8e9d41aa6812744e195a29d9ed02633dbf95241dc0d622e.pptx",
+      "legacyUrl": "/library/overviews/mercer-nature-mysticism/219137ff691c.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-mercer-nature-mysticism"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "d51cc8d12134de4a468cd17c9fd88f14e1e57b38a951b8d222bb8e68e13921ca",
+      "bytes": 19001752,
+      "key": "library/assets/d51cc8d12134de4a468cd17c9fd88f14e1e57b38a951b8d222bb8e68e13921ca.pdf",
+      "url": "https://assets.acuity.institute/library/assets/d51cc8d12134de4a468cd17c9fd88f14e1e57b38a951b8d222bb8e68e13921ca.pdf",
+      "legacyUrl": "/library/overviews/pepwell-the-cell-of-self-knowledge/d51cc8d12134.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-pepwell-the-cell-of-self-knowledge"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "db2abeee7a0de79f7c45eae7c6ca70e18e5f4fcdf679fb192960a009ca953395",
+      "bytes": 20554861,
+      "key": "library/assets/db2abeee7a0de79f7c45eae7c6ca70e18e5f4fcdf679fb192960a009ca953395.pptx",
+      "url": "https://assets.acuity.institute/library/assets/db2abeee7a0de79f7c45eae7c6ca70e18e5f4fcdf679fb192960a009ca953395.pptx",
+      "legacyUrl": "/library/overviews/pepwell-the-cell-of-self-knowledge/db2abeee7a0d.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-pepwell-the-cell-of-self-knowledge"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "300b8c1e9aa23d681e81e6943ae26e1e8bbbea715ea73e1e240c9b41e8b9ba38",
+      "bytes": 19575241,
+      "key": "library/assets/300b8c1e9aa23d681e81e6943ae26e1e8bbbea715ea73e1e240c9b41e8b9ba38.pdf",
+      "url": "https://assets.acuity.institute/library/assets/300b8c1e9aa23d681e81e6943ae26e1e8bbbea715ea73e1e240c9b41e8b9ba38.pdf",
+      "legacyUrl": "/library/overviews/markus-luber-the-emergence-of-intercultural-theology-2026/300b8c1e9aa2.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-markus-luber-the-emergence-of-intercultural-theology-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "63d064e4da71b228c2133756d91e1c7087070f131d5a105f16139d055867ed80",
+      "bytes": 21220396,
+      "key": "library/assets/63d064e4da71b228c2133756d91e1c7087070f131d5a105f16139d055867ed80.pptx",
+      "url": "https://assets.acuity.institute/library/assets/63d064e4da71b228c2133756d91e1c7087070f131d5a105f16139d055867ed80.pptx",
+      "legacyUrl": "/library/overviews/markus-luber-the-emergence-of-intercultural-theology-2026/63d064e4da71.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-markus-luber-the-emergence-of-intercultural-theology-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "f891de3f5137f114296d6624329a4abf47f2d8508b2d5561947081362faea2d5",
+      "bytes": 19061577,
+      "key": "library/assets/f891de3f5137f114296d6624329a4abf47f2d8508b2d5561947081362faea2d5.pdf",
+      "url": "https://assets.acuity.institute/library/assets/f891de3f5137f114296d6624329a4abf47f2d8508b2d5561947081362faea2d5.pdf",
+      "legacyUrl": "/library/overviews/eduard-lopez-hortelano-the-theological-underpinnings-of-ignatian-spirituality-2026/f891de3f5137.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-eduard-lopez-hortelano-the-theological-underpinnings-of-ignatian-spirituality-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "1fc1477d32556d3b3e387520125dabc3f1e918a50d42eb6cc743a48a0973dc0c",
+      "bytes": 20639039,
+      "key": "library/assets/1fc1477d32556d3b3e387520125dabc3f1e918a50d42eb6cc743a48a0973dc0c.pptx",
+      "url": "https://assets.acuity.institute/library/assets/1fc1477d32556d3b3e387520125dabc3f1e918a50d42eb6cc743a48a0973dc0c.pptx",
+      "legacyUrl": "/library/overviews/eduard-lopez-hortelano-the-theological-underpinnings-of-ignatian-spirituality-2026/1fc1477d3255.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-eduard-lopez-hortelano-the-theological-underpinnings-of-ignatian-spirituality-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "4ea29a8723d2733a41ffb8c7378eee859d2c8151c2a65e1b6de5d992dee7f460",
+      "bytes": 19009747,
+      "key": "library/assets/4ea29a8723d2733a41ffb8c7378eee859d2c8151c2a65e1b6de5d992dee7f460.pdf",
+      "url": "https://assets.acuity.institute/library/assets/4ea29a8723d2733a41ffb8c7378eee859d2c8151c2a65e1b6de5d992dee7f460.pdf",
+      "legacyUrl": "/library/overviews/georgiana-chapter-5-alchemy-potency-imagination-2018/4ea29a8723d2.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-georgiana-chapter-5-alchemy-potency-imagination-2018"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "8758d987234edb1b6b24770e66fa69be2385b7e14314d73fae59d7d0947714e2",
+      "bytes": 20570296,
+      "key": "library/assets/8758d987234edb1b6b24770e66fa69be2385b7e14314d73fae59d7d0947714e2.pptx",
+      "url": "https://assets.acuity.institute/library/assets/8758d987234edb1b6b24770e66fa69be2385b7e14314d73fae59d7d0947714e2.pptx",
+      "legacyUrl": "/library/overviews/georgiana-chapter-5-alchemy-potency-imagination-2018/8758d987234e.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-georgiana-chapter-5-alchemy-potency-imagination-2018"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "9c2d6346a2df72336222b1a0726f735e0f048e926436bb319526a17cb3623dff",
+      "bytes": 17214744,
+      "key": "library/assets/9c2d6346a2df72336222b1a0726f735e0f048e926436bb319526a17cb3623dff.pdf",
+      "url": "https://assets.acuity.institute/library/assets/9c2d6346a2df72336222b1a0726f735e0f048e926436bb319526a17cb3623dff.pdf",
+      "legacyUrl": "/library/overviews/andreas-libavius-english-translation-of-alchemy-2026/9c2d6346a2df.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-andreas-libavius-english-translation-of-alchemy-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "dbd07ff5452eacb6c4a60d1f41557a246c7da6bafb77b41dbab9fff43615ec91",
+      "bytes": 18643547,
+      "key": "library/assets/dbd07ff5452eacb6c4a60d1f41557a246c7da6bafb77b41dbab9fff43615ec91.pptx",
+      "url": "https://assets.acuity.institute/library/assets/dbd07ff5452eacb6c4a60d1f41557a246c7da6bafb77b41dbab9fff43615ec91.pptx",
+      "legacyUrl": "/library/overviews/andreas-libavius-english-translation-of-alchemy-2026/dbd07ff5452e.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-andreas-libavius-english-translation-of-alchemy-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "4d8bbde4c8886595ed8c60e0e2d6c186d50cf6006cdba82495a949d4cf6bcd08",
+      "bytes": 15802340,
+      "key": "library/assets/4d8bbde4c8886595ed8c60e0e2d6c186d50cf6006cdba82495a949d4cf6bcd08.pdf",
+      "url": "https://assets.acuity.institute/library/assets/4d8bbde4c8886595ed8c60e0e2d6c186d50cf6006cdba82495a949d4cf6bcd08.pdf",
+      "legacyUrl": "/library/overviews/geber-english-translation-of-books-of-alchemy-2026/4d8bbde4c888.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-geber-english-translation-of-books-of-alchemy-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "38460e8ef5154c08dd2b01dbc342d0c3a4851c5ea6b1833bfe7c621abd12eb1f",
+      "bytes": 17163048,
+      "key": "library/assets/38460e8ef5154c08dd2b01dbc342d0c3a4851c5ea6b1833bfe7c621abd12eb1f.pptx",
+      "url": "https://assets.acuity.institute/library/assets/38460e8ef5154c08dd2b01dbc342d0c3a4851c5ea6b1833bfe7c621abd12eb1f.pptx",
+      "legacyUrl": "/library/overviews/geber-english-translation-of-books-of-alchemy-2026/38460e8ef515.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-geber-english-translation-of-books-of-alchemy-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "adb9132f434c1caf31eedf8ce669ffccc656444db2eb1feda0cfa60346024c5a",
+      "bytes": 19072188,
+      "key": "library/assets/adb9132f434c1caf31eedf8ce669ffccc656444db2eb1feda0cfa60346024c5a.pdf",
+      "url": "https://assets.acuity.institute/library/assets/adb9132f434c1caf31eedf8ce669ffccc656444db2eb1feda0cfa60346024c5a.pdf",
+      "legacyUrl": "/library/overviews/various-english-translation-of-collection-of-alchemical-manuscripts-2026/adb9132f434c.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-various-english-translation-of-collection-of-alchemical-manuscripts-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "51e025f40d513997cf5a595d086602e8fec19f46a06117ade9973d24d412cec7",
+      "bytes": 20695536,
+      "key": "library/assets/51e025f40d513997cf5a595d086602e8fec19f46a06117ade9973d24d412cec7.pptx",
+      "url": "https://assets.acuity.institute/library/assets/51e025f40d513997cf5a595d086602e8fec19f46a06117ade9973d24d412cec7.pptx",
+      "legacyUrl": "/library/overviews/various-english-translation-of-collection-of-alchemical-manuscripts-2026/51e025f40d51.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-various-english-translation-of-collection-of-alchemical-manuscripts-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "df8ea806b7a07cd0655960a02951e64bb10396b65f6fd5a6c2dce74f33af6f68",
+      "bytes": 18531272,
+      "key": "library/assets/df8ea806b7a07cd0655960a02951e64bb10396b65f6fd5a6c2dce74f33af6f68.pdf",
+      "url": "https://assets.acuity.institute/library/assets/df8ea806b7a07cd0655960a02951e64bb10396b65f6fd5a6c2dce74f33af6f68.pdf",
+      "legacyUrl": "/library/overviews/charles-mackay-memoirs-of-extraordinary-popular-delusions-and-the-madness-of-cro/df8ea806b7a0.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-charles-mackay-memoirs-of-extraordinary-popular-delusions-and-the-madness-of-cro"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "13f82f24a55f2db5f1fe8e2fcba0b8a64ab54558dc2ba3e1adbf1f73662cbb53",
+      "bytes": 19950761,
+      "key": "library/assets/13f82f24a55f2db5f1fe8e2fcba0b8a64ab54558dc2ba3e1adbf1f73662cbb53.pptx",
+      "url": "https://assets.acuity.institute/library/assets/13f82f24a55f2db5f1fe8e2fcba0b8a64ab54558dc2ba3e1adbf1f73662cbb53.pptx",
+      "legacyUrl": "/library/overviews/charles-mackay-memoirs-of-extraordinary-popular-delusions-and-the-madness-of-cro/13f82f24a55f.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-charles-mackay-memoirs-of-extraordinary-popular-delusions-and-the-madness-of-cro"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "3c13b3765df1bd2fe1471d6697ca69da80ce7aabbf51359be9ed039bf98ebf38",
+      "bytes": 17487448,
+      "key": "library/assets/3c13b3765df1bd2fe1471d6697ca69da80ce7aabbf51359be9ed039bf98ebf38.pdf",
+      "url": "https://assets.acuity.institute/library/assets/3c13b3765df1bd2fe1471d6697ca69da80ce7aabbf51359be9ed039bf98ebf38.pdf",
+      "legacyUrl": "/library/overviews/basilius-valentinus-of-natural-and-supernatural-things-also-of-the-first-tincture-roo/3c13b3765df1.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-basilius-valentinus-of-natural-and-supernatural-things-also-of-the-first-tincture-roo"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "62a025408dc1fc0080b3af6e5d14e7c8abac1d3b261b4f66feeb36f280362077",
+      "bytes": 19134597,
+      "key": "library/assets/62a025408dc1fc0080b3af6e5d14e7c8abac1d3b261b4f66feeb36f280362077.pptx",
+      "url": "https://assets.acuity.institute/library/assets/62a025408dc1fc0080b3af6e5d14e7c8abac1d3b261b4f66feeb36f280362077.pptx",
+      "legacyUrl": "/library/overviews/basilius-valentinus-of-natural-and-supernatural-things-also-of-the-first-tincture-roo/62a025408dc1.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-basilius-valentinus-of-natural-and-supernatural-things-also-of-the-first-tincture-roo"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "c5476d51a9e47f83feee25f46ac3e23f97937fc9487f069717ba492c80ae1b34",
+      "bytes": 16901747,
+      "key": "library/assets/c5476d51a9e47f83feee25f46ac3e23f97937fc9487f069717ba492c80ae1b34.pdf",
+      "url": "https://assets.acuity.institute/library/assets/c5476d51a9e47f83feee25f46ac3e23f97937fc9487f069717ba492c80ae1b34.pdf",
+      "legacyUrl": "/library/overviews/phelon-our-story-of-atlantis-1903/c5476d51a9e4.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-phelon-our-story-of-atlantis-1903"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "8656d35496afba1671626bfbd0a060554c177495623835e78f3faac27f0deac6",
+      "bytes": 18371695,
+      "key": "library/assets/8656d35496afba1671626bfbd0a060554c177495623835e78f3faac27f0deac6.pptx",
+      "url": "https://assets.acuity.institute/library/assets/8656d35496afba1671626bfbd0a060554c177495623835e78f3faac27f0deac6.pptx",
+      "legacyUrl": "/library/overviews/phelon-our-story-of-atlantis-1903/8656d35496af.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-phelon-our-story-of-atlantis-1903"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "6ac694001da8ff58c42a1f07f2e8e2a228ae934355ad7c9d00216b21c8300ccf",
+      "bytes": 21368611,
+      "key": "library/assets/6ac694001da8ff58c42a1f07f2e8e2a228ae934355ad7c9d00216b21c8300ccf.pdf",
+      "url": "https://assets.acuity.institute/library/assets/6ac694001da8ff58c42a1f07f2e8e2a228ae934355ad7c9d00216b21c8300ccf.pdf",
+      "legacyUrl": "/library/overviews/m-m-pattison-muir-the-story-of-alchemy-and-the-beginnings-of-chemistry/6ac694001da8.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-m-m-pattison-muir-the-story-of-alchemy-and-the-beginnings-of-chemistry"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "8392b16290551cda8b7eba44f3e87b4b60704700801e9ff5d4be26c2a6ff4857",
+      "bytes": 23274566,
+      "key": "library/assets/8392b16290551cda8b7eba44f3e87b4b60704700801e9ff5d4be26c2a6ff4857.pptx",
+      "url": "https://assets.acuity.institute/library/assets/8392b16290551cda8b7eba44f3e87b4b60704700801e9ff5d4be26c2a6ff4857.pptx",
+      "legacyUrl": "/library/overviews/m-m-pattison-muir-the-story-of-alchemy-and-the-beginnings-of-chemistry/8392b1629055.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-m-m-pattison-muir-the-story-of-alchemy-and-the-beginnings-of-chemistry"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "2386a55ed0785984117c5b4aab084194f639783a1a6ad3103d5c7bce695c5b55",
+      "bytes": 19543030,
+      "key": "library/assets/2386a55ed0785984117c5b4aab084194f639783a1a6ad3103d5c7bce695c5b55.pdf",
+      "url": "https://assets.acuity.institute/library/assets/2386a55ed0785984117c5b4aab084194f639783a1a6ad3103d5c7bce695c5b55.pdf",
+      "legacyUrl": "/library/overviews/sepharial-cosmic-symbolism/2386a55ed078.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-sepharial-cosmic-symbolism"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "16f913b80ab98e2f96cc0a19a243c147fdb22fe6603d272f02b8d0eac48e7fd6",
+      "bytes": 21344762,
+      "key": "library/assets/16f913b80ab98e2f96cc0a19a243c147fdb22fe6603d272f02b8d0eac48e7fd6.pptx",
+      "url": "https://assets.acuity.institute/library/assets/16f913b80ab98e2f96cc0a19a243c147fdb22fe6603d272f02b8d0eac48e7fd6.pptx",
+      "legacyUrl": "/library/overviews/sepharial-cosmic-symbolism/16f913b80ab9.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-sepharial-cosmic-symbolism"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "a0b57ae0f345fcf1537ec4857a786fcb7b708fb8925fe9c7f87826e14b222ddd",
+      "bytes": 15541733,
+      "key": "library/assets/a0b57ae0f345fcf1537ec4857a786fcb7b708fb8925fe9c7f87826e14b222ddd.pdf",
+      "url": "https://assets.acuity.institute/library/assets/a0b57ae0f345fcf1537ec4857a786fcb7b708fb8925fe9c7f87826e14b222ddd.pdf",
+      "legacyUrl": "/library/overviews/isaac-ben-abraham-ibn-latif-english-translation-of-collection-of-kabbalistic-treatises-isaac-2026/a0b57ae0f345.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-isaac-ben-abraham-ibn-latif-english-translation-of-collection-of-kabbalistic-treatises-isaac-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "48bb3f78db16d309416be132e8521cf48eb966dc693849687544ca7b7db0ef44",
+      "bytes": 16853196,
+      "key": "library/assets/48bb3f78db16d309416be132e8521cf48eb966dc693849687544ca7b7db0ef44.pptx",
+      "url": "https://assets.acuity.institute/library/assets/48bb3f78db16d309416be132e8521cf48eb966dc693849687544ca7b7db0ef44.pptx",
+      "legacyUrl": "/library/overviews/isaac-ben-abraham-ibn-latif-english-translation-of-collection-of-kabbalistic-treatises-isaac-2026/48bb3f78db16.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-isaac-ben-abraham-ibn-latif-english-translation-of-collection-of-kabbalistic-treatises-isaac-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "bb582fe6591ef7614f4f0e3a3f6211be83d5d996e165124e5e026500078c9b90",
+      "bytes": 16983922,
+      "key": "library/assets/bb582fe6591ef7614f4f0e3a3f6211be83d5d996e165124e5e026500078c9b90.pdf",
+      "url": "https://assets.acuity.institute/library/assets/bb582fe6591ef7614f4f0e3a3f6211be83d5d996e165124e5e026500078c9b90.pdf",
+      "legacyUrl": "/library/overviews/joseph-ben-abraham-gikatilla-english-translation-of-gates-of-righteousness-2026/bb582fe6591e.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-joseph-ben-abraham-gikatilla-english-translation-of-gates-of-righteousness-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "13b53a475e148e13e1eeff3937e4edb7586618b012bbeadc0b7456589ff2580d",
+      "bytes": 18356571,
+      "key": "library/assets/13b53a475e148e13e1eeff3937e4edb7586618b012bbeadc0b7456589ff2580d.pptx",
+      "url": "https://assets.acuity.institute/library/assets/13b53a475e148e13e1eeff3937e4edb7586618b012bbeadc0b7456589ff2580d.pptx",
+      "legacyUrl": "/library/overviews/joseph-ben-abraham-gikatilla-english-translation-of-gates-of-righteousness-2026/13b53a475e14.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-joseph-ben-abraham-gikatilla-english-translation-of-gates-of-righteousness-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "84faa6cb316c1ec242117a7c575e2c88a00947df697bc0a6c64a76e3722fd6bf",
+      "bytes": 21890107,
+      "key": "library/assets/84faa6cb316c1ec242117a7c575e2c88a00947df697bc0a6c64a76e3722fd6bf.pdf",
+      "url": "https://assets.acuity.institute/library/assets/84faa6cb316c1ec242117a7c575e2c88a00947df697bc0a6c64a76e3722fd6bf.pdf",
+      "legacyUrl": "/library/overviews/unknown-english-translation-of-the-book-of-the-angel-raziel-2026/84faa6cb316c.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-unknown-english-translation-of-the-book-of-the-angel-raziel-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "1be36759c25bb7d50b92dee2f61dfb2f86b25d486761fff34b3a690a0235e4fc",
+      "bytes": 23812023,
+      "key": "library/assets/1be36759c25bb7d50b92dee2f61dfb2f86b25d486761fff34b3a690a0235e4fc.pptx",
+      "url": "https://assets.acuity.institute/library/assets/1be36759c25bb7d50b92dee2f61dfb2f86b25d486761fff34b3a690a0235e4fc.pptx",
+      "legacyUrl": "/library/overviews/unknown-english-translation-of-the-book-of-the-angel-raziel-2026/1be36759c25b.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-unknown-english-translation-of-the-book-of-the-angel-raziel-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "738b9f71e067c88a8b5691ca5e696b8665d98b78ec17e740e9e402225ffb8629",
+      "bytes": 19111796,
+      "key": "library/assets/738b9f71e067c88a8b5691ca5e696b8665d98b78ec17e740e9e402225ffb8629.pdf",
+      "url": "https://assets.acuity.institute/library/assets/738b9f71e067c88a8b5691ca5e696b8665d98b78ec17e740e9e402225ffb8629.pdf",
+      "legacyUrl": "/library/overviews/maurice-h-harris-hebraic-literature-translations-from-the-talmud-midrashim-and-kab/738b9f71e067.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-maurice-h-harris-hebraic-literature-translations-from-the-talmud-midrashim-and-kab"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "ad80289bac434efa992141d420c22b5d9c112de9e3d17deaa797af1a390f8b62",
+      "bytes": 20711719,
+      "key": "library/assets/ad80289bac434efa992141d420c22b5d9c112de9e3d17deaa797af1a390f8b62.pptx",
+      "url": "https://assets.acuity.institute/library/assets/ad80289bac434efa992141d420c22b5d9c112de9e3d17deaa797af1a390f8b62.pptx",
+      "legacyUrl": "/library/overviews/maurice-h-harris-hebraic-literature-translations-from-the-talmud-midrashim-and-kab/ad80289bac43.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-maurice-h-harris-hebraic-literature-translations-from-the-talmud-midrashim-and-kab"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "3d637d65dc15af8d1a65a6d3b52426fe146828cd372700bd5f5b46f2a2369c4a",
+      "bytes": 19002222,
+      "key": "library/assets/3d637d65dc15af8d1a65a6d3b52426fe146828cd372700bd5f5b46f2a2369c4a.pdf",
+      "url": "https://assets.acuity.institute/library/assets/3d637d65dc15af8d1a65a6d3b52426fe146828cd372700bd5f5b46f2a2369c4a.pdf",
+      "legacyUrl": "/library/overviews/gustaf-dalman-jesus-christ-in-the-talmud-midrash-zohar-and-the-liturgy-of-the-s-1893/3d637d65dc15.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-gustaf-dalman-jesus-christ-in-the-talmud-midrash-zohar-and-the-liturgy-of-the-s-1893"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "545a4f24fa90d253974cc6d5ee4d4cd4435deed2059179cae2ec013f71830e25",
+      "bytes": 20532260,
+      "key": "library/assets/545a4f24fa90d253974cc6d5ee4d4cd4435deed2059179cae2ec013f71830e25.pptx",
+      "url": "https://assets.acuity.institute/library/assets/545a4f24fa90d253974cc6d5ee4d4cd4435deed2059179cae2ec013f71830e25.pptx",
+      "legacyUrl": "/library/overviews/gustaf-dalman-jesus-christ-in-the-talmud-midrash-zohar-and-the-liturgy-of-the-s-1893/545a4f24fa90.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-gustaf-dalman-jesus-christ-in-the-talmud-midrash-zohar-and-the-liturgy-of-the-s-1893"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "66bf27c6d0f7dc7838548827340af40a2eab449fa969b578f4932c6b9f189494",
+      "bytes": 14986312,
+      "key": "library/assets/66bf27c6d0f7dc7838548827340af40a2eab449fa969b578f4932c6b9f189494.pdf",
+      "url": "https://assets.acuity.institute/library/assets/66bf27c6d0f7dc7838548827340af40a2eab449fa969b578f4932c6b9f189494.pdf",
+      "legacyUrl": "/library/overviews/lon-milo-duquette-lon-milo-duquette-the-chicken-qabalah-of-rabbi-lamed-ben-clifford-2001/66bf27c6d0f7.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-lon-milo-duquette-lon-milo-duquette-the-chicken-qabalah-of-rabbi-lamed-ben-clifford-2001"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "c7d59c4d6625a1b533eca4f4c22e19d9b2b78110860760e21bad18b2d29f03db",
+      "bytes": 16452417,
+      "key": "library/assets/c7d59c4d6625a1b533eca4f4c22e19d9b2b78110860760e21bad18b2d29f03db.pptx",
+      "url": "https://assets.acuity.institute/library/assets/c7d59c4d6625a1b533eca4f4c22e19d9b2b78110860760e21bad18b2d29f03db.pptx",
+      "legacyUrl": "/library/overviews/lon-milo-duquette-lon-milo-duquette-the-chicken-qabalah-of-rabbi-lamed-ben-clifford-2001/c7d59c4d6625.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-lon-milo-duquette-lon-milo-duquette-the-chicken-qabalah-of-rabbi-lamed-ben-clifford-2001"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "2b7c2b56b29e016ecf8ae360f50bc0e57b5ce79b5671e00002ed9cbb455f38fc",
+      "bytes": 15918493,
+      "key": "library/assets/2b7c2b56b29e016ecf8ae360f50bc0e57b5ce79b5671e00002ed9cbb455f38fc.pdf",
+      "url": "https://assets.acuity.institute/library/assets/2b7c2b56b29e016ecf8ae360f50bc0e57b5ce79b5671e00002ed9cbb455f38fc.pdf",
+      "legacyUrl": "/library/overviews/ali-qadir-mysticism-reloaded-2025/2b7c2b56b29e.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-ali-qadir-mysticism-reloaded-2025"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "604022b57f6657ac3299f2a2e06355bf0cd70f4169a57c19406c22d248ec977a",
+      "bytes": 17287639,
+      "key": "library/assets/604022b57f6657ac3299f2a2e06355bf0cd70f4169a57c19406c22d248ec977a.pptx",
+      "url": "https://assets.acuity.institute/library/assets/604022b57f6657ac3299f2a2e06355bf0cd70f4169a57c19406c22d248ec977a.pptx",
+      "legacyUrl": "/library/overviews/ali-qadir-mysticism-reloaded-2025/604022b57f66.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-ali-qadir-mysticism-reloaded-2025"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "f1e9d291c2276e9f7b63d3a535f84ce6476542856aa20fed18a1631c6be42d7f",
+      "bytes": 24138104,
+      "key": "library/assets/f1e9d291c2276e9f7b63d3a535f84ce6476542856aa20fed18a1631c6be42d7f.pdf",
+      "url": "https://assets.acuity.institute/library/assets/f1e9d291c2276e9f7b63d3a535f84ce6476542856aa20fed18a1631c6be42d7f.pdf",
+      "legacyUrl": "/library/overviews/cristobal-serran-pagan-y-fuent-mysticism-and-social-justice-2025/f1e9d291c227.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-cristobal-serran-pagan-y-fuent-mysticism-and-social-justice-2025"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "437baaa463afff8396002b01eec0c6d5e182702f2c8bd1f0f10dcdc0b04fd45b",
+      "bytes": 26260200,
+      "key": "library/assets/437baaa463afff8396002b01eec0c6d5e182702f2c8bd1f0f10dcdc0b04fd45b.pptx",
+      "url": "https://assets.acuity.institute/library/assets/437baaa463afff8396002b01eec0c6d5e182702f2c8bd1f0f10dcdc0b04fd45b.pptx",
+      "legacyUrl": "/library/overviews/cristobal-serran-pagan-y-fuent-mysticism-and-social-justice-2025/437baaa463af.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-cristobal-serran-pagan-y-fuent-mysticism-and-social-justice-2025"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "52dd06312648f106567f5cc23a08bdbb9b0d05ec667ea127bbcf06d89a5ff3bd",
+      "bytes": 16049338,
+      "key": "library/assets/52dd06312648f106567f5cc23a08bdbb9b0d05ec667ea127bbcf06d89a5ff3bd.pdf",
+      "url": "https://assets.acuity.institute/library/assets/52dd06312648f106567f5cc23a08bdbb9b0d05ec667ea127bbcf06d89a5ff3bd.pdf",
+      "legacyUrl": "/library/overviews/j-s-kruger-signposts-to-silence-metaphysical-mysticism-theoretical-map-and-h-2018/52dd06312648.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-j-s-kruger-signposts-to-silence-metaphysical-mysticism-theoretical-map-and-h-2018"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "0d80b256b30922c7c80c57f6c7b2795d16eac9bd1461ecb688f40a0bfcd7d613",
+      "bytes": 17307853,
+      "key": "library/assets/0d80b256b30922c7c80c57f6c7b2795d16eac9bd1461ecb688f40a0bfcd7d613.pptx",
+      "url": "https://assets.acuity.institute/library/assets/0d80b256b30922c7c80c57f6c7b2795d16eac9bd1461ecb688f40a0bfcd7d613.pptx",
+      "legacyUrl": "/library/overviews/j-s-kruger-signposts-to-silence-metaphysical-mysticism-theoretical-map-and-h-2018/0d80b256b309.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-j-s-kruger-signposts-to-silence-metaphysical-mysticism-theoretical-map-and-h-2018"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "1d87a2198b12cf9d73cc75caedf72c1553a4a8d104ef53b4e2ef02c76988ff44",
+      "bytes": 19871628,
+      "key": "library/assets/1d87a2198b12cf9d73cc75caedf72c1553a4a8d104ef53b4e2ef02c76988ff44.pdf",
+      "url": "https://assets.acuity.institute/library/assets/1d87a2198b12cf9d73cc75caedf72c1553a4a8d104ef53b4e2ef02c76988ff44.pdf",
+      "legacyUrl": "/library/overviews/various-authors-spanish-mysticism-2021/1d87a2198b12.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-various-authors-spanish-mysticism-2021"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "67c30b00a1f9f01962e4767976167dd5cba71c47b6c7c0c0d8fd90b9cbc0678d",
+      "bytes": 21479599,
+      "key": "library/assets/67c30b00a1f9f01962e4767976167dd5cba71c47b6c7c0c0d8fd90b9cbc0678d.pptx",
+      "url": "https://assets.acuity.institute/library/assets/67c30b00a1f9f01962e4767976167dd5cba71c47b6c7c0c0d8fd90b9cbc0678d.pptx",
+      "legacyUrl": "/library/overviews/various-authors-spanish-mysticism-2021/67c30b00a1f9.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-various-authors-spanish-mysticism-2021"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "8748f7316fea552f95579aa68f659ecab155e784890787f38b0a9448b031726e",
+      "bytes": 18043881,
+      "key": "library/assets/8748f7316fea552f95579aa68f659ecab155e784890787f38b0a9448b031726e.pdf",
+      "url": "https://assets.acuity.institute/library/assets/8748f7316fea552f95579aa68f659ecab155e784890787f38b0a9448b031726e.pdf",
+      "legacyUrl": "/library/overviews/thomas-henry-huxley-the-evolution-of-theology-an-anthropological-study-essay-8-from-s/8748f7316fea.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-thomas-henry-huxley-the-evolution-of-theology-an-anthropological-study-essay-8-from-s"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "c59377ef22ed0dc3259643b42194a1512377e7c81427bf6bea2cee8f17e7ea85",
+      "bytes": 19430068,
+      "key": "library/assets/c59377ef22ed0dc3259643b42194a1512377e7c81427bf6bea2cee8f17e7ea85.pptx",
+      "url": "https://assets.acuity.institute/library/assets/c59377ef22ed0dc3259643b42194a1512377e7c81427bf6bea2cee8f17e7ea85.pptx",
+      "legacyUrl": "/library/overviews/thomas-henry-huxley-the-evolution-of-theology-an-anthropological-study-essay-8-from-s/c59377ef22ed.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-thomas-henry-huxley-the-evolution-of-theology-an-anthropological-study-essay-8-from-s"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "daab08bbd0cb060b2a095a9c9ef37d95495aeb71c5a78bc1fd73b85b7a8ab6ee",
+      "bytes": 14147839,
+      "key": "library/assets/daab08bbd0cb060b2a095a9c9ef37d95495aeb71c5a78bc1fd73b85b7a8ab6ee.pdf",
+      "url": "https://assets.acuity.institute/library/assets/daab08bbd0cb060b2a095a9c9ef37d95495aeb71c5a78bc1fd73b85b7a8ab6ee.pdf",
+      "legacyUrl": "/library/overviews/josephus-the-life-of-flavius-josephus/daab08bbd0cb.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-josephus-the-life-of-flavius-josephus"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "8bbd46371aa2d0b6cdd0c695bfb12d3a7c621a3b71c3c38bfe3d0691beef5129",
+      "bytes": 15257285,
+      "key": "library/assets/8bbd46371aa2d0b6cdd0c695bfb12d3a7c621a3b71c3c38bfe3d0691beef5129.pptx",
+      "url": "https://assets.acuity.institute/library/assets/8bbd46371aa2d0b6cdd0c695bfb12d3a7c621a3b71c3c38bfe3d0691beef5129.pptx",
+      "legacyUrl": "/library/overviews/josephus-the-life-of-flavius-josephus/8bbd46371aa2.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-josephus-the-life-of-flavius-josephus"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "3130ac215ad7f8d1b4282e425f2a0faef1a3e0fb7e95667c2fc9d763db19ccd0",
+      "bytes": 12829588,
+      "key": "library/assets/3130ac215ad7f8d1b4282e425f2a0faef1a3e0fb7e95667c2fc9d763db19ccd0.pdf",
+      "url": "https://assets.acuity.institute/library/assets/3130ac215ad7f8d1b4282e425f2a0faef1a3e0fb7e95667c2fc9d763db19ccd0.pdf",
+      "legacyUrl": "/library/overviews/emma-lazarus-the-poems-of-emma-lazarus-volume-2-jewish-poems-translations/3130ac215ad7.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-emma-lazarus-the-poems-of-emma-lazarus-volume-2-jewish-poems-translations"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "bcb324a573e7e0a0ad0498104e678a61fad24f30b0bd4d6c08781c31e934bfd0",
+      "bytes": 13985131,
+      "key": "library/assets/bcb324a573e7e0a0ad0498104e678a61fad24f30b0bd4d6c08781c31e934bfd0.pptx",
+      "url": "https://assets.acuity.institute/library/assets/bcb324a573e7e0a0ad0498104e678a61fad24f30b0bd4d6c08781c31e934bfd0.pptx",
+      "legacyUrl": "/library/overviews/emma-lazarus-the-poems-of-emma-lazarus-volume-2-jewish-poems-translations/bcb324a573e7.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-emma-lazarus-the-poems-of-emma-lazarus-volume-2-jewish-poems-translations"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "0456bb413de0efed5df3395d9690ff9cfa9ab537acba5ee8b1942fa09b53d1db",
+      "bytes": 12887318,
+      "key": "library/assets/0456bb413de0efed5df3395d9690ff9cfa9ab537acba5ee8b1942fa09b53d1db.pdf",
+      "url": "https://assets.acuity.institute/library/assets/0456bb413de0efed5df3395d9690ff9cfa9ab537acba5ee8b1942fa09b53d1db.pdf",
+      "legacyUrl": "/library/overviews/lachlan-maclean-the-history-of-the-celtic-language-1840/0456bb413de0.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-lachlan-maclean-the-history-of-the-celtic-language-1840"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "845c2a00325405c835793aac8f2a88d717007e57e186198e286cd0bc9f20b8ca",
+      "bytes": 13902597,
+      "key": "library/assets/845c2a00325405c835793aac8f2a88d717007e57e186198e286cd0bc9f20b8ca.pptx",
+      "url": "https://assets.acuity.institute/library/assets/845c2a00325405c835793aac8f2a88d717007e57e186198e286cd0bc9f20b8ca.pptx",
+      "legacyUrl": "/library/overviews/lachlan-maclean-the-history-of-the-celtic-language-1840/845c2a003254.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-lachlan-maclean-the-history-of-the-celtic-language-1840"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "da6d0a7003ad14bdc93e8809b893a07a32a42be4d5e791726b658ae5723da3e4",
+      "bytes": 22387061,
+      "key": "library/assets/da6d0a7003ad14bdc93e8809b893a07a32a42be4d5e791726b658ae5723da3e4.pdf",
+      "url": "https://assets.acuity.institute/library/assets/da6d0a7003ad14bdc93e8809b893a07a32a42be4d5e791726b658ae5723da3e4.pdf",
+      "legacyUrl": "/library/overviews/adolphe-franck-the-kabbalah-or-the-religious-philosophy-of-the-hebrews-1926/da6d0a7003ad.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-adolphe-franck-the-kabbalah-or-the-religious-philosophy-of-the-hebrews-1926"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "6f67b30776f05d227cd0c81d8204fa9450412df566ed54a62d9180dde8c4df3f",
+      "bytes": 24431332,
+      "key": "library/assets/6f67b30776f05d227cd0c81d8204fa9450412df566ed54a62d9180dde8c4df3f.pptx",
+      "url": "https://assets.acuity.institute/library/assets/6f67b30776f05d227cd0c81d8204fa9450412df566ed54a62d9180dde8c4df3f.pptx",
+      "legacyUrl": "/library/overviews/adolphe-franck-the-kabbalah-or-the-religious-philosophy-of-the-hebrews-1926/6f67b30776f0.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-adolphe-franck-the-kabbalah-or-the-religious-philosophy-of-the-hebrews-1926"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "6e82a304bde94a43bdc0802c424e982bce1741f49bdc00140f04081db1d3a33f",
+      "bytes": 17365201,
+      "key": "library/assets/6e82a304bde94a43bdc0802c424e982bce1741f49bdc00140f04081db1d3a33f.pdf",
+      "url": "https://assets.acuity.institute/library/assets/6e82a304bde94a43bdc0802c424e982bce1741f49bdc00140f04081db1d3a33f.pdf",
+      "legacyUrl": "/library/overviews/arthur-edward-waite-the-secret-doctrine-in-israel-a-study-of-the-zohar-and-its-connec-1900/6e82a304bde9.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-arthur-edward-waite-the-secret-doctrine-in-israel-a-study-of-the-zohar-and-its-connec-1900"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "18326a0c63d0518cb5fdf4ce02c3875545eafad71f0dcaa0a05cd2f803ba58e0",
+      "bytes": 18896746,
+      "key": "library/assets/18326a0c63d0518cb5fdf4ce02c3875545eafad71f0dcaa0a05cd2f803ba58e0.pptx",
+      "url": "https://assets.acuity.institute/library/assets/18326a0c63d0518cb5fdf4ce02c3875545eafad71f0dcaa0a05cd2f803ba58e0.pptx",
+      "legacyUrl": "/library/overviews/arthur-edward-waite-the-secret-doctrine-in-israel-a-study-of-the-zohar-and-its-connec-1900/18326a0c63d0.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-arthur-edward-waite-the-secret-doctrine-in-israel-a-study-of-the-zohar-and-its-connec-1900"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "4ded925d87599a54c92613899581265132b85bc0513b9ff10fddc4a1c45e1eb4",
+      "bytes": 17514692,
+      "key": "library/assets/4ded925d87599a54c92613899581265132b85bc0513b9ff10fddc4a1c45e1eb4.pdf",
+      "url": "https://assets.acuity.institute/library/assets/4ded925d87599a54c92613899581265132b85bc0513b9ff10fddc4a1c45e1eb4.pdf",
+      "legacyUrl": "/library/overviews/james-george-frazer-balder-the-beautiful-volume-i-a-study-in-magic-and-religion-the-g/4ded925d8759.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-james-george-frazer-balder-the-beautiful-volume-i-a-study-in-magic-and-religion-the-g"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "db6ad5b757331d8aace88b733f178385e4177faeb3a388d2105f4afcc96fdd5c",
+      "bytes": 19176667,
+      "key": "library/assets/db6ad5b757331d8aace88b733f178385e4177faeb3a388d2105f4afcc96fdd5c.pptx",
+      "url": "https://assets.acuity.institute/library/assets/db6ad5b757331d8aace88b733f178385e4177faeb3a388d2105f4afcc96fdd5c.pptx",
+      "legacyUrl": "/library/overviews/james-george-frazer-balder-the-beautiful-volume-i-a-study-in-magic-and-religion-the-g/db6ad5b75733.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-james-george-frazer-balder-the-beautiful-volume-i-a-study-in-magic-and-religion-the-g"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "0faefba67b1ec1288521605749df8bf29beb130fcd1f2774e3f13d524789719d",
+      "bytes": 11464841,
+      "key": "library/assets/0faefba67b1ec1288521605749df8bf29beb130fcd1f2774e3f13d524789719d.pdf",
+      "url": "https://assets.acuity.institute/library/assets/0faefba67b1ec1288521605749df8bf29beb130fcd1f2774e3f13d524789719d.pdf",
+      "legacyUrl": "/library/overviews/anonymous-english-translation-of-occult-sciences-manuscript-2026/0faefba67b1e.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-anonymous-english-translation-of-occult-sciences-manuscript-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "df8ec401d4fb67da9711fb4d4f4497d8384c6d02d0352da71afaf9f703457b90",
+      "bytes": 12214949,
+      "key": "library/assets/df8ec401d4fb67da9711fb4d4f4497d8384c6d02d0352da71afaf9f703457b90.pptx",
+      "url": "https://assets.acuity.institute/library/assets/df8ec401d4fb67da9711fb4d4f4497d8384c6d02d0352da71afaf9f703457b90.pptx",
+      "legacyUrl": "/library/overviews/anonymous-english-translation-of-occult-sciences-manuscript-2026/df8ec401d4fb.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-anonymous-english-translation-of-occult-sciences-manuscript-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "8d118de12193de40cf222a5f2bd6074a12fc899f9d96c40ad8a34c5ba9be1eb0",
+      "bytes": 17014276,
+      "key": "library/assets/8d118de12193de40cf222a5f2bd6074a12fc899f9d96c40ad8a34c5ba9be1eb0.pdf",
+      "url": "https://assets.acuity.institute/library/assets/8d118de12193de40cf222a5f2bd6074a12fc899f9d96c40ad8a34c5ba9be1eb0.pdf",
+      "legacyUrl": "/library/overviews/eliphas-levi-english-translation-of-transcendental-magic-volume-2-ritual-2026/8d118de12193.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-eliphas-levi-english-translation-of-transcendental-magic-volume-2-ritual-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "3ea78cd727e04fe29e4343cb6d676b08446d7454e71cdd5d230eba912f6cb454",
+      "bytes": 18637618,
+      "key": "library/assets/3ea78cd727e04fe29e4343cb6d676b08446d7454e71cdd5d230eba912f6cb454.pptx",
+      "url": "https://assets.acuity.institute/library/assets/3ea78cd727e04fe29e4343cb6d676b08446d7454e71cdd5d230eba912f6cb454.pptx",
+      "legacyUrl": "/library/overviews/eliphas-levi-english-translation-of-transcendental-magic-volume-2-ritual-2026/3ea78cd727e0.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-eliphas-levi-english-translation-of-transcendental-magic-volume-2-ritual-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "2da1f7dec9363396a4fb5f1f47b04059d0d24ee86f7df012f77e97781041550f",
+      "bytes": 20012615,
+      "key": "library/assets/2da1f7dec9363396a4fb5f1f47b04059d0d24ee86f7df012f77e97781041550f.pdf",
+      "url": "https://assets.acuity.institute/library/assets/2da1f7dec9363396a4fb5f1f47b04059d0d24ee86f7df012f77e97781041550f.pdf",
+      "legacyUrl": "/library/overviews/karolina-maria-kotkowska-massi-in-search-of-shambhala-konstantin-rudnev-s-esoteric-thought-2026/2da1f7dec936.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-karolina-maria-kotkowska-massi-in-search-of-shambhala-konstantin-rudnev-s-esoteric-thought-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "c7721f6f558f34ef3e49c757d57d86ea52fa3231445d9d674244cab615e26b1a",
+      "bytes": 21901097,
+      "key": "library/assets/c7721f6f558f34ef3e49c757d57d86ea52fa3231445d9d674244cab615e26b1a.pptx",
+      "url": "https://assets.acuity.institute/library/assets/c7721f6f558f34ef3e49c757d57d86ea52fa3231445d9d674244cab615e26b1a.pptx",
+      "legacyUrl": "/library/overviews/karolina-maria-kotkowska-massi-in-search-of-shambhala-konstantin-rudnev-s-esoteric-thought-2026/c7721f6f558f.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-karolina-maria-kotkowska-massi-in-search-of-shambhala-konstantin-rudnev-s-esoteric-thought-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "024a539da90708a2598d2ed8cf15474f1014c1dd502c9ba02dd02427e012fd99",
+      "bytes": 13843153,
+      "key": "library/assets/024a539da90708a2598d2ed8cf15474f1014c1dd502c9ba02dd02427e012fd99.pdf",
+      "url": "https://assets.acuity.institute/library/assets/024a539da90708a2598d2ed8cf15474f1014c1dd502c9ba02dd02427e012fd99.pdf",
+      "legacyUrl": "/library/overviews/william-godwin-lives-of-the-necromancers/024a539da907.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-william-godwin-lives-of-the-necromancers"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "7ba93f972d200e8c0cb3955039b9cf4a1ccec414ee0d14cb36e39ea3f4b07af1",
+      "bytes": 15215443,
+      "key": "library/assets/7ba93f972d200e8c0cb3955039b9cf4a1ccec414ee0d14cb36e39ea3f4b07af1.pptx",
+      "url": "https://assets.acuity.institute/library/assets/7ba93f972d200e8c0cb3955039b9cf4a1ccec414ee0d14cb36e39ea3f4b07af1.pptx",
+      "legacyUrl": "/library/overviews/william-godwin-lives-of-the-necromancers/7ba93f972d20.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-william-godwin-lives-of-the-necromancers"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "c34ebce1180df2e6727c2ebb20672d6a583b4d820794a7911a45c322fcf81954",
+      "bytes": 20403928,
+      "key": "library/assets/c34ebce1180df2e6727c2ebb20672d6a583b4d820794a7911a45c322fcf81954.pdf",
+      "url": "https://assets.acuity.institute/library/assets/c34ebce1180df2e6727c2ebb20672d6a583b4d820794a7911a45c322fcf81954.pdf",
+      "legacyUrl": "/library/overviews/mark-a-waddell-magic-science-and-religion-in-early-modern-europe-2021/c34ebce1180d.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-mark-a-waddell-magic-science-and-religion-in-early-modern-europe-2021"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "5351f8339fd76ebfd17445cf1563fd022f5804faa5947637d21e3891ab04f1ab",
+      "bytes": 22192580,
+      "key": "library/assets/5351f8339fd76ebfd17445cf1563fd022f5804faa5947637d21e3891ab04f1ab.pptx",
+      "url": "https://assets.acuity.institute/library/assets/5351f8339fd76ebfd17445cf1563fd022f5804faa5947637d21e3891ab04f1ab.pptx",
+      "legacyUrl": "/library/overviews/mark-a-waddell-magic-science-and-religion-in-early-modern-europe-2021/5351f8339fd7.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-mark-a-waddell-magic-science-and-religion-in-early-modern-europe-2021"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "bdc5189d21c2720a00280c39f53b2f2eb1516265f450a051ec2cfe3d18bd77de",
+      "bytes": 15395285,
+      "key": "library/assets/bdc5189d21c2720a00280c39f53b2f2eb1516265f450a051ec2cfe3d18bd77de.pdf",
+      "url": "https://assets.acuity.institute/library/assets/bdc5189d21c2720a00280c39f53b2f2eb1516265f450a051ec2cfe3d18bd77de.pdf",
+      "legacyUrl": "/library/overviews/harry-houdini-miracle-mongers-and-their-methods-a-complete-expose-of-the-modus/bdc5189d21c2.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-harry-houdini-miracle-mongers-and-their-methods-a-complete-expose-of-the-modus"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "48409aaebd566ac19749acf9789d856678c72aba8b22de43eb55f0361a6f95cd",
+      "bytes": 16640050,
+      "key": "library/assets/48409aaebd566ac19749acf9789d856678c72aba8b22de43eb55f0361a6f95cd.pptx",
+      "url": "https://assets.acuity.institute/library/assets/48409aaebd566ac19749acf9789d856678c72aba8b22de43eb55f0361a6f95cd.pptx",
+      "legacyUrl": "/library/overviews/harry-houdini-miracle-mongers-and-their-methods-a-complete-expose-of-the-modus/48409aaebd56.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-harry-houdini-miracle-mongers-and-their-methods-a-complete-expose-of-the-modus"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "6cd608e0f76b75303367c4dbb4a4cff7756824590531db1bd3cab53e228ae6c8",
+      "bytes": 11756288,
+      "key": "library/assets/6cd608e0f76b75303367c4dbb4a4cff7756824590531db1bd3cab53e228ae6c8.pdf",
+      "url": "https://assets.acuity.institute/library/assets/6cd608e0f76b75303367c4dbb4a4cff7756824590531db1bd3cab53e228ae6c8.pdf",
+      "legacyUrl": "/library/overviews/james-palaces-and-courts-of-the-exposition-a-handbook-of-the-architectu/6cd608e0f76b.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-james-palaces-and-courts-of-the-exposition-a-handbook-of-the-architectu"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "e00b446e4c2dfe45172ae4868fa5b0c5bb14380661629e58232d11d8e988036d",
+      "bytes": 12750959,
+      "key": "library/assets/e00b446e4c2dfe45172ae4868fa5b0c5bb14380661629e58232d11d8e988036d.pptx",
+      "url": "https://assets.acuity.institute/library/assets/e00b446e4c2dfe45172ae4868fa5b0c5bb14380661629e58232d11d8e988036d.pptx",
+      "legacyUrl": "/library/overviews/james-palaces-and-courts-of-the-exposition-a-handbook-of-the-architectu/e00b446e4c2d.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-james-palaces-and-courts-of-the-exposition-a-handbook-of-the-architectu"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "175f24087692fe8e0696279371c20bfefe6bcd7ab510a05abce42dd3be5bb8a9",
+      "bytes": 16289834,
+      "key": "library/assets/175f24087692fe8e0696279371c20bfefe6bcd7ab510a05abce42dd3be5bb8a9.pdf",
+      "url": "https://assets.acuity.institute/library/assets/175f24087692fe8e0696279371c20bfefe6bcd7ab510a05abce42dd3be5bb8a9.pdf",
+      "legacyUrl": "/library/overviews/james-george-frazer-the-golden-bough-a-study-of-magic-and-religion/175f24087692.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-james-george-frazer-the-golden-bough-a-study-of-magic-and-religion"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "8477157aac629396a1c0bbae23c5a1ee96008221254be6690feec81067455734",
+      "bytes": 17732770,
+      "key": "library/assets/8477157aac629396a1c0bbae23c5a1ee96008221254be6690feec81067455734.pptx",
+      "url": "https://assets.acuity.institute/library/assets/8477157aac629396a1c0bbae23c5a1ee96008221254be6690feec81067455734.pptx",
+      "legacyUrl": "/library/overviews/james-george-frazer-the-golden-bough-a-study-of-magic-and-religion/8477157aac62.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-james-george-frazer-the-golden-bough-a-study-of-magic-and-religion"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "51f27c8885f6f46e571362eed59fd44b8c7127042d6cbb85bbe857d7d53a4690",
+      "bytes": 20424100,
+      "key": "library/assets/51f27c8885f6f46e571362eed59fd44b8c7127042d6cbb85bbe857d7d53a4690.pdf",
+      "url": "https://assets.acuity.institute/library/assets/51f27c8885f6f46e571362eed59fd44b8c7127042d6cbb85bbe857d7d53a4690.pdf",
+      "legacyUrl": "/library/overviews/egil-asprem-the-problem-of-disenchantment-scientific-naturalism-and-esoteric-2014/51f27c8885f6.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-egil-asprem-the-problem-of-disenchantment-scientific-naturalism-and-esoteric-2014"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "76f7e78e1865c5ee29a1784aa3ced07be115130667171ffcb013ea37b394686d",
+      "bytes": 22354531,
+      "key": "library/assets/76f7e78e1865c5ee29a1784aa3ced07be115130667171ffcb013ea37b394686d.pptx",
+      "url": "https://assets.acuity.institute/library/assets/76f7e78e1865c5ee29a1784aa3ced07be115130667171ffcb013ea37b394686d.pptx",
+      "legacyUrl": "/library/overviews/egil-asprem-the-problem-of-disenchantment-scientific-naturalism-and-esoteric-2014/76f7e78e1865.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-egil-asprem-the-problem-of-disenchantment-scientific-naturalism-and-esoteric-2014"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "539048f824949294c1bfc07e4bb0f1b850743e2d7f473b4bd31120afb12024c6",
+      "bytes": 18520243,
+      "key": "library/assets/539048f824949294c1bfc07e4bb0f1b850743e2d7f473b4bd31120afb12024c6.pdf",
+      "url": "https://assets.acuity.institute/library/assets/539048f824949294c1bfc07e4bb0f1b850743e2d7f473b4bd31120afb12024c6.pdf",
+      "legacyUrl": "/library/overviews/james-dabney-mccabe-the-secrets-of-the-great-city-a-work-descriptive-of-the-virtues-a/539048f82494.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-james-dabney-mccabe-the-secrets-of-the-great-city-a-work-descriptive-of-the-virtues-a"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "87d5048b8ca5dbbf7f6c6e97538f6f794e1cabb0642481ab2a1b29ee74a9023d",
+      "bytes": 20115693,
+      "key": "library/assets/87d5048b8ca5dbbf7f6c6e97538f6f794e1cabb0642481ab2a1b29ee74a9023d.pptx",
+      "url": "https://assets.acuity.institute/library/assets/87d5048b8ca5dbbf7f6c6e97538f6f794e1cabb0642481ab2a1b29ee74a9023d.pptx",
+      "legacyUrl": "/library/overviews/james-dabney-mccabe-the-secrets-of-the-great-city-a-work-descriptive-of-the-virtues-a/87d5048b8ca5.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-james-dabney-mccabe-the-secrets-of-the-great-city-a-work-descriptive-of-the-virtues-a"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "bf2f450d422eac4170b24052ea730b31069357e57e6ed92c089644eb0e4eb776",
+      "bytes": 21172011,
+      "key": "library/assets/bf2f450d422eac4170b24052ea730b31069357e57e6ed92c089644eb0e4eb776.pdf",
+      "url": "https://assets.acuity.institute/library/assets/bf2f450d422eac4170b24052ea730b31069357e57e6ed92c089644eb0e4eb776.pdf",
+      "legacyUrl": "/library/overviews/john-m-taylor-the-witchcraft-delusion-in-colonial-connecticut-1647-1697/bf2f450d422e.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-john-m-taylor-the-witchcraft-delusion-in-colonial-connecticut-1647-1697"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "ad5f38aed5c6fbe2d1215b1e3476e36dc9283f2ec582410f54d2a7c9bbe98ee8",
+      "bytes": 22870510,
+      "key": "library/assets/ad5f38aed5c6fbe2d1215b1e3476e36dc9283f2ec582410f54d2a7c9bbe98ee8.pptx",
+      "url": "https://assets.acuity.institute/library/assets/ad5f38aed5c6fbe2d1215b1e3476e36dc9283f2ec582410f54d2a7c9bbe98ee8.pptx",
+      "legacyUrl": "/library/overviews/john-m-taylor-the-witchcraft-delusion-in-colonial-connecticut-1647-1697/ad5f38aed5c6.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-john-m-taylor-the-witchcraft-delusion-in-colonial-connecticut-1647-1697"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "ca8277753224121820045c96e697002ff2ecd2ef9260a81b7aa91b756ce82867",
+      "bytes": 20973386,
+      "key": "library/assets/ca8277753224121820045c96e697002ff2ecd2ef9260a81b7aa91b756ce82867.pdf",
+      "url": "https://assets.acuity.institute/library/assets/ca8277753224121820045c96e697002ff2ecd2ef9260a81b7aa91b756ce82867.pdf",
+      "legacyUrl": "/library/overviews/albert-gallatin-mackey-the-symbolism-of-freemasonry/ca8277753224.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-albert-gallatin-mackey-the-symbolism-of-freemasonry"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "df3b1adc2c8d14ee9bf2357caeeaf0c7c0ed77874e1ecd390c69caa4bc1b9323",
+      "bytes": 22590417,
+      "key": "library/assets/df3b1adc2c8d14ee9bf2357caeeaf0c7c0ed77874e1ecd390c69caa4bc1b9323.pptx",
+      "url": "https://assets.acuity.institute/library/assets/df3b1adc2c8d14ee9bf2357caeeaf0c7c0ed77874e1ecd390c69caa4bc1b9323.pptx",
+      "legacyUrl": "/library/overviews/albert-gallatin-mackey-the-symbolism-of-freemasonry/df3b1adc2c8d.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-albert-gallatin-mackey-the-symbolism-of-freemasonry"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "efd474cec0ee6f8660fdbb479d62467f53c0f76b134b41db23cbf7d56a9bc71f",
+      "bytes": 13584739,
+      "key": "library/assets/efd474cec0ee6f8660fdbb479d62467f53c0f76b134b41db23cbf7d56a9bc71f.pdf",
+      "url": "https://assets.acuity.institute/library/assets/efd474cec0ee6f8660fdbb479d62467f53c0f76b134b41db23cbf7d56a9bc71f.pdf",
+      "legacyUrl": "/library/overviews/christopher-melchert-before-sufism-early-islamic-renunciant-piety-2020/efd474cec0ee.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-christopher-melchert-before-sufism-early-islamic-renunciant-piety-2020"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "df33151d29283ebb1777b0deaa4f13db8284c0981c57c7d72ab8e69e5fd7cfe4",
+      "bytes": 14700791,
+      "key": "library/assets/df33151d29283ebb1777b0deaa4f13db8284c0981c57c7d72ab8e69e5fd7cfe4.pptx",
+      "url": "https://assets.acuity.institute/library/assets/df33151d29283ebb1777b0deaa4f13db8284c0981c57c7d72ab8e69e5fd7cfe4.pptx",
+      "legacyUrl": "/library/overviews/christopher-melchert-before-sufism-early-islamic-renunciant-piety-2020/df33151d2928.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-christopher-melchert-before-sufism-early-islamic-renunciant-piety-2020"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "a98f087cd479dc12cf814921d825baf0ea49d788c28f45dd13cb0d9192c106f8",
+      "bytes": 22402888,
+      "key": "library/assets/a98f087cd479dc12cf814921d825baf0ea49d788c28f45dd13cb0d9192c106f8.pdf",
+      "url": "https://assets.acuity.institute/library/assets/a98f087cd479dc12cf814921d825baf0ea49d788c28f45dd13cb0d9192c106f8.pdf",
+      "legacyUrl": "/library/overviews/nina-ivanivna-bilokopytova-from-islamic-mysticism-to-the-theory-of-syntopotentialism-the-for-2026/a98f087cd479.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-nina-ivanivna-bilokopytova-from-islamic-mysticism-to-the-theory-of-syntopotentialism-the-for-2026"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "880b9ab7b9e38b64cc4ae782305db37b4c48409394d3bcdc440950efb900d15c",
+      "bytes": 17327944,
+      "key": "library/assets/880b9ab7b9e38b64cc4ae782305db37b4c48409394d3bcdc440950efb900d15c.pdf",
+      "url": "https://assets.acuity.institute/library/assets/880b9ab7b9e38b64cc4ae782305db37b4c48409394d3bcdc440950efb900d15c.pdf",
+      "legacyUrl": "/library/overviews/maniri-letters-from-a-sufi-teacher/880b9ab7b9e3.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-maniri-letters-from-a-sufi-teacher"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "db8cf7bbf86897cab6d64962d99df7dfbac5cab2a23fe056ec8e2a5847763231",
+      "bytes": 18790214,
+      "key": "library/assets/db8cf7bbf86897cab6d64962d99df7dfbac5cab2a23fe056ec8e2a5847763231.pptx",
+      "url": "https://assets.acuity.institute/library/assets/db8cf7bbf86897cab6d64962d99df7dfbac5cab2a23fe056ec8e2a5847763231.pptx",
+      "legacyUrl": "/library/overviews/maniri-letters-from-a-sufi-teacher/db8cf7bbf868.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-maniri-letters-from-a-sufi-teacher"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "bcc8824f2aeccc66502d4a790dd1ee287a5806ece26b9d7d62cb16c40e5b1c0a",
+      "bytes": 20429815,
+      "key": "library/assets/bcc8824f2aeccc66502d4a790dd1ee287a5806ece26b9d7d62cb16c40e5b1c0a.pdf",
+      "url": "https://assets.acuity.institute/library/assets/bcc8824f2aeccc66502d4a790dd1ee287a5806ece26b9d7d62cb16c40e5b1c0a.pdf",
+      "legacyUrl": "/library/overviews/carl-w-ernst-refractions-of-islam-in-india-2016/bcc8824f2aec.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-carl-w-ernst-refractions-of-islam-in-india-2016"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "fea9ea458ed615a58bde42c5ad2c00f2770dba0f2896beb5d9dd641a9f27162e",
+      "bytes": 22337889,
+      "key": "library/assets/fea9ea458ed615a58bde42c5ad2c00f2770dba0f2896beb5d9dd641a9f27162e.pptx",
+      "url": "https://assets.acuity.institute/library/assets/fea9ea458ed615a58bde42c5ad2c00f2770dba0f2896beb5d9dd641a9f27162e.pptx",
+      "legacyUrl": "/library/overviews/carl-w-ernst-refractions-of-islam-in-india-2016/fea9ea458ed6.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-carl-w-ernst-refractions-of-islam-in-india-2016"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "6cd8b281dd4b1d7a8fb804dfd124dbd056ecf55f89e5e60a3bb70507b18464c9",
+      "bytes": 18348465,
+      "key": "library/assets/6cd8b281dd4b1d7a8fb804dfd124dbd056ecf55f89e5e60a3bb70507b18464c9.pdf",
+      "url": "https://assets.acuity.institute/library/assets/6cd8b281dd4b1d7a8fb804dfd124dbd056ecf55f89e5e60a3bb70507b18464c9.pdf",
+      "legacyUrl": "/library/overviews/c-h-a-bjerregaard-sufism-omar-khayyam-and-e-fitzgerald-1915/6cd8b281dd4b.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-c-h-a-bjerregaard-sufism-omar-khayyam-and-e-fitzgerald-1915"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "1396fc7d957012410224385b18bcda289b52b374efd4fa2f73fb782c32c16158",
+      "bytes": 19971036,
+      "key": "library/assets/1396fc7d957012410224385b18bcda289b52b374efd4fa2f73fb782c32c16158.pptx",
+      "url": "https://assets.acuity.institute/library/assets/1396fc7d957012410224385b18bcda289b52b374efd4fa2f73fb782c32c16158.pptx",
+      "legacyUrl": "/library/overviews/c-h-a-bjerregaard-sufism-omar-khayyam-and-e-fitzgerald-1915/1396fc7d9570.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-c-h-a-bjerregaard-sufism-omar-khayyam-and-e-fitzgerald-1915"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "c252737ce5c2dd7bb556a30793f95a3563a24fa75e804983d60c223860275560",
+      "bytes": 16520628,
+      "key": "library/assets/c252737ce5c2dd7bb556a30793f95a3563a24fa75e804983d60c223860275560.pdf",
+      "url": "https://assets.acuity.institute/library/assets/c252737ce5c2dd7bb556a30793f95a3563a24fa75e804983d60c223860275560.pdf",
+      "legacyUrl": "/library/overviews/maulana-jalal-al-din-rumi-the-festival-of-spring-from-the-divan-of-jelaleddin-rendered-in-e/c252737ce5c2.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-maulana-jalal-al-din-rumi-the-festival-of-spring-from-the-divan-of-jelaleddin-rendered-in-e"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "4eabfcf0294a6e2a0eab6ce0ecd1222862df10afe10125600e7dc916c14202e0",
+      "bytes": 17872618,
+      "key": "library/assets/4eabfcf0294a6e2a0eab6ce0ecd1222862df10afe10125600e7dc916c14202e0.pptx",
+      "url": "https://assets.acuity.institute/library/assets/4eabfcf0294a6e2a0eab6ce0ecd1222862df10afe10125600e7dc916c14202e0.pptx",
+      "legacyUrl": "/library/overviews/maulana-jalal-al-din-rumi-the-festival-of-spring-from-the-divan-of-jelaleddin-rendered-in-e/4eabfcf0294a.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-maulana-jalal-al-din-rumi-the-festival-of-spring-from-the-divan-of-jelaleddin-rendered-in-e"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "7bdf566d5051b276410cb09d27c2d950901d5be52be7b8f40f729d60f868b495",
+      "bytes": 16631467,
+      "key": "library/assets/7bdf566d5051b276410cb09d27c2d950901d5be52be7b8f40f729d60f868b495.pdf",
+      "url": "https://assets.acuity.institute/library/assets/7bdf566d5051b276410cb09d27c2d950901d5be52be7b8f40f729d60f868b495.pdf",
+      "legacyUrl": "/library/overviews/maulana-jalal-al-din-rumi-the-persian-mystics-jalalu-d-din-rumi/7bdf566d5051.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-maulana-jalal-al-din-rumi-the-persian-mystics-jalalu-d-din-rumi"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "3e0d1fabd75ad2aac30d0e9c380638c48afa23bbf13319bff53581c60ebaeb8a",
+      "bytes": 17928186,
+      "key": "library/assets/3e0d1fabd75ad2aac30d0e9c380638c48afa23bbf13319bff53581c60ebaeb8a.pptx",
+      "url": "https://assets.acuity.institute/library/assets/3e0d1fabd75ad2aac30d0e9c380638c48afa23bbf13319bff53581c60ebaeb8a.pptx",
+      "legacyUrl": "/library/overviews/maulana-jalal-al-din-rumi-the-persian-mystics-jalalu-d-din-rumi/3e0d1fabd75a.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-maulana-jalal-al-din-rumi-the-persian-mystics-jalalu-d-din-rumi"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pdf",
+      "sha256": "d0cb357e203d07acf3cfedbcd4884209ed9129ce2b92d10d64f44b339d436e1f",
+      "bytes": 20603675,
+      "key": "library/assets/d0cb357e203d07acf3cfedbcd4884209ed9129ce2b92d10d64f44b339d436e1f.pdf",
+      "url": "https://assets.acuity.institute/library/assets/d0cb357e203d07acf3cfedbcd4884209ed9129ce2b92d10d64f44b339d436e1f.pdf",
+      "legacyUrl": "/library/overviews/omar-khayyam-the-sufistic-quatrains-of-omar-khayyam/d0cb357e203d.pdf",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-omar-khayyam-the-sufistic-quatrains-of-omar-khayyam"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
+    },
+    {
+      "format": "pptx",
+      "sha256": "88f6fea1163733fd6f310964f8df0c356361818d90e8bf47c5974b44a5eab3a7",
+      "bytes": 22538387,
+      "key": "library/assets/88f6fea1163733fd6f310964f8df0c356361818d90e8bf47c5974b44a5eab3a7.pptx",
+      "url": "https://assets.acuity.institute/library/assets/88f6fea1163733fd6f310964f8df0c356361818d90e8bf47c5974b44a5eab3a7.pptx",
+      "legacyUrl": "/library/overviews/omar-khayyam-the-sufistic-quatrains-of-omar-khayyam/88f6fea11637.pptx",
+      "visibility": "public",
+      "role": "visual-overview",
+      "recordIds": [
+        "overview-omar-khayyam-the-sufistic-quatrains-of-omar-khayyam"
+      ],
+      "status": "verified",
+      "verifiedAt": "2026-12-28T21:25:03.126692+00:00",
+      "verification": "independent GET byte count and SHA-256",
+      "mcpUse": "personal_use"
     }
   ],
-  "release": "2026-12-27-r2-v13",
+  "release": "2026-12-28-r2-v14",
   "publication": {
-    "confirmedAt": "2026-12-27T20:38:53.787523+00:00",
-    "scope": "1,126 spoken synopses and 109 visual overviews for existing Library records."
+    "confirmedAt": "2026-12-28T21:25:03.126692+00:00",
+    "scope": "81 visual overviews and four companion PowerPoints for existing Library records."
   }
 }
