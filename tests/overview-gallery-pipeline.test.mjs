@@ -168,3 +168,74 @@ print(json.dumps(out))
     ], { stdio: 'pipe' });
   });
 });
+
+test('Pipeline exports first-slide 1280x720 PNG and hydrates missing cache tiles from local strips without reading PDFs', (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acuity-gallery-hydrate-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+
+  const pdfDir = path.join(tmp, 'pdfs');
+  const artDir = path.join(tmp, 'art');
+  const cacheDir = path.join(tmp, 'cache');
+  const pngDir = path.join(tmp, 'first-slides');
+  fs.mkdirSync(pdfDir, { recursive: true });
+
+  const tempPdf = path.join(tmp, 'raw.pdf');
+  const paletteSlides = ['#1d3557', '#457b9d', '#2a9d8f', '#e9c46a'];
+  makeSyntheticPdf(tempPdf, paletteSlides);
+  const bytes = fs.readFileSync(tempPdf);
+  const sha = createHash('sha256').update(bytes).digest('hex');
+  fs.writeFileSync(path.join(pdfDir, `${sha}.pdf`), bytes);
+
+  const overviewsPath = path.join(tmp, 'overviews.json');
+  const cataloguePath = path.join(tmp, 'catalogue.json');
+  const registryPath = path.join(tmp, 'registry.json');
+  const manifestPath = path.join(tmp, 'manifest.json');
+  const clientManifestPath = path.join(tmp, 'client-manifest.json');
+
+  fs.writeFileSync(overviewsPath, JSON.stringify({
+    version: 1,
+    overviews: [{
+      id: 'overview-png-hydrate',
+      title: 'PNG Hydrate Test — visual overview',
+      sourceBookIds: ['png-hydrate'],
+      resourceRole: 'visual-overview',
+      language: 'English',
+      pages: paletteSlides.length,
+      imageOnly: true,
+      assets: [{ format: 'pdf', url: `/library/overviews/png-hydrate/${sha.slice(0, 12)}.pdf`, bytes: bytes.length, sha256: sha }],
+    }],
+  }));
+  fs.writeFileSync(cataloguePath, '[]');
+  fs.writeFileSync(registryPath, JSON.stringify({ version: 1, assets: [] }));
+
+  const baseArgs = [
+    SCRIPT,
+    '--overviews', overviewsPath,
+    '--catalogue', cataloguePath,
+    '--registry', registryPath,
+    '--manifest', manifestPath,
+    '--client-manifest', clientManifestPath,
+    '--local-art-dir', artDir,
+    '--cache-dir', cacheDir,
+    '--strips-only',
+  ];
+
+  execFileSync('python3', [...baseArgs, '--local-pdf-dir', pdfDir, '--export-first-slide-png-dir', pngDir], { encoding: 'utf8' });
+
+  const pngPath = path.join(pngDir, `${sha}.png`);
+  assert.ok(fs.existsSync(pngPath), 'Expected exported Slide 1 PNG');
+  const pngDims = JSON.parse(execFileSync('python3', [
+    '-c',
+    'from PIL import Image; import json, sys; im = Image.open(sys.argv[1]); print(json.dumps([im.format, list(im.size)]))',
+    pngPath,
+  ], { encoding: 'utf8' }));
+  assert.deepEqual(pngDims, ['PNG', [1280, 720]]);
+
+  // Delete cacheDir and remove PDFs entirely: rerun must hydrate tile from strip/<sha>.webp with pending: 0.
+  fs.rmSync(cacheDir, { recursive: true, force: true });
+  fs.rmSync(pdfDir, { recursive: true, force: true });
+  const rerunOut = execFileSync('python3', baseArgs, { encoding: 'utf8' });
+  assert.match(rerunOut, /"pending": 0/);
+  assert.ok(fs.existsSync(path.join(cacheDir, 'tiles', `${sha}.webp`)), 'Expected hydrated tile in cacheDir');
+});
+

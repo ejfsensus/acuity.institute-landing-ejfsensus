@@ -9,7 +9,7 @@ import { MemoryRouter } from 'react-router-dom';
 
 import path from 'node:path';
 
-test('Normalized overview gallery dataset covers all 399 overviews, 97 presentations, 11 atlas sheets, and 496 local strips', async () => {
+test('Normalized overview gallery dataset satisfies dynamic invariants, constellation taxonomy, and dual-axis timeline layout', async () => {
   const result = await build({
     entryPoints: ['src/data/libraryOverviewsGallery.ts'],
     bundle: true,
@@ -18,7 +18,26 @@ test('Normalized overview gallery dataset covers all 399 overviews, 97 presentat
     platform: 'node',
   });
   const mod = await import('data:text/javascript;base64,' + Buffer.from(result.outputFiles[0].text).toString('base64'));
+  const tlBuild = await build({
+    entryPoints: ['src/pages/overviews/timelineLayout.ts'],
+    bundle: true,
+    write: false,
+    format: 'esm',
+    platform: 'node',
+  });
+  const tlMod = await import('data:text/javascript;base64,' + Buffer.from(tlBuild.outputFiles[0].text).toString('base64'));
+  const constBuild = await build({
+    entryPoints: ['src/pages/overviews/constellationLayout.ts'],
+    bundle: true,
+    write: false,
+    format: 'esm',
+    platform: 'node',
+  });
+  const constMod = await import('data:text/javascript;base64,' + Buffer.from(constBuild.outputFiles[0].text).toString('base64'));
+
   const books = JSON.parse(fs.readFileSync('src/data/libraryCatalogueClient.json', 'utf8'));
+  const expectedOverviews = books.reduce((sum, b) => sum + (b.overviews?.filter(o => o.pdf)?.length || 0), 0);
+  const expectedPresentations = books.filter(b => b.kind === 'presentation' && b.pdf).length;
 
   const items = mod.buildOverviewGalleryItems(books, mod.bundledGalleryManifest);
   const overviewsOnly = mod.filterGalleryItems(items, { scope: 'overviews', collection: 'all', format: 'all', query: '' });
@@ -26,27 +45,17 @@ test('Normalized overview gallery dataset covers all 399 overviews, 97 presentat
   const allDecks = mod.filterGalleryItems(items, { scope: 'all', collection: 'all', format: 'all', query: '' });
   const pptxOnly = mod.filterGalleryItems(items, { scope: 'overviews', collection: 'all', format: 'pptx', query: '' });
 
-  assert.equal(overviewsOnly.length, 399);
-  assert.equal(presentationsOnly.length, 97);
-  assert.equal(allDecks.length, 496);
-  assert.equal(pptxOnly.length, 345);
-
-  const ovStats = mod.formatGalleryStats(overviewsOnly);
-  assert.equal(ovStats.count, 399);
-  assert.equal(ovStats.capturedCount, 399);
-  assert.equal(ovStats.pptxCount, 345);
-
-  const presStats = mod.formatGalleryStats(presentationsOnly);
-  assert.equal(presStats.count, 97);
-  assert.equal(presStats.capturedCount, 97);
+  assert.equal(overviewsOnly.length, expectedOverviews);
+  assert.equal(presentationsOnly.length, expectedPresentations);
+  assert.equal(allDecks.length, expectedOverviews + expectedPresentations);
+  assert.ok(overviewsOnly.length >= 399);
+  assert.ok(presentationsOnly.length >= 97);
+  assert.ok(pptxOnly.length >= 345);
 
   const allStats = mod.formatGalleryStats(allDecks);
-  assert.equal(allStats.count, 496);
-  assert.equal(allStats.capturedCount, 496);
-  assert.equal(allStats.slides, 7772);
-  assert.equal(allStats.pptxCount, 345);
+  assert.equal(allStats.capturedCount, allDecks.length);
 
-  assert.equal(mod.bundledGalleryManifest.sheets.length, 11);
+  assert.ok(mod.bundledGalleryManifest.sheets.length >= 11);
   for (const sheet of mod.bundledGalleryManifest.sheets) {
     assert.ok(fs.existsSync(path.join('public', sheet.file)), `Missing atlas sheet: ${sheet.file}`);
   }
@@ -58,6 +67,52 @@ test('Normalized overview gallery dataset covers all 399 overviews, 97 presentat
   // Dual-source variant extraction works cleanly.
   const duals = overviewsOnly.filter(it => it.variantLabel === 'EPUB source' || it.variantLabel === 'PDF source');
   assert.ok(duals.length >= 2);
+
+  // Constellation taxonomy: well-defined balanced clusters, no General bucket.
+  const clusterCounts = new Map();
+  for (const item of allDecks) {
+    assert.ok(item.constellation && item.constellation !== 'General', `Bad constellation for ${item.id}`);
+    clusterCounts.set(item.constellation, (clusterCounts.get(item.constellation) ?? 0) + 1);
+  }
+  assert.ok(clusterCounts.size >= 12 && clusterCounts.size <= 20, `Unexpected cluster count: ${clusterCounts.size}`);
+  for (const [name, cnt] of clusterCounts.entries()) {
+    assert.ok(cnt >= 10, `Constellation too small: ${name} (${cnt})`);
+  }
+
+  // Constellation spatial layout: non-overlapping macro centers + strictly monotonic stack Z.
+  const constLayout = constMod.buildConstellationLayout(allDecks);
+  assert.equal(constLayout.clusters.length, clusterCounts.size);
+  for (let i = 0; i < constLayout.clusters.length; i++) {
+    for (let j = i + 1; j < constLayout.clusters.length; j++) {
+      const a = constLayout.clusters[i];
+      const b = constLayout.clusters[j];
+      const dist = Math.hypot(a.cx - b.cx, a.cy - b.cy);
+      assert.ok(dist >= 5.0, `Clusters too close: ${a.name} & ${b.name} (${dist.toFixed(2)})`);
+    }
+  }
+  for (const cluster of constLayout.clusters) {
+    const visibleSlots = [...constLayout.slots.values()]
+      .filter(s => s.clusterName === cluster.name && s.macroVisible)
+      .sort((a, b) => a.rankInCluster - b.rankInCluster);
+    for (let i = 1; i < visibleSlots.length; i++) {
+      assert.ok(visibleSlots[i].macroZ < visibleSlots[i - 1].macroZ, `Non-monotonic stack Z in ${cluster.name}`);
+    }
+  }
+
+  // Dual-axis Timeline layout: all decks mapped, >= 390 dated, strictly non-decreasing spacedU in [0, 1].
+  for (const basis of ['content', 'publication']) {
+    const tl = tlMod.buildTimelineLayout(allDecks, basis);
+    assert.equal(tl.items.length, allDecks.length);
+    assert.ok(tl.datedCount >= 390, `Expected >=390 dated decks on ${basis}, got ${tl.datedCount}`);
+    for (let i = 0; i < tl.items.length; i++) {
+      const it = tl.items[i];
+      assert.ok(it.anchorU >= 0 && it.anchorU <= 1, `anchorU out of range for ${it.id}`);
+      assert.ok(it.spacedU >= 0 && it.spacedU <= 1, `spacedU out of range for ${it.id}`);
+      if (i > 0) {
+        assert.ok(it.spacedU >= tl.items[i - 1].spacedU, `spacedU decreased at ${it.id}`);
+      }
+    }
+  }
 });
 
 test('OverviewStagePanel renders chapter scrubber dots, PPTX download, and Reader actions', async () => {

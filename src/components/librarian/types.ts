@@ -18,7 +18,7 @@ export type LibrarianRecordSummary = {
 export type LibrarianContext = {
   route: 'library-browse' | 'library-timeline' | 'library-overviews' | 'library-record' | 'library-collection' | 'library-mcp';
   url: string;
-  view?: 'grid' | 'list' | 'saved' | 'classic' | 'atlas' | 'journey' | 'covers' | 'world' | 'exhibition' | 'constellations' | 'index';
+  view?: 'grid' | 'list' | 'saved' | 'classic' | 'atlas' | 'journey' | 'covers' | 'world' | 'exhibition' | 'timeline' | 'constellations' | 'index';
   timelineMode?: 'content' | 'publication';
   period?: string;
   collection?: string;

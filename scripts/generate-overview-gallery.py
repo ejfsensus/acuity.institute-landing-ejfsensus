@@ -463,6 +463,56 @@ def build_client_manifest(full: dict[str, Any]) -> dict[str, Any]:
     return {"version": 1, "sheets": sheets, "items": items}
 
 
+def hydrate_missing_tiles_from_art(
+    items: dict[str, dict[str, Any]],
+    tiles_dir: pathlib.Path,
+    local_art_dir: pathlib.Path,
+    existing_sheets: list[dict[str, Any]],
+) -> int:
+    """Rebuild missing cached 480x270 cover tiles from committed strip/atlas WebPs (zero R2 downloads)."""
+    tiles_dir.mkdir(parents=True, exist_ok=True)
+    atlas_cache: dict[int, Image.Image] = {}
+    hydrated = 0
+    try:
+        for sha, entry in items.items():
+            tile_path = tiles_dir / f"{sha}.webp"
+            if tile_path.is_file():
+                continue
+            strip_path = local_art_dir / "strip" / f"{sha}.webp"
+            if strip_path.is_file():
+                with Image.open(strip_path) as strip_im:
+                    cell = strip_im.convert("RGB").crop((0, 0, STRIP_CELL_W, STRIP_CELL_H))
+                    tile = fit_to_canvas(cell, TILE_W, TILE_H)
+                    tile_path.write_bytes(encode_webp(tile, quality=80, method=4))
+                    hydrated += 1
+                continue
+            sheet_idx = entry.get("sheet")
+            tile_idx = entry.get("tile")
+            if (
+                isinstance(sheet_idx, int)
+                and isinstance(tile_idx, int)
+                and 0 <= sheet_idx < len(existing_sheets)
+            ):
+                sheet = existing_sheets[sheet_idx]
+                sheet_name = pathlib.Path(str(sheet.get("file", ""))).name
+                sheet_path = local_art_dir / sheet_name
+                if sheet_name and sheet_path.is_file():
+                    if sheet_idx not in atlas_cache:
+                        with Image.open(sheet_path) as atlas_im:
+                            atlas_cache[sheet_idx] = atlas_im.convert("RGB").copy()
+                    cols = int(sheet.get("cols") or ATLAS_COLS)
+                    col = tile_idx % cols
+                    row = tile_idx // cols
+                    box = (col * TILE_W, row * TILE_H, (col + 1) * TILE_W, (row + 1) * TILE_H)
+                    tile = atlas_cache[sheet_idx].crop(box)
+                    tile_path.write_bytes(encode_webp(tile, quality=80, method=4))
+                    hydrated += 1
+    finally:
+        for im in atlas_cache.values():
+            im.close()
+    return hydrated
+
+
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--overviews", default=DEFAULT_OVERVIEWS)
@@ -473,6 +523,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--local-art-dir", default=DEFAULT_LOCAL_ART_DIR)
     ap.add_argument("--cache-dir", default=DEFAULT_CACHE_DIR)
     ap.add_argument("--local-pdf-dir", default="", help="Optional directory containing <sha256>.pdf files")
+    ap.add_argument("--export-first-slide-png-dir", default="", help="Optional directory to write <sha256>.png (1280x720) for Slide 1 of newly captured decks")
     ap.add_argument("--base-url", default=DEFAULT_BASE_URL)
     ap.add_argument("--include-presentations", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
@@ -499,6 +550,7 @@ def main() -> int:
     cache_dir = pathlib.Path(args.cache_dir)
     tiles_dir = cache_dir / "tiles"
     local_pdf_dir = pathlib.Path(args.local_pdf_dir) if args.local_pdf_dir.strip() else None
+    export_png_dir = pathlib.Path(args.export_first_slide_png_dir) if args.export_first_slide_png_dir.strip() else None
 
     decks = load_decks(overviews_path, catalogue_path, registry_path, args.include_presentations)
     if args.ids.strip():
@@ -508,6 +560,9 @@ def main() -> int:
     strip_filter = {item.strip() for item in args.strip_ids.split(",") if item.strip()}
     manifest = load_manifest(manifest_path)
     items: dict[str, dict[str, Any]] = manifest["items"]
+
+    if not args.dry_run:
+        hydrate_missing_tiles_from_art(items, tiles_dir, local_art_dir, manifest.get("sheets", []))
 
     pending: list[dict[str, Any]] = []
     for deck in decks:
@@ -520,7 +575,9 @@ def main() -> int:
                 existing.pop("heroUrl", None)
             if strip_file.is_file():
                 existing["stripUrl"] = f"/library/overview-art/strip/{sha}.webp"
-        has_tile = (tiles_dir / f"{sha}.webp").is_file()
+        has_tile = (tiles_dir / f"{sha}.webp").is_file() or (
+            args.dry_run and existing is not None and (strip_file.is_file() or "sheet" in existing)
+        )
         needs_hero = args.emit_local_strips or (deck["id"] in strip_filter)
         needs_strip = needs_hero or args.strips_only
         has_local_assets = (not needs_strip or strip_file.is_file()) and (not needs_hero or hero_file.is_file())
@@ -584,6 +641,10 @@ def main() -> int:
             strip_sha = hashlib.sha256(strip_bytes).hexdigest()
 
             (tiles_dir / f"{sha}.webp").write_bytes(tile_bytes)
+
+            if export_png_dir:
+                export_png_dir.mkdir(parents=True, exist_ok=True)
+                hero_img.save(export_png_dir / f"{sha}.png", format="PNG")
 
             emit_hero = args.emit_local_strips or (deck["id"] in strip_filter)
             emit_strip = emit_hero or args.strips_only

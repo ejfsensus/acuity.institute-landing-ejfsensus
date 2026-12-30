@@ -1,6 +1,10 @@
 import { startTransition, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
   Compass,
   Globe,
   Hexagon,
@@ -29,6 +33,7 @@ import {
   type GalleryMode,
   type GalleryScope,
   type OverviewGalleryItem,
+  type TimelineBasis,
 } from '../data/libraryOverviewsGallery';
 import AudioPlayerModal from '../components/AudioPlayerModal';
 import PdfReader from '../components/PdfReader';
@@ -36,6 +41,8 @@ import { stopSynopsis } from '../components/synopsisPlayer';
 import { useOptionalLibrarian } from '../components/librarian/LibrarianContext';
 import OverviewWorldCanvas from './overviews/OverviewWorldCanvas';
 import OverviewStagePanel from './overviews/OverviewStagePanel';
+import { type ConstellationCluster } from './overviews/constellationLayout';
+import { buildTimelineLayout } from './overviews/timelineLayout';
 import { startLiveSlideSampler } from './overviews/liveSlideSampler';
 import '../components/library.css';
 import './libraryOverviewsGallery.css';
@@ -43,7 +50,8 @@ import './libraryOverviewsGallery.css';
 const numberFmt = new Intl.NumberFormat('en');
 
 function parseMode(raw: string | null): GalleryMode {
-  return raw === 'exhibition' || raw === 'constellations' ? raw : 'world';
+  if (raw === 'exhibition' || raw === 'timeline' || raw === 'constellations') return raw;
+  return 'world';
 }
 
 function recordSummary(item: OverviewGalleryItem) {
@@ -114,12 +122,17 @@ export default function LibraryOverviewsGalleryPage() {
   const [books, setBooks] = useState(bundledBooks);
   const [searchParams, setSearchParams] = useSearchParams();
   const [hoveredItem, setHoveredItem] = useState<OverviewGalleryItem | null>(null);
+  const [hoveredCluster, setHoveredCluster] = useState<ConstellationCluster | null>(null);
+  const [centerItem, setCenterItem] = useState<OverviewGalleryItem | null>(null);
+  const [expandedConstellation, setExpandedConstellation] = useState<string | null>(null);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
   const [indexOpen, setIndexOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [audioOpen, setAudioOpen] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
   const [zoomSignal, setZoomSignal] = useState({ delta: 0, seq: 0 });
+  const [timelineJumpSignal, setTimelineJumpSignal] = useState({ u: 0.48, seq: 0 });
+  const [exhibitionStepSignal, setExhibitionStepSignal] = useState({ delta: 0, seq: 0 });
   const [slideIndex, setSlideIndex] = useState(0);
 
   // Live PDF.js chapter sampler state for uncaptured decks focused on Stage.
@@ -149,6 +162,7 @@ export default function LibraryOverviewsGalleryPage() {
   }, []);
 
   const mode = parseMode(searchParams.get('mode'));
+  const timelineBasis: TimelineBasis = searchParams.get('basis') === 'publication' ? 'publication' : 'content';
   const scopeParam = searchParams.get('scope');
   const scope: GalleryScope =
     scopeParam === 'overviews' ? 'overviews' : scopeParam === 'presentations' ? 'presentations' : 'all';
@@ -167,6 +181,17 @@ export default function LibraryOverviewsGalleryPage() {
     [allItems, scope, collection, format, deferredQuery],
   );
   const stats = useMemo(() => formatGalleryStats(filteredItems), [filteredItems]);
+  const timelineBands = useMemo(
+    () => (mode === 'timeline' ? buildTimelineLayout(filteredItems, timelineBasis).bands : []),
+    [mode, filteredItems, timelineBasis],
+  );
+  const expandedClusterCount = useMemo(
+    () =>
+      expandedConstellation
+        ? filteredItems.filter(it => (it.constellation || it.collection) === expandedConstellation).length
+        : 0,
+    [expandedConstellation, filteredItems],
+  );
 
   const focusedItem = useMemo(
     () => (focusedId ? allItems.find(it => it.id === focusedId) ?? null : null),
@@ -179,6 +204,13 @@ export default function LibraryOverviewsGalleryPage() {
   }, [filteredItems, focusedItem]);
 
   const readerOpen = Boolean(focusedItem && (readerParam === 'present' || readerParam === 'pdf'));
+
+  // Collapse constellation expansion whenever mode or filters change.
+  useEffect(() => {
+    setExpandedConstellation(null);
+    setHoveredCluster(null);
+    setHoveredItem(null);
+  }, [mode, scope, collection, format, deferredQuery]);
 
   const updateParams = useCallback(
     (changes: Record<string, string | null>, replace = false) => {
@@ -216,7 +248,6 @@ export default function LibraryOverviewsGalleryPage() {
     updateParams({ overview: null, reader: null, slide: null });
   }, [updateParams]);
 
-  // Trigger cancellable live PDF.js sampling when focusing an uncaptured deck or clicking manual load.
   const triggerLiveSample = useCallback((item: OverviewGalleryItem) => {
     samplerCancelRef.current?.();
     setLiveCanvas(null);
@@ -255,9 +286,9 @@ export default function LibraryOverviewsGalleryPage() {
       samplerCancelRef.current?.();
       samplerCancelRef.current = null;
     };
-  }, [focusedItem?.id, focusedItem?.stripUrl]);
+  }, [focusedItem]);
 
-  // Global keyboard shortcuts: '/' focuses search, Escape closes Reader/Index/Stage, Arrows scrub chapters on Stage.
+  // Global keyboard shortcuts: '/' focuses search, Escape unwinds Reader/Index/Stage/Constellation, Arrows scrub chapters on Stage.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (readerOpen || audioOpen) return;
@@ -271,6 +302,7 @@ export default function LibraryOverviewsGalleryPage() {
       } else if (e.key === 'Escape') {
         if (indexOpen) setIndexOpen(false);
         else if (focusedItem) closeStage();
+        else if (expandedConstellation) setExpandedConstellation(null);
       } else if (focusedItem) {
         const maxSlide = Math.max(0, (focusedItem.samplePages.length || 1) - 1);
         const hasStrip = Boolean(focusedItem.stripUrl || liveVersion > 0);
@@ -280,7 +312,7 @@ export default function LibraryOverviewsGalleryPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [readerOpen, audioOpen, indexOpen, focusedItem, closeStage, liveVersion]);
+  }, [readerOpen, audioOpen, indexOpen, focusedItem, expandedConstellation, closeStage, liveVersion]);
 
   useEffect(() => {
     if (readerOpen || audioOpen) stopSynopsis();
@@ -298,12 +330,13 @@ export default function LibraryOverviewsGalleryPage() {
       route: 'library-overviews',
       url: window.location.href,
       view: webglUnavailable || indexOpen ? 'index' : mode,
+      timelineMode: mode === 'timeline' ? timelineBasis : undefined,
       collection: collection === 'all' ? undefined : collection,
       format: format === 'all' ? undefined : format,
       searchQuery: deferredQuery.trim() || undefined,
       record: focusedItem ? recordSummary(focusedItem) : undefined,
     });
-  }, [setLibrarianContext, webglUnavailable, indexOpen, mode, collection, format, deferredQuery, focusedItem]);
+  }, [setLibrarianContext, webglUnavailable, indexOpen, mode, timelineBasis, collection, format, deferredQuery, focusedItem]);
 
   useEffect(() => {
     if (!setLibrarianSuppressed) return;
@@ -339,6 +372,9 @@ export default function LibraryOverviewsGalleryPage() {
     }
   };
 
+  const activeDateFor = (item: OverviewGalleryItem) =>
+    timelineBasis === 'publication' ? item.publicationDateLabel : item.contentDateLabel;
+
   return (
     <div className={`overview-gallery-shell ${focusedItem ? 'is-stage-open' : ''}`}>
       <a className="overview-skip" href="#overview-index-trigger">
@@ -352,14 +388,21 @@ export default function LibraryOverviewsGalleryPage() {
           allItems={allItems}
           manifest={bundledGalleryManifest}
           mode={mode}
+          timelineBasis={timelineBasis}
+          expandedConstellation={expandedConstellation}
           focusedItem={focusedItem}
           slideIndex={slideIndex}
           liveStripCanvas={liveCanvas}
           liveStripVersion={liveVersion}
           resetSignal={resetSignal}
           zoomSignal={zoomSignal}
+          timelineJumpSignal={timelineJumpSignal}
+          exhibitionStepSignal={exhibitionStepSignal}
           onSelectItem={selectItem}
           onHoverItem={setHoveredItem}
+          onHoverClusterChange={setHoveredCluster}
+          onExpandConstellation={setExpandedConstellation}
+          onCenterItemChange={setCenterItem}
           onWebglUnavailable={() => setWebglUnavailable(true)}
         />
       ) : (
@@ -437,6 +480,56 @@ export default function LibraryOverviewsGalleryPage() {
         </div>
       </header>
 
+      {/* Timeline Top Sub-Bar: Date Basis Toggle + Era Quick Jumps */}
+      {mode === 'timeline' && !focusedItem && !webglUnavailable && (
+        <nav className="overview-timeline-bar" aria-label="Timeline controls">
+          <div className="overview-timeline-basis" role="group" aria-label="Date basis">
+            <button
+              type="button"
+              aria-pressed={timelineBasis === 'content'}
+              onClick={() => updateParams({ basis: null })}
+            >
+              Era covered
+            </button>
+            <button
+              type="button"
+              aria-pressed={timelineBasis === 'publication'}
+              onClick={() => updateParams({ basis: 'publication' })}
+            >
+              Publication
+            </button>
+          </div>
+          <div className="overview-timeline-eras">
+            {timelineBands.map(band => (
+              <button
+                key={band.id}
+                type="button"
+                title={`${band.label} (${band.count} decks)`}
+                onClick={() => setTimelineJumpSignal(prev => ({ u: band.uMid, seq: prev.seq + 1 }))}
+              >
+                {band.shortLabel}
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
+
+      {/* Expanded Constellation Breadcrumb */}
+      {mode === 'constellations' && expandedConstellation && !focusedItem && !webglUnavailable && (
+        <div className="overview-constellation-breadcrumb" role="region" aria-label="Expanded constellation">
+          <button
+            type="button"
+            className="overview-breadcrumb-back"
+            onClick={() => setExpandedConstellation(null)}
+          >
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>All constellations</span>
+          </button>
+          <span className="overview-breadcrumb-title">{expandedConstellation}</span>
+          <span className="overview-breadcrumb-count">{expandedClusterCount} decks</span>
+        </div>
+      )}
+
       {/* Collapsible Filter Popover */}
       {filtersOpen && (
         <div id="overview-filter-popover" className="overview-filter-popover" role="region" aria-label="Gallery filters">
@@ -507,24 +600,99 @@ export default function LibraryOverviewsGalleryPage() {
         </div>
       )}
 
-      {/* Semantic H1 (visually restrained museum caption when browsing macro space) */}
-      {!focusedItem && !webglUnavailable && (
+      {/* World & Constellations Hover Descriptor Card */}
+      {!focusedItem && !webglUnavailable && (mode === 'world' || mode === 'constellations') && (
         <div className="overview-hero-caption" aria-hidden="false">
           <h1 className="sr-only">Visual Overviews Gallery — Acuity Open Library</h1>
-          {hoveredItem ? (
-            <div className="overview-hover-readout">
+          {mode === 'constellations' && !expandedConstellation && hoveredCluster ? (
+            <div className="overview-hover-card">
               <span className="overview-hover-eyebrow">
-                {hoveredItem.collection} · {hoveredItem.pages} slides
+                {hoveredCluster.domain} · {hoveredCluster.count} decks
+              </span>
+              <strong>{hoveredCluster.name}</strong>
+              {hoveredCluster.sampleTitles.length > 0 && (
+                <p className="overview-hover-desc">{hoveredCluster.sampleTitles.join(' · ')}</p>
+              )}
+              <span className="overview-hover-cta">Click constellation to expand</span>
+            </div>
+          ) : hoveredItem ? (
+            <div className="overview-hover-card">
+              <span className="overview-hover-eyebrow">
+                {hoveredItem.constellation}
+                {hoveredItem.dateLabel ? ` · ${hoveredItem.dateLabel}` : hoveredItem.period ? ` · ${hoveredItem.period}` : ''}
+                {' · '}
+                {hoveredItem.pages} slides
                 {hoveredItem.pptx ? ' · PDF + PPTX' : ' · PDF'}
               </span>
               <strong dir="auto">{hoveredItem.title}</strong>
+              {hoveredItem.author && hoveredItem.author !== 'Unknown' && (
+                <span className="overview-hover-author">{hoveredItem.author}</span>
+              )}
+              {hoveredItem.description && <p className="overview-hover-desc">{hoveredItem.description}</p>}
             </div>
           ) : (
             <p className="overview-hint">
-              Drag to wander · Scroll to {mode === 'exhibition' ? 'browse decks' : 'drift'} · Select a plate to inspect slides
+              {mode === 'constellations'
+                ? expandedConstellation
+                  ? 'Scroll to zoom · Click a deck to inspect slides · Click empty space to return'
+                  : 'Scroll to zoom · Click any constellation pile to expand its decks'
+                : 'Drag to pan · Scroll to zoom · Hover for description · Click a plate to inspect slides'}
             </p>
           )}
         </div>
+      )}
+
+      {/* Exhibition & Timeline Center Spotlight Descriptor Card */}
+      {!focusedItem && !webglUnavailable && (mode === 'exhibition' || mode === 'timeline') && (
+        <>
+          <h1 className="sr-only">Visual Overviews Gallery — Acuity Open Library</h1>
+          {centerItem && (
+            <div className="overview-center-spotlight" role="region" aria-label="Centered slide deck">
+              <button
+                type="button"
+                className="overview-spotlight-arrow"
+                aria-label="Previous deck"
+                onClick={() => setExhibitionStepSignal(prev => ({ delta: -1, seq: prev.seq + 1 }))}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <div className="overview-spotlight-body">
+                <div className="overview-spotlight-head">
+                  <span className="overview-hover-eyebrow">
+                    {centerItem.constellation} · {mode === 'timeline' ? activeDateFor(centerItem) : (centerItem.dateLabel || centerItem.period)} · {centerItem.pages} slides
+                    {centerItem.pptx ? ' · PDF + PPTX' : ' · PDF'}
+                  </span>
+                </div>
+                <div className="overview-spotlight-title-row">
+                  <button
+                    type="button"
+                    className="overview-spotlight-title"
+                    onClick={() => selectItem(centerItem)}
+                    dir="auto"
+                  >
+                    {centerItem.title}
+                  </button>
+                  <button
+                    type="button"
+                    className="overview-spotlight-open"
+                    onClick={() => selectItem(centerItem)}
+                  >
+                    Inspect slides
+                  </button>
+                </div>
+                {centerItem.description && <p className="overview-spotlight-desc">{centerItem.description}</p>}
+              </div>
+              <button
+                type="button"
+                className="overview-spotlight-arrow"
+                aria-label="Next deck"
+                onClick={() => setExhibitionStepSignal(prev => ({ delta: 1, seq: prev.seq + 1 }))}
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {/* Focused Deck Stage */}
@@ -573,7 +741,7 @@ export default function LibraryOverviewsGalleryPage() {
                   <span className="overview-index-text">
                     <strong dir="auto">{item.title}</strong>
                     <small>
-                      {item.collection} · {item.pages} slides
+                      {item.constellation} · {item.pages} slides
                       {item.pptx ? ' · PPTX' : ''}
                       {item.captured ? ' · Captured' : ''}
                     </small>
@@ -618,6 +786,14 @@ export default function LibraryOverviewsGalleryPage() {
             >
               <Presentation size={14} aria-hidden="true" />
               <span>Exhibition</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={mode === 'timeline'}
+              onClick={() => updateParams({ mode: 'timeline' })}
+            >
+              <Clock size={14} aria-hidden="true" />
+              <span>Timeline</span>
             </button>
             <button
               type="button"
