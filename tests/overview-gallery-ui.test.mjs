@@ -48,14 +48,14 @@ test('Normalized overview gallery dataset satisfies dynamic invariants, constell
   assert.equal(overviewsOnly.length, expectedOverviews);
   assert.equal(presentationsOnly.length, expectedPresentations);
   assert.equal(allDecks.length, expectedOverviews + expectedPresentations);
-  assert.ok(overviewsOnly.length >= 399);
+  assert.ok(overviewsOnly.length >= 509);
   assert.ok(presentationsOnly.length >= 97);
-  assert.ok(pptxOnly.length >= 345);
+  assert.ok(pptxOnly.length >= 447);
 
   const allStats = mod.formatGalleryStats(allDecks);
   assert.equal(allStats.capturedCount, allDecks.length);
 
-  assert.ok(mod.bundledGalleryManifest.sheets.length >= 11);
+  assert.ok(mod.bundledGalleryManifest.sheets.length >= 13);
   for (const sheet of mod.bundledGalleryManifest.sheets) {
     assert.ok(fs.existsSync(path.join('public', sheet.file)), `Missing atlas sheet: ${sheet.file}`);
   }
@@ -151,7 +151,7 @@ test('OverviewStagePanel renders chapter scrubber dots, PPTX download, and Reade
       React.createElement(Panel, {
         item: tao,
         index: 0,
-        total: 399,
+        total: 606,
         slideIndex: 0,
         sampleStatus: 'ready',
         sampleProgress: { loaded: 6, total: 6 },

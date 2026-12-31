@@ -201,10 +201,10 @@ export function resolveConstellation(
   if (col === 'Astrology and Cosmology') {
     return { constellation: 'Astrology, Cosmology & Science', domain: 'Culture & Science' };
   }
-  if (col === 'Neoplatonism' || col === 'Ancient Greek Philosophy') {
+  if (col === 'Neoplatonism' || col === 'Ancient Greek Philosophy' || col === 'Stoicism') {
     return { constellation: 'Neoplatonism & Classical Philosophy', domain: 'Philosophy' };
   }
-  if (col === 'Modern Philosophy' || col === 'Rationalism') {
+  if (col === 'Modern Philosophy' || col === 'Rationalism' || col === 'Process Philosophy') {
     return { constellation: 'Modern Philosophy & Rationalism', domain: 'Philosophy' };
   }
   if (
